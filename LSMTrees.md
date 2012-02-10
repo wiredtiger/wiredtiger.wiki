@@ -53,7 +53,21 @@ If a bloom filter is required, the application will need to supply sizing config
 
 As described in [lsm paper], we propose splitting the logical tree into several physical pieces so that the most-recently-updated portion of data is in a tree that fits entirely in memory.
 
-<center>![Figure from LSM paper](lsm-fig-components.png)</center>
+<center><img alt="Figure from LSM paper" src="lsm-fig-components.png" width="66%" /></center>
+
+Once the in-memory tree reaches a threshold size, a new in-memory tree will be created and the old tree synced to disk.  Once written to disk, trees are never modified, though they are merged in the background with other on-disk trees to minimize the cost of reads.
+
+With this structure, "blind writes" can be performed entirely on the in-memory tree.  This corresponds to the `"overwrite"` configuration in the WiredTiger `open_cursor` method.
+
+Operations that need to check for existence of records, including search as well as checked inserts and updates, use the following algorithm:
+
+```
+for i in 0..k:
+    if key in c[i]:
+        if c[i][key] == '': break
+        return 0
+return WT_NOTFOUND
+```
 
 ## Analysis
 
