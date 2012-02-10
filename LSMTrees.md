@@ -18,11 +18,26 @@ The riak benchmark to evaluate LevelDB vs InnoDB did the following:
 
 In other words, a total of 10.4GB data (assuming 4 byte keys), where the key size is 400MB.
 
-The goal should be 20K inserts / second, and the 99th percentile latency under 0.25ms.  This should be sustained regardless of data volume.  In contrast, random reads have ~20ms 99th percentile latency and a throughput around 100 reads / second.
+The goal should be over 20K inserts / second, and the 99th percentile latency under 0.25ms.  This should be sustained regardless of data volume, which implies no I/O in the ordinary insert path.  In contrast, random reads have ~20ms 99th percentile latency and a throughput around 100 reads / second.
 
 ## Constraints
 
+* The total amount of disk space required should be bounded.  For example, the bound may be 2x the data volume.  On expensive storage such as SSDs, this bound translates directly into hardware cost.
+* The WiredTiger cursor API should be fully implemented for this type of storage: it should look much like "file:" data objects. 
+
 ## Interface
+
+```c
+WT_CURSOR *c;
+
+session->create(session, "lsm:bucket", NULL);
+session->open_cursor(session, "lsm:bucket", NULL, "overwrite", &c);
+for(;;) {
+    c->set_key("key");
+    c->set_value("data");
+    c->insert();
+}
+```
 
 ## Design
 
