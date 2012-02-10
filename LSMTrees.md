@@ -53,7 +53,7 @@ If a bloom filter is required, the application will need to supply sizing config
 
 As described in [lsm paper], we propose splitting the logical tree into several physical pieces so that the most-recently-updated portion of data is in a tree that fits entirely in memory.
 
-![LSM paper, figure 4](lsm-fig-4.png)
+<center>![Figure from LSM paper](lsm-fig-components.png)</center>
 
 ## Analysis
 
