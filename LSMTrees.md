@@ -2,10 +2,25 @@
 
 ![performance graph](suite_1db_dio_gz4.png)
 
+### Benchmark
+
+The riak benchmark to evaluate LevelDB vs InnoDB did the following:
+
+* insert 100 million items with integer keys (1, 2, ..., 100M)
+* 100 byte values
+
+In other words, a total of 10.4GB data (assuming 4 byte keys), where the key size is 400MB.
+
+The goal should be \[ >= \] 20K inserts / second, and the 99th percentile latency under 0.25ms.  This should be sustained regardless of data volume.  In contrast, random reads have ~20ms 99th percentile latency and a throughput around 100 reads / second.
+
 ## Constraints
 
 ## Interface
 
 ## Design
+
+## Analysis
+
+Assume a storage subsystem with the following characteristics, chosen to make calculations simple rather than for real-world accuracy.  It can sustain 100MB / second for sequential reads or writes, but seeks take 1ms, so only 1000 IOPS.  This is in between a fast HDD RAID and a slow SSD.
 
 ## Usage examples
