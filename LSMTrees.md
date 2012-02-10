@@ -2,7 +2,7 @@
 
 Common benchmark workloads measure the sustained throughput under a load of random inserts, where either the key range is chosen so that inserts are very unlikely (e.g., 128-bit hashes), or where inserts are expected to overwrite existing values.  With the current version of WiredTiger and most conventional storage engines, this leads to a performance graph that looks something like this:
 
-<img alt="performance graph" src="suite_1db_dio_gz4.png" />
+<center><img alt="performance graph" src="suite_1db_dio_gz4.png" width="66%" /></center>
 
 ### Benchmark
 
