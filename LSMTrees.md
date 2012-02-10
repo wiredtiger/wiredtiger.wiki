@@ -4,6 +4,11 @@ Common benchmark workloads measure the sustained throughput under a load of rand
 
 <center><img alt="performance graph" src="suite_1db_dio_gz4.png" width="66%" /></center>
 
+That is, inserts are very fast while the data set remains in cache, but once the tree overflows the cache, performance drops significantly.  There are two factors involved:
+
+1. once the data fills the cache, new inserts have some probability of going to a page that is not in cache, requiring a read; and
+2. the cache is full, so pages have to be flushed from cache to free space before the read can be satisfied.
+
 ### Benchmark
 
 The riak benchmark to evaluate LevelDB vs InnoDB did the following:
