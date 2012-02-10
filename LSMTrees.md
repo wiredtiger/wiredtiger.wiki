@@ -31,3 +31,11 @@ The goal should be 20K inserts / second, and the 99th percentile latency under 0
 Assume a storage subsystem with the following characteristics, chosen to make calculations simple rather than for real-world accuracy.  It can sustain 100MB / second for sequential reads or writes, but seeks take 1ms, so only 1000 IOPS.  This is in between a fast HDD RAID and a slow SSD.
 
 ## Usage examples
+
+## References
+
+[basho bench]: http://basho.com/blog/technical/2011/07/01/Leveling-the-Field/ "Basho Benchmark of LevelDB"
+[basho bench][]
+
+[bloom lesshash]: http://www.eecs.harvard.edu/~michaelm/CS223/lesshash.pdf "how to combine two hash functions to build a Bloom filter with arbitrary numbers of bits per key"
+[bloom lesshash]
