@@ -27,6 +27,8 @@ The goal should be over 20K inserts / second, and the 99th percentile latency un
 
 ## Interface
 
+The API for LSM trees should be virtually identical to accessing a WiredTiger file:
+
 ```c
 WT_CURSOR *c;
 
@@ -39,7 +41,19 @@ for(;;) {
 }
 ```
 
+In particular, the normal cursor interface will be fully implemented.
+
+### Caveats
+
+Empty values are not permitted from the application (they are used internally to mark deleted values).
+
+If a bloom filter is required, the application will need to supply sizing configuration when the LSM tree is created.
+
 ## Design
+
+As described in [lsm paper], we propose splitting the logical tree into several physical pieces so that the most-recently-updated portion of data is in a tree that fits entirely in memory.
+
+![LSM paper, figure 4](lsm-fig4.png)
 
 ## Analysis
 
