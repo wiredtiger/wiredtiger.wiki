@@ -11,7 +11,7 @@ The riak benchmark to evaluate LevelDB vs InnoDB did the following:
 
 In other words, a total of 10.4GB data (assuming 4 byte keys), where the key size is 400MB.
 
-The goal should be \[ >= \] 20K inserts / second, and the 99th percentile latency under 0.25ms.  This should be sustained regardless of data volume.  In contrast, random reads have ~20ms 99th percentile latency and a throughput around 100 reads / second.
+The goal should be 20K inserts / second, and the 99th percentile latency under 0.25ms.  This should be sustained regardless of data volume.  In contrast, random reads have ~20ms 99th percentile latency and a throughput around 100 reads / second.
 
 ## Constraints
 
