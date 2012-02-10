@@ -34,6 +34,9 @@ Assume a storage subsystem with the following characteristics, chosen to make ca
 
 ## References
 
+[lsm paper]: http://www.cs.umb.edu/~poneil/lsmtree.pdf
+[lsm paper][]
+
 [basho bench]: http://basho.com/blog/technical/2011/07/01/Leveling-the-Field/ "Basho Benchmark of LevelDB"
 [basho bench][]
 
