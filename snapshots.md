@@ -1,6 +1,6 @@
 ### Snapshots:
 
-We'll support multiple snapshots for each file.
+WiredTiger will support multiple snapshots for each file.
 
 All snapshots will be uniquely numbered in time order, so it will be possible to determine from the schema file the order of the snapshots.
 
@@ -8,7 +8,7 @@ Snapshots will be optionally "named", that is, associated with a variable-length
 
 Flushing or closing a file (WT_SESSION.close or WT_SESSION.sync), will create an unnamed snapshot, logically last in the time-ordered list of snapshots.
 
-Opening a snapshot will return a read-only cursor on the file as of the time of the snapshot.  When a file is opened without specifying a snapshot, the last time-ordered snapshot will be opened and we'll return a writable cursor. (To distinguish this from operating on a snapshot, let's call this case the "live" tree.)
+Opening a snapshot will return a read-only cursor on the file as of the time of the snapshot.  When a file is opened without specifying a snapshot, the last time-ordered snapshot will be opened and a writable cursor returned. (To distinguish this from operating on a snapshot, let's call this case the "live" tree.)
 
 Any snapshot may be deleted if it has no open cursors (deleting a snapshot may or may not free pages from the underlying file, and/or make new pages available for allocation).  It is not a requirement the snapshots be deleted in any particular order.
 
@@ -69,11 +69,11 @@ value=root address
 
 This will change to:
 ```
-key=snapshot:[file name]:[snapshot name]:[snapshot ID]
+key=snapshot:[file name]:[snapshot name]:[time-stamp]:[snapshot ID]
 value=len/root-addresss, len/free-address
 ```
 
-Note that the "snapshot name" may not be specified in the case of an unnamed snapshot.
+Note that the "snapshot name" will be empty in the case of an unnamed snapshot.
 
 ### New and changed APIs:
 
@@ -91,13 +91,27 @@ Change several methods:
 
 ##### WT_SESSION.open_cursor:
 
-Takes a new configuration argument: "snapshot=name", which opens a cursor on the specified snapshot.  If no snapshot is specified, the last snapshot is opened.
+Takes three additional configuration arguments:
 
-Opening a snapshot returns a read-only cursor, opening the last snapshot returns a writable cursor.
+```
+1. "snapshot=name", which opens a cursor on the specified snapshot,
+2. "snaptime=time", which opens a cursor on a snapshot at or as close as possible before the specified time,
+3. "snapafter=time", which opens a cursor on a snapshot at or as close as possible after the specified time,
+4. "readonly", which opens a read-only cursor.
+```
+
+If a snapshot is specified, a read-only cursor is returned into the snapshot.   If no snapshot is specified, and no live tree is available, the last snapshot is read, a live tree is created, and a writable cursor is returned into the live tree.
 
 ##### WT_SESSION.drop:
 
-Takes two new configuration arguments: "snapshot=name" or "snapshotall".  The former discards the specified snapshot, the latter discards all snapshots.
+Takes three additional configuration arguments:
+```
+1. "snapshot=name", which discards the specified snapshot,
+2. "snaptime=time", which discards the snapshot taken at the specified time.
+3. "snapshotall", which discards all snapshots,
+```
+
+If deleting the specified snapshot makes an unnamed snapshot the earliest snapshot in the system (that is, a snapshot resulting from closing the file), the unnamed snapshot will be silently discarded.
 
 ##### WT_SESSION.salvage:
 
@@ -117,11 +131,13 @@ Add a schema-level snapshot method for tables and files: the table code loops th
 
 The rest of this work is manipulating the new allocation/discard lists, and I'm planning to implement most of that in the block manager (which is a triumph of reality over layering).  I'd much rather not do it that way: what I'd prefer is to have the btree layer entirely own snapshots and the discard list (writing the discard list out at each snapshot, reading, merging and and writing it when snapshots are deleted, and calling the block manager only to truly "free" blocks to the allocation list), and have the block manager only own the allocation list.  In other words, there's no reason the block manager needs to know anything about snapshots.   The problem is the btree layer only has logical address cookies as opposed to file offsets and length pairs.  This means the btree layer can't merge adjacent entries in the discard list (so we'll potentially write far larger discard lists and merging the discard lists during snapshot deletion will be simple concatenation), and we'll spend a lot more memory and CPU manipulating variable-length strings in the btree engine rather than manipulating fixed-size offset/length pairs in the block manager.
 
-Delete the WT_SESSION.sync method, change the WT_SESSION.close method to create an unnamed snapshot.
+Delete the WT_SESSION.sync method.
+
+Change the WT_SESSION.close method to create an unnamed snapshot.
 
 ### Questions:
 
-1. We don't currently support "read-only" cursors; since a snapshot's cursor will be read-only by definition and we'll have to check that in the cursor methods, should we surface a read-only configuration option for applications?
+1. We don't currently support "read-only" cursors.  Since a snapshot's cursor will be read-only by definition and we'll have to check that in the cursor methods, I'm surfacing a read-only configuration option for applications that returns a read-only cursor.
 
 2. I'm planning to use the current locking mechanisms here, that is, instead of opening a "file" described in the schema table, we'll be opening a "snapshot" described in the schema table.  Does that increase in the number of objects being handled in the schema layer cause problems?
 
