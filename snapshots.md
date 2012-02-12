@@ -144,3 +144,5 @@ The problem with supporting writable snapshots is the algorithm used in snapshot
 1. We don't currently support "read-only" cursors.  Since a snapshot's cursor will be read-only by definition and we'll have to check that in the cursor methods, I'm surfacing a read-only configuration option for applications that returns a read-only cursor.
 
 2. I'm planning to use the current locking mechanisms here, that is, instead of opening a "file" described in the schema table, we'll be opening a "snapshot" described in the schema table.  Does that increase in the number of objects being handled in the schema layer cause problems?
+
+3. We're treating "snapshot" and "consistency point" as the same thing in this design, and that's not necessary, we could create snapshots that weren't consistent until some future time: is that worth doing?
