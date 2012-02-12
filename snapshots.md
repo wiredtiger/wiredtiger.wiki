@@ -2,6 +2,8 @@
 
 WiredTiger will support multiple snapshots for each file.
 
+This is a file format change, we will be storing additional information in the file.
+
 All snapshots will be uniquely numbered in time order, so it will be possible to determine from the schema file the order of the snapshots.
 
 Snapshots will be optionally "named", that is, associated with a variable-length string specified by the application.
@@ -166,3 +168,5 @@ We'll need a snapshot-remove API regardless, the block manager needs to know whi
 2. I'm planning to use the current locking mechanisms here, that is, instead of opening a "file" described in the schema table, we'll be opening a "snapshot" described in the schema table.  Does that increase in the number of objects being handled in the schema layer cause problems?
 
 3. We could do maintain more compact trees by maintaining an "allocation" list, the list of pages allocated by the live tree, which should result in more compact trees at the cost of some CPU whenever a page is being placed on the discard list and some number of file chunks to store the allocation list when a snapshot is created.
+
+4. There's no reason we can't support snapshot modification, that is, you can move the snapshot forward separately from the main tree, if you want, it's basically forking the database.
