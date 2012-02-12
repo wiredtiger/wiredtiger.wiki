@@ -137,6 +137,28 @@ Add a schema-level snapshot method for tables and files: the table code loops th
 
 The rest of this work is manipulating the new allocation/discard lists, and I'm planning to implement most of that in the block manager (which is a triumph of reality over layering).  I'd much rather not do it that way: what I'd prefer is to have the btree layer entirely own snapshots and the discard list (writing the discard list out at each snapshot, reading, merging and and writing it when snapshots are deleted, and calling the block manager only to truly "free" blocks to the allocation list), and have the block manager only own the allocation list.  In other words, there's no reason the block manager needs to know anything about snapshots.   The problem is the btree layer only has logical address cookies as opposed to file offsets and length pairs.  This means the btree layer can't merge adjacent entries in the discard list (so we'll potentially write far larger discard lists and merging the discard lists during snapshot deletion will be simple concatenation), and we'll spend a lot more memory and CPU manipulating variable-length strings in the btree engine rather than manipulating fixed-size offset/length pairs in the block manager.
 
+To make this work, I think we'll need block manager level snapshot create/remove APIs.  Something like:
+
+```
+block-manager.snapshot_write(
+        WT_SESSION_IMPL *session,       /* enclosing session */
+        WT_ITEM *buf,                   /* returned snapshot information */
+        uint8_t *addr,                  /* root address */
+        uint32_t *addr_size)            /* root address length */
+
+block-manager.snapshot_remove(
+        WT_SESSION_IMPL *session,       /* enclosing session */
+        WT_ITEM *buf,                   /* returned previous snapshot information */
+        uint8_t *snapshot_addr,         /* snapshot address */
+        uint32_t *snapshot_size,        /* snapshot address length */
+        uint8_t *previous_addr,         /* previous snapshot address (if any) */
+        uint32_t *previous_size)        /* previous snapshot address length */
+```
+
+Alternatively, we could avoid the snapshot-create API by setting a flag whenever the root page is written, what we're saying then is that the act of writing the root page creates a snapshot.
+
+We'll need a snapshot-remove API regardless, the block manager needs to know which two snapshots are being merged, or if the discarded blocks from the removed snapshot are being loaded into the current allocation list.   (There is also a bit of confusion here as to the level of the system that will be responsible for ensuring that discarded blocks, loaded into the current allocation list, are not subsequently lost should the system crash: I've been thinking we could always do a snapshot as part of doing a snapshot removal, but a better approach might be to delay snapshot removal from the schema file until either a snapshot is done normally?)
+
 ### Questions:
 
 1. We don't currently support "read-only" cursors.  Since a snapshot's cursor will be read-only by definition and we'll have to check that in the cursor methods, I'm surfacing a read-only configuration option for applications that returns a read-only cursor.
