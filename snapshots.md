@@ -125,15 +125,17 @@ Removed (it's the same thing as creating an unnamed snapshot).
 
 Split apart the code in btree/bt_handle.c and move most of __wt_btree_open() and __wt_btree_reopen() functions out of the btree layer.  The btree code should only be responsible for opening a handle on a single chunk of information, which is the snapshot retrieved from the schema layer and passed into the btree code.
 
-Change the schema-level open code to handle snapshot identification, defaulting to the last, unnamed snapshot in the case of no snapshot being specified.
+Change the schema-level cursor open code to handle snapshot identification, defaulting to the last, unnamed snapshot in the case of no snapshot being specified.
 
-Add a schema-level snapshot method for tables and files: the table code loops through its entries, snapshots each underlying WT_BTREE handle, the file code snapshots a single WT_BTREE handle.  File snapshot will be a call into the btree code (replacing the current sync code), which will use the eviction server to perform the sync call functionality, then call into the block manager to manipulate the allocation/discard lists.
-
-The rest of this work is manipulating the new allocation/discard lists, and I'm planning to implement most of that in the block manager (which is a triumph of reality over layering).  I'd much rather not do it that way: what I'd prefer is to have the btree layer entirely own snapshots and the discard list (writing the discard list out at each snapshot, reading, merging and and writing it when snapshots are deleted, and calling the block manager only to truly "free" blocks to the allocation list), and have the block manager only own the allocation list.  In other words, there's no reason the block manager needs to know anything about snapshots.   The problem is the btree layer only has logical address cookies as opposed to file offsets and length pairs.  This means the btree layer can't merge adjacent entries in the discard list (so we'll potentially write far larger discard lists and merging the discard lists during snapshot deletion will be simple concatenation), and we'll spend a lot more memory and CPU manipulating variable-length strings in the btree engine rather than manipulating fixed-size offset/length pairs in the block manager.
+Add support for read-only cursors, either add checks in cursor methods or have read-only cursors fill in references to __wt_cursor_notsup() for set_key, set_value, insert, update, and remove methods.
 
 Delete the WT_SESSION.sync method.
 
 Change the WT_SESSION.close method to create an unnamed snapshot.
+
+Add a schema-level snapshot method for tables and files: the table code loops through its entries, snapshots each underlying WT_BTREE handle, the file code snapshots a single WT_BTREE handle.  File snapshot will be a call into the btree code (replacing the current sync code), which will use the eviction server to perform the sync call functionality, then call into the block manager to manipulate the allocation/discard lists.
+
+The rest of this work is manipulating the new allocation/discard lists, and I'm planning to implement most of that in the block manager (which is a triumph of reality over layering).  I'd much rather not do it that way: what I'd prefer is to have the btree layer entirely own snapshots and the discard list (writing the discard list out at each snapshot, reading, merging and and writing it when snapshots are deleted, and calling the block manager only to truly "free" blocks to the allocation list), and have the block manager only own the allocation list.  In other words, there's no reason the block manager needs to know anything about snapshots.   The problem is the btree layer only has logical address cookies as opposed to file offsets and length pairs.  This means the btree layer can't merge adjacent entries in the discard list (so we'll potentially write far larger discard lists and merging the discard lists during snapshot deletion will be simple concatenation), and we'll spend a lot more memory and CPU manipulating variable-length strings in the btree engine rather than manipulating fixed-size offset/length pairs in the block manager.
 
 ### Questions:
 
@@ -141,5 +143,4 @@ Change the WT_SESSION.close method to create an unnamed snapshot.
 
 2. I'm planning to use the current locking mechanisms here, that is, instead of opening a "file" described in the schema table, we'll be opening a "snapshot" described in the schema table.  Does that increase in the number of objects being handled in the schema layer cause problems?
 
-3. We could do maintain more compact trees by maintaining an "allocation" list, the list of pages allocated by the live tree, which should result in more compact trees at the cost of some CPU whenever a page is being placed on the discard list.
-
+3. We could do maintain more compact trees by maintaining an "allocation" list, the list of pages allocated by the live tree, which should result in more compact trees at the cost of some CPU whenever a page is being placed on the discard list and some number of file chunks to store the allocation list when a snapshot is created.
