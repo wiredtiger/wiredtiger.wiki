@@ -4,13 +4,15 @@ WiredTiger will support multiple snapshots for each file.
 
 This is a file format change, we will be storing additional information in the file for each snapshot.
 
-All snapshots will be uniquely numbered in time order, so it will be possible to determine from the schema file the order of the snapshots.  This order is linear, and will not be possible to modify snapshots (see below for a short discussion of the reasons).
+All snapshots will be uniquely numbered in time order, so it will be possible to determine from the schema file the order of the snapshots.
+
+Snapshots will not be writable clones, that is, it will not be possible to modify snapshots (see below for a short discussion of the reasons). 
 
 Snapshots will be optionally "named" (associated with a variable-length string specified by the application).
 
-Flushing or closing a file (WT_SESSION.close, or WT_SESSION.sync without a snapshot name), will create an unnamed snapshot, logically last in the time-ordered list of snapshots.
+Flushing or closing a file (WT_SESSION.close, or WT_SESSION.sync without specifying a snapshot name), will create an unnamed snapshots.
 
-Opening a snapshot will return a read-only cursor on the file as of the time of the snapshot.  When a file is opened without specifying a snapshot, the last time-ordered snapshot will be opened and a writable cursor returned. (To distinguish this from operating on a snapshot, let's call this case the "live" tree.)
+Opening a snapshot will return a read-only cursor on the file as of the time of the snapshot.  When a file is opened without specifying a snapshot, the last time-ordered snapshot will be opened and a writable cursor returned. (To distinguish this from operating on a read-only snapshot, let's call this case the "live" tree.)
 
 Any snapshot may be deleted if it has no open cursor, it is not a requirement the snapshots be deleted in any particular order.
 
@@ -22,7 +24,7 @@ A snapshot will be defined by three pieces of information: the root page and the
 
 When we first open a file to create the live tree, we read in the free list and last time-ordered snapshot of the file.  We ignore the allocated and discarded lists from the last snapshot (in other words, we re-create the situation that existed immediately after the last snapshot was made).
 
-* As an optimization, whenever we read the last snapshot to create the live tree, we'll check if the file grew after the snapshot was made: if so, we'll truncate the file to the end-of-file recorded for the snapshot, and any blocks after that point must have been allocated after the last snapshot.
+* As an optimization, whenever we read the last snapshot to create the live tree, we'll check if the file grew after the snapshot was made: if so, we'll truncate the file to the end-of-file recorded for the snapshot, as any blocks after that point must have been allocated after the last snapshot.
 
 Whenever we create a snapshot from the live tree, we'll write out both the allocated and discarded lists, as well as the current end of file, as part of the snapshot.  The live tree's allocated and discarded lists will be cleared.
 
@@ -57,23 +59,9 @@ Note that the "snapshot name" will be empty in the case of an unnamed snapshot.
 
 ### Changed APIs:
 
-##### WT_SESSION.sync:
+##### WT_SESSION.close:
 
-By default, WT_SESSION.sync will create an unnamed snapshot and then delete any previous unnamed snapshots.
-
-WT_SESSION.sync will take an additional configuration argument, "snapshot=name", that will allow applications to name snapshots.
-
-##### WT_SESSION.open_cursor:
-
-Takes three additional configuration arguments:
-
-```
-1. "snapshot=name", which opens a read-only cursor on the specified snapshot,
-2. "snaptime=time", which opens a read-only cursor on a snapshot at or as close as possible before the specified time,
-3. "snapafter=time", which opens a read-only cursor on a snapshot at or as close as possible after the specified time.
-```
-
-If a snapshot is specified, a read-only cursor is returned into the snapshot.   If no snapshot is specified, the last snapshot is read, a live tree is created, and a writable cursor is returned into the live tree.
+Change close to call WT_SESSION.sync before closing its handle.
 
 ##### WT_SESSION.drop:
 
@@ -84,9 +72,30 @@ Takes three additional configuration arguments:
 3. "snapshotall", which discards all snapshots but the last one.
 ```
 
-##### WT_SESSION.close:
+##### WT_SESSION.open_cursor:
 
-Change close to first call WT_SESSION.sync.
+Takes three additional configuration arguments:
+```
+1. "snapshot=name", which opens a read-only cursor on the specified snapshot,
+2. "snaptime=time", which opens a read-only cursor on a snapshot at or as close as possible before the specified time,
+3. "snapafter=time", which opens a read-only cursor on a snapshot at or as close as possible after the specified time.
+```
+
+If a snapshot is specified, a read-only cursor is returned into the snapshot.   If no snapshot is specified, the last snapshot is read, a live tree is created, and a writable cursor is returned into the live tree.
+
+##### WT_SESSION.salvage:
+
+Discards all snapshots, salvages the file and creates an unnamed snapshot.
+
+##### WT_SESSION.sync:
+
+By default, WT_SESSION.sync will create an unnamed snapshot and then delete any previous unnamed snapshots.
+
+WT_SESSION.sync will take an additional configuration argument, "snapshot=name", that will allow applications to name snapshots.
+
+##### WT_SESSION.verify:
+
+Verifies all of the snapshots in the file (there's going to need to be some work to avoid repeatedly verifying the same physical pages over and over).  Additionally, it might be worth while having a mode where verify would clean up the free list (after verification, we'd know which pages should be a on a free-list but aren't), and discard any snapshots that didn't verify (it's a clean-up mode that avoids doing a full salvage of the file, some of the snapshots might be valid and we can use them).
 
 ### Implementation Notes:
 
@@ -95,16 +104,6 @@ Split apart the code in btree/bt_handle.c and move most of __wt_btree_open() and
 Change the schema-level cursor open code to handle snapshot identification, defaulting to the last snapshot in the file the case of no snapshot being specified.
 
 A snapshot cursor's set_key, set_value, insert, update, and remove methods should be references to __wt_cursor_notsup().
-
-##### Btree salvage support:
-
-Discards all snapshots, salvages the file and creates an unnamed snapshot.
-
-##### Btree verify support:
-
-Verifies all of the snapshots in the file (there's going to need to be some work to avoid repeatedly verifying the same physical pages over and over).  Additionally, it might be worth while having a mode where verify would clean up the free list (after verification, we'd know which pages should be a on a free-list but aren't), and discard any snapshots that didn't verify (it's a clean-up mode that avoids doing a full salvage of the file, some of the snapshots might be valid and we can use them).
-
-##### Other:
 
 Add a schema-level snapshot method for tables and files: the table code loops through its entries, snapshots each underlying WT_BTREE handle, the file code snapshots a single WT_BTREE handle.  File snapshot will be the sync call into the btree code which will use the eviction server to perform the sync call functionality, then call into the block manager to manipulate the allocated/discarded lists.
 
