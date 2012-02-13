@@ -1,1 +1,4 @@
-Welcome to the wiredtiger.github.com wiki!
+Active pages:
+
+* [[LSMTrees]]
+* [[snapshots]]
