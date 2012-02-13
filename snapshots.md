@@ -8,7 +8,7 @@ All snapshots will be uniquely numbered in time order, so it will be possible to
 
 Snapshots will be optionally "named" (associated with a variable-length string specified by the application).
 
-Flushing or closing a file (WT_SESSION.close or WT_SESSION.sync), will create an unnamed snapshot, logically last in the time-ordered list of snapshots.
+Flushing or closing a file (WT_SESSION.close, or WT_SESSION.sync without a snapshot name), will create an unnamed snapshot, logically last in the time-ordered list of snapshots.
 
 Opening a snapshot will return a read-only cursor on the file as of the time of the snapshot.  When a file is opened without specifying a snapshot, the last time-ordered snapshot will be opened and a writable cursor returned. (To distinguish this from operating on a snapshot, let's call this case the "live" tree.)
 
@@ -55,19 +55,13 @@ value=[root-address]:[allocated list address]:[deleted list address]
 
 Note that the "snapshot name" will be empty in the case of an unnamed snapshot.
 
-### New and changed APIs:
+### Changed APIs:
 
-Add the snapshot method:
+##### WT_SESSION.sync:
 
-```
-int WT_SESSION.snapshot( 
-    WT_SESSION *session,        /* session handle */
-    const char *uri,            /* file or table */
-    const char *name,           /* snapshot name */
-    const char *config);        /* configuration */
-```
+By default, WT_SESSION.sync will create an unnamed snapshot and then delete any previous unnamed snapshots.
 
-Change several methods:
+WT_SESSION.sync will take an additional configuration argument, "snapshot=name", that will allow applications to name snapshots.
 
 ##### WT_SESSION.open_cursor:
 
@@ -91,9 +85,9 @@ Takes three additional configuration arguments:
 3. "snapshotall", which discards all snapshots but the last one.
 ```
 
-##### WT_SESSION.close, WT_SESSION.sync:
+##### WT_SESSION.close:
 
-Change close and sync to first create an unnamed snapshot, and then delete any previous unnamed snapshots.
+Change close to first call WT_SESSION.sync.
 
 ### Implementation Notes:
 
@@ -113,7 +107,7 @@ Verifies all of the snapshots in the file (there's going to need to be some work
 
 ##### Other:
 
-Add a schema-level snapshot method for tables and files: the table code loops through its entries, snapshots each underlying WT_BTREE handle, the file code snapshots a single WT_BTREE handle.  File snapshot will be a call into the btree code (replacing the current sync code), which will use the eviction server to perform the sync call functionality, then call into the block manager to manipulate the allocated/discarded lists.
+Add a schema-level snapshot method for tables and files: the table code loops through its entries, snapshots each underlying WT_BTREE handle, the file code snapshots a single WT_BTREE handle.  File snapshot will be the sync call into the btree code which will use the eviction server to perform the sync call functionality, then call into the block manager to manipulate the allocated/discarded lists.
 
 The rest of this work is manipulating the allocated/discarded lists, and I'm planning to implement most of that in the block manager (which is a triumph of reality over layering).  I'd much rather not do it that way: what I'd prefer is to have the btree layer entirely own snapshots and the allocated/discarded lists (writing the lists out at each snapshot, reading, merging and and re-writing the lists when snapshots are deleted, and calling the block manager only to truly "free" blocks to the free list), and have the block manager only own the free list.  In other words, there's no reason the block manager needs to know anything about snapshots.   The problem is the btree layer only has logical address cookies as opposed to file offsets/length pairs.  This means the btree layer can't merge adjacent entries in the discard list (so we'll potentially write much larger discard lists and merging the discarded lists during snapshot deletion will be just concatenation), and we'll spend a lot more memory and CPU manipulating variable-length strings in the btree engine rather than manipulating fixed-size offset/length pairs in the block manager.
 
