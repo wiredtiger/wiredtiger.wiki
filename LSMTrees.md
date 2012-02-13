@@ -1,13 +1,13 @@
 ## Motivation
 
-Common benchmark workloads measure the sustained throughput under a load of random inserts, where either the key range is chosen so that inserts are very unlikely (e.g., 128-bit hashes), or where inserts are expected to overwrite existing values.  With the current version of WiredTiger and most conventional storage engines, this leads to a performance graph that looks something like this:
+Common benchmark workloads measure the sustained throughput under a load of random inserts, where either the key range is chosen so that inserts are very unlikely to conflict (e.g., 128-bit hashes), or where inserts are expected to overwrite existing values.  With the current version of WiredTiger and most conventional storage engines, this leads to a performance graph that looks something like this:
 
 <center><img alt="performance graph" src="suite_1db_dio_gz4.png" width="66%" /></center>
 
 That is, inserts are very fast while the data set remains in cache, but once the tree overflows the cache, performance drops significantly.  There are two factors involved:
 
 1. once the data fills the cache, new inserts have some probability of going to a page that is not in cache, requiring a read; and
-2. the cache is full, so pages have to be flushed from cache to free space before the read can be satisfied.
+2. the cache is full of dirty pages, so pages have to be written to free space in the cache before the read can be satisfied.
 
 ### Benchmark
 
@@ -22,7 +22,7 @@ The goal should be over 20K inserts / second, and the 99th percentile latency un
 
 ## Constraints
 
-* The total amount of disk space required should be bounded.  For example, the bound may be 2x the data volume.  On expensive storage such as SSDs, this bound translates directly into hardware cost.
+* The total amount of disk space required should be predictable.  For example, LSM trees may require 2x the storage space of a single tree.  On expensive storage such as SSDs, this bound translates directly into hardware cost.
 * The WiredTiger cursor API should be fully implemented for this type of storage: it should look much like "file:" data objects. 
 
 ## Interface
@@ -41,17 +41,33 @@ for(;;) {
 }
 ```
 
-In particular, the normal cursor interface will be fully implemented.
+The normal cursor interface will be fully implemented for LSM trees.
+
+A new URI type will be introduced because LSM trees involve multiple files and will primarily require a new cursor implementation, as described below in the Implementation Notes.
+
+Tables can be created over LSM trees with an extension to the `WT_SESSION::create` method:
+
+```c
+session->create(session, "table:T", "type=lsm");
+```
+
+The default `type` will continue to be `file`.
+
+Applications can configure an LSM tree with Bloom filters with the following syntax:
+
+```c
+session->create(session, "lsm:bucket", "bloom=error_probability");
+```
+
+In an LSM tree, files need to be merged to bound the time required to read a record.  This will be triggered by a call to `WT_SESSION::sync` on an LSM tree.
 
 ### Caveats
-
-Empty values are not permitted from the application (they are used internally to mark deleted values).
 
 If a bloom filter is required, the application will need to supply sizing configuration when the LSM tree is created.
 
 ## Design
 
-As described in [lsm paper], we propose splitting the logical tree into several physical pieces so that the most-recently-updated portion of data is in a tree that fits entirely in memory.
+As described in the [lsm paper], we propose splitting the logical tree into several physical pieces so that the most-recently-updated portion of data is in a tree that fits entirely in memory.
 
 <center><img alt="Figure from LSM paper" src="lsm-fig-components.png" width="66%" /></center>
 
@@ -101,7 +117,13 @@ Both of these issues could be overcome by recreating Bloom filters from scratch 
 
 ### Merging
 
-Ignoring Bloom filters, merging files is be equivalent to a cheap cursor scan through the files and a bulk load of the new file, all of which WiredTiger does efficiently and with minimal memory.  Since the files are read-only, this could be done in a separate cache or even in a separate process.
+Ignoring Bloom filters, merging files involves:
+
+1. a parallel cursor scan through each file being merged and a bulk load into the new file;
+2. if all cursors reference different keys, choose the cursor with the smallest key, if the value is non-empty, insert it into the new tree and move the cursor to the next record;
+3. if multiple cursors reference the same key, the newest value is inserted (if non-empty) and all of the the equal cursors are moved to the next value.
+
+WiredTiger does all of these steps efficiently, working one page at a time.  Since the files are read-only, this could be done in a separate cache or even in a separate process.
 
 Bloom filters are simple to merge if they are all logically the same sized bitmap: then the resulting Bloom filter is a logical OR of the component filters, and can also be constructed with a cursor scan and bulk load.
 
@@ -109,7 +131,7 @@ Bloom filters can be built lazily for an on-disk file: when complete, it can sta
 
 When on-disk operations are complete, the schema table will be updated to refer to the new files.  Sessions opening cursors on LSM trees need to periodically check the schema table, and if it has changed, open the new files and close the obsolete ones.  Once the reference count on obsolete files goes to zero, they can be closed and dropped.
 
-TODO: describe the schema table entries for LSM trees and the notification / locking mechanism for background operations.
+Background processes: while merging can potentially be done in a background process, dropping old files can only be done safely in the main server process, because it is the only place where open references to files can be tracked.
 
 TODO: describe the merging policy (when a set of files are selected for merging).  The balancing act is between the cost of the merges, extra disk space requirements and the cost of reading through many files.
 
@@ -139,6 +161,26 @@ Recall the Basho benchmark, inserting 100 million records with integer keys (in 
  * expected read time of non-existent record: 5% of 0.1ms + 95% of 0.1ms + 5% of (95% of 1ms + ...) = ~0.1ms
  * expected read time of existing record: 5% of 0.1ms + 95% of 0.1ms + 90% of 0.1ms + 80% of 0.1ms + 1ms = ~1.3ms
 
+## Implementation Notes
+
+The implementation will primarily consist of two parts:
+
+1. A cursor implementation for reading and writing an LSM tree; and
+2. An implementation of WT_SESSION::sync that merges stable trees to reduce the time required to read from trees.
+
+Each component of an LSM tree will be an ordinary btree file.  No changes will be required to the btree layer: files do not know they are part of an LSM tree.
+
+Bloom filters will be implemented with a column store bitmap (with single bit values).  The bitmap will be created by scanning a stable file, computing the bitmap in memory, then bulk-loading the bits into the file.  Since the files are read-only, there is no complexity about scaling the bitmaps: we know the number of records in advance.
+
+TODO: describe the schema table entries for LSM trees and the notification / locking mechanism for background operations.
+
+## Project Planning
+
+* Schema file changes to manage multiple components: 2 days
+* Cursor implementation: 2 weeks
+* Synchronization / notification of schema changes: 1 week
+* Merge implementation: 1 week
+
 ## References
 
 [lsm paper]: http://www.cs.umb.edu/~poneil/lsmtree.pdf
@@ -146,6 +188,9 @@ Recall the Basho benchmark, inserting 100 million records with integer keys (in 
 
 [basho bench]: http://basho.com/blog/technical/2011/07/01/Leveling-the-Field/ "Basho Benchmark of LevelDB"
 [basho bench][]
+
+[scalable bloom]: http://gsd.di.uminho.pt/members/cbm/ps/dbloom.pdf
+[scalable bloom][]
 
 [bloom lesshash]: http://www.eecs.harvard.edu/~michaelm/CS223/lesshash.pdf "how to combine two hash functions to build a Bloom filter with arbitrary numbers of bits per key"
 [bloom lesshash][]
