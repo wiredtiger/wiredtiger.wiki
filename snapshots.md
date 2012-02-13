@@ -107,6 +107,12 @@ Add support for read-only cursors, either add checks in cursor methods or have r
 
 Discards all snapshots, salvages the file and creates an unnamed snapshot.
 
+##### Btree verify support:
+
+Verifies all of the snapshots in the file (there's going to need to be some work to avoid repeatedly verifying the same physical pages over and over).  Additionally, it might be worth while having a mode where verify would clean up the free list (after verification, we'd know which pages should be a on a free-list but aren't), and discard any snapshots that didn't verify (it's a clean-up mode that avoids doing a full salvage of the file, some of the snapshots might be valid and we can use them).
+
+##### Other:
+
 Add a schema-level snapshot method for tables and files: the table code loops through its entries, snapshots each underlying WT_BTREE handle, the file code snapshots a single WT_BTREE handle.  File snapshot will be a call into the btree code (replacing the current sync code), which will use the eviction server to perform the sync call functionality, then call into the block manager to manipulate the allocated/discarded lists.
 
 The rest of this work is manipulating the allocated/discarded lists, and I'm planning to implement most of that in the block manager (which is a triumph of reality over layering).  I'd much rather not do it that way: what I'd prefer is to have the btree layer entirely own snapshots and the allocated/discarded lists (writing the lists out at each snapshot, reading, merging and and re-writing the lists when snapshots are deleted, and calling the block manager only to truly "free" blocks to the free list), and have the block manager only own the free list.  In other words, there's no reason the block manager needs to know anything about snapshots.   The problem is the btree layer only has logical address cookies as opposed to file offsets/length pairs.  This means the btree layer can't merge adjacent entries in the discard list (so we'll potentially write much larger discard lists and merging the discarded lists during snapshot deletion will be just concatenation), and we'll spend a lot more memory and CPU manipulating variable-length strings in the btree engine rather than manipulating fixed-size offset/length pairs in the block manager.
