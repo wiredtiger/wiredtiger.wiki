@@ -68,10 +68,9 @@ WT_SESSION.sync will take an additional configuration argument, "snapshot=name",
 Takes three additional configuration arguments:
 
 ```
-1. "snapshot=name", which opens a cursor on the specified snapshot,
-2. "snaptime=time", which opens a cursor on a snapshot at or as close as possible before the specified time,
-3. "snapafter=time", which opens a cursor on a snapshot at or as close as possible after the specified time,
-4. "readonly", which opens a read-only cursor.
+1. "snapshot=name", which opens a read-only cursor on the specified snapshot,
+2. "snaptime=time", which opens a read-only cursor on a snapshot at or as close as possible before the specified time,
+3. "snapafter=time", which opens a read-only cursor on a snapshot at or as close as possible after the specified time.
 ```
 
 If a snapshot is specified, a read-only cursor is returned into the snapshot.   If no snapshot is specified, the last snapshot is read, a live tree is created, and a writable cursor is returned into the live tree.
@@ -95,7 +94,7 @@ Split apart the code in btree/bt_handle.c and move most of __wt_btree_open() and
 
 Change the schema-level cursor open code to handle snapshot identification, defaulting to the last snapshot in the file the case of no snapshot being specified.
 
-Add support for read-only cursors, either add checks in cursor methods or have read-only cursors fill in references to __wt_cursor_notsup() for set_key, set_value, insert, update, and remove methods.
+A snapshot cursor's set_key, set_value, insert, update, and remove methods should be references to __wt_cursor_notsup().
 
 ##### Btree salvage support:
 
@@ -143,8 +142,6 @@ The problem with supporting writable snapshots is the algorithm used in snapshot
 
 ### Questions:
 
-1. We don't currently support "read-only" cursors.  Since a snapshot's cursor will be read-only by definition and we'll have to check that in the cursor methods, I'm surfacing a read-only configuration option for applications that returns a read-only cursor.
+1. I'm planning to use the current locking mechanisms here, that is, instead of opening a "file" described in the schema table, we'll be opening a "snapshot" described in the schema table.  Does that increase in the number of objects being handled in the schema layer cause problems?
 
-2. I'm planning to use the current locking mechanisms here, that is, instead of opening a "file" described in the schema table, we'll be opening a "snapshot" described in the schema table.  Does that increase in the number of objects being handled in the schema layer cause problems?
-
-3. We're treating "snapshot" and "consistency point" as the same thing in this design, and that's not necessary, we could create snapshots that weren't consistent until some future time: is that worth doing?
+2. We're treating "snapshot" and "consistency point" as the same thing in this design, and that's not necessary, we could create snapshots that weren't consistent until some future time.  The advantage is that a snapshot could be done lazily, so a snapshot of a complex object (table) could be consistent: we'd block table modifications only long enough to update meta-data in each underlying file of the table and then do copy-on-write until the snapshot was complete.   In the current design, the only way to make the snapshot of a complex object consistent is to block modifications until each underlying file finishes its snapshot, which potentially requires waiting for a large amount of disk I/O. 
