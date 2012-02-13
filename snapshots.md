@@ -139,6 +139,8 @@ block-manager.snapshot_remove(
 
 Alternatively, we could avoid the snapshot-create API by setting a flag whenever the root page is written, what we're saying then is that the act of writing the root page creates a snapshot.
 
+The snapshot-creation code should flush the file to disk, before returning success.
+
 We'll need a snapshot-remove API regardless, the block manager needs to know which two snapshots are being merged.   (There is also a bit of confusion here as to the level of the system that will be responsible for ensuring that free'd blocks, loaded into the file's free list, are not subsequently lost should the system crash: I've been thinking we could always do a snapshot of the live tree as part of doing a snapshot removal, but a better approach might be to delay snapshot removal from the schema file until either a snapshot is done normally?)
 
 ### Writable snapshots:
