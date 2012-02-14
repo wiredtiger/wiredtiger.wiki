@@ -51,16 +51,22 @@ Tables can be created over LSM trees with an extension to the `WT_SESSION::creat
 session->create(session, "table:T", "type=lsm");
 ```
 
-The default `type` will continue to be `file`.
+The default `type` will continue to be `btree`.
 
 Applications can configure an LSM tree with Bloom filters with the following syntax:
 
 ```c
-session->create(session, "lsm:bucket", "bloom=error_probability");
+session->create(session, "lsm:bucket", "type=lsm,bloom=error_probability");
 ```
+
+> [keith] We can implement and roll-out the LSM trees before we do bloom filters.
 
 In an LSM tree, files need to be merged to bound the time required to read a record.  This will be triggered by a call to `WT_SESSION::sync` on an LSM tree.
 
+> [keith] Why would sync do the merge?   That's going to make snapshots even slower than they are now.  Also, there's no code commonality, merges don't share any code with sync.
+
+> [keith] We want to merge the LSM trees from the command line wt utility, but, a merge has to update the schema file, which the wt utility can't do in a running system.
+  
 ### Caveats
 
 If a bloom filter is required, the application will need to supply sizing configuration when the LSM tree is created.
@@ -71,11 +77,30 @@ As described in the [lsm paper], we propose splitting the logical tree into seve
 
 <center><img alt="Figure from LSM paper" src="lsm-fig-components.png" width="66%" /></center>
 
-Once the in-memory tree reaches a threshold size, a new in-memory tree will be created and the old tree synced to disk.  Once written to disk, trees are never modified, though they are merged in the background with other on-disk trees to minimize the cost of reads.
+Once the in-memory tree reaches a threshold size, a new in-memory tree will be created and the old tree synced to disk.  Once written to disk, trees are read-only, though they are merged in the background with other on-disk trees to minimize the cost of reads.
+
+> [keith] Should the threshold size be configurable?
+
+> [keith] Do you intend to sync the tree explicitly, or let eviction gradually push it out?
 
 With this structure, "blind writes" can be performed entirely on the in-memory tree.  This corresponds to the `"overwrite"` configuration in the WiredTiger `open_cursor` method.
 
 Deletes will be implemented by inserting an empty record into the in-memory tree.  Applications will not be permitted to store empty records in LSM trees.
+
+> [keith]
+Did you consider a separate tree that holds the deleted values, that is, each LSM has two trees, one of which is the existing values, one of which are the deleted values?   If there aren't many deleted values (and for many workloads there won't be, this is a high-rate-of-insert design), the deleted tree should be small.
+
+> > [michael]
+I did think about it a little.  My concern is that it makes every operation access twice as many btrees.  Even blind inserts would need to make sure the key being inserted is not in the deleted tree.  If the deleted tree is small, that extra lookup may not cost much, but it will be a bottleneck for concurrent inserts.
+> >
+That said, the more I think about it, the less I like empty values.  One additional problem they cause is that indices make extensive use of empty values, and indices are one of the places where LSM trees are particularly useful.
+> >
+Another thought I had was to modify values on the way through to create an out-of-bound value (in effect, adding a "deleted" column), but that is space inefficient and doesn't work for fixed-width values.
+> >
+I guess I could live with a tree of deleted items (per LSM component), but only create the tree lazily when the first record is deleted.  Then the extra checks can be skipped for workloads with no deletes...  I'm pretty sure that's going to lead to some ugliness but I think I can make it work.  It's the best idea I've got at the moment.
+
+> > > [keith]
+I was thinking of some kind of encoding in the cursor layer, too.  What fixed-width values are you concerned with?  Column-store is already LSM-like because you can only insert at the tail of the tree, so I think we're only talking about row-store btrees.  So, imagine a cheap encoding: any entry that's a single 0x1 byte is a deleted entry.  If the application attempts to insert a single 0x1 byte as the key, we make it two 0x1 bytes (any get/set of byte-strings consisting of only 0x1 bytes get one additional 0x1 byte appended/discarded from the byte string in the LSM cursor functions).   Given a low probability of actually inserting strings of 0x1 bytes, it's cheap computationally, it's space efficient, and we can discard the 0x1 bytes during the merge if we want to. 
 
 Operations that need to check for existence of records, including search as well as checked inserts and updates, use the following algorithm:
 
@@ -114,6 +139,13 @@ We plan to optionally create one Bloom filter in the background for each tree on
 * Bloom filters can't handle deletes.  Tombstone records could be ignored, making reads of deleted records more expensive than reads of records that were never inserted; or deleted keys could be used to populate a separate Bloom filter, but the false positives mean that isn't particularly useful.
 
 Both of these issues could be overcome by recreating Bloom filters from scratch after merging trees.  However, that may make the merge phase more computationally expensive, and it will use more RAM than a simple merge.
+
+> [keith] Building a new bloom filter for a merged tree by merging the existing bloom filters seems only marginally faster than building a new bloom filter (assuming fast hash functions), and it's a background task anyway.   I wouldn't wed myself to the requirement that all bloom filters be the same size unless there's no disadvantage.   You note it's more computationally expensive, but it's LESS I/O expensive, we don't have to read the previous bloom filter from disk.
+
+> > [michael] Reading the Bloom filters should be tiny compared with reading the files: the advantage of merging them is that it can be done with a parallel cursor walk just like merging the data files.
+> >
+That said, we're walking the data anyway and if the Bloom filters don't fit in RAM, we have other problems.  OK, I think I'm convinced that it's simplest to just recreate Bloom filters from scratch during the merge.
+
 
 ### Merging
 
