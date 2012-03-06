@@ -2,6 +2,12 @@
 
 WiredTiger will support multiple snapshots for each file.
 
+> [mjc]  This document needs a motivation section: who is going to use snapshots? What are the use cases?  Why support both named and unnamed snapshots?  How would a user decide when to use snapshots: what are the tradeoffs?
+>
+> [mjc] Snapshots should be part of a durability story: in v1, WiredTiger makes no guarantees about data being preserved if there is a crash.  How much of that problem do snapshots solve?
+>
+> [mjc] We've thrashed some of this out in #167, including what I think of as the common case where snapshots are unnamed and deleted as soon as (1) there is a newer stable snapshot and (2) there are no readers of the snapshot.  It would be good to get the design doc updated to reflect that.
+
 This is a file format change, we will be storing additional information in the file for each snapshot.
 
 All snapshots will be uniquely numbered in time order, so it will be possible to determine from the schema file the order of the snapshots.
@@ -134,6 +140,12 @@ Alternatively, we could avoid the snapshot-create API by setting a flag whenever
 The snapshot-creation code should flush the file to disk, before returning success.
 
 We'll need a snapshot-remove API regardless, the block manager needs to know which two snapshots are being merged.   (There is also a bit of confusion here as to the level of the system that will be responsible for ensuring that free'd blocks, loaded into the file's free list, are not subsequently lost should the system crash: I've been thinking we could always do a snapshot of the live tree as part of doing a snapshot removal, but a better approach might be to delay snapshot removal from the schema file until either a snapshot is done normally?)
+
+> > [keith] I've been looking at the structure of the code with respect to the snapshot changes.
+> >
+> > [keith] The question is if a snapshot has its own WT_BTREE structure, or if there is a shared WT_BTREE structure referenced by all of the snapshots. We used to have a btree per file, mapping a WT_BTREE to a single file, but with snapshots that is no longer the case.
+>
+> [mjc] As discussed, it will be simplest for the schema layer if there is a 1:1 relationship between WT_BTREE handles and snapshots.  The code to lookup a btree handle will need to deal with snapshots, but that seems unavoidable.
 
 ### Writable snapshots:
 

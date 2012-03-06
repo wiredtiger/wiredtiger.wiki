@@ -55,9 +55,13 @@ The default `type` will continue to be `btree`.
 
 In an LSM tree, files need to be merged to bound the time required to read a record.  This will be triggered by a call to `WT_SESSION::sync` on an LSM tree.
 
-> [keith] Why would sync do the merge?   That's going to make snapshots even slower than they are now.  Also, there's no code commonality, merges don't share any code with sync.
-
-> [keith] We want to merge the LSM trees from the command line wt utility, but, a merge has to update the schema file, which the wt utility can't do in a running system.
+> > [keith] Why would sync do the merge?   That's going to make snapshots even slower than they are now.  Also, there's no code commonality, merges don't share any code with sync.
+>
+> [mjc] There's no inherent connection with snapshots.  Sync makes no other sense for LSM trees: once the in-memory piece is written to disk, it is never modified, so there is never a need to do a traditional sync on any chunk more than once.
+>
+> > [keith] We want to merge the LSM trees from the command line wt utility, but, a merge has to update the schema file, which the wt utility can't do in a running system.
+>
+> [mjc] Merging from a separate process will not be supported in the initial implementation.
   
 ## Design
 
@@ -67,28 +71,29 @@ As described in the [lsm paper], we propose splitting the logical tree into seve
 
 Once the in-memory tree reaches a threshold size, a new in-memory tree will be created and the old tree synced to disk.  Once written to disk, trees are read-only, though they are merged in the background with other on-disk trees to minimize the cost of reads.
 
-> [keith] Should the threshold size be configurable?
-
-> [keith] Do you intend to sync the tree explicitly, or let eviction gradually push it out?
+> > [keith] Should the threshold size be configurable?
+>
+> [mjc] Yes, the size will be configurable when the LSM tree is created (todo: config string syntax).
+>
+> > [keith] Do you intend to sync the tree explicitly, or let eviction gradually push it out?
+>
+> [mjc] Eviction is not involved as long as the in-memory chunk stays in cache.  The LSM code sits above the btree code, so it does not involve any direct interactions with eviction.  After a chunk is swapped out (and a new in-memory chunk is active), the LSM layer will sync the old chunk.  This may need an "async" sync, so the application thread doesn't have to wait for the sync to complete.
 
 With this structure, "blind writes" can be performed entirely on the in-memory tree.  This corresponds to the `"overwrite"` configuration in the WiredTiger `open_cursor` method.
 
 Deletes will be implemented by inserting an empty record into the in-memory tree.  Applications will not be permitted to store empty records in LSM trees.
 
-> [keith]
-Did you consider a separate tree that holds the deleted values, that is, each LSM has two trees, one of which is the existing values, one of which are the deleted values?   If there aren't many deleted values (and for many workloads there won't be, this is a high-rate-of-insert design), the deleted tree should be small.
-
-> > [michael]
-I did think about it a little.  My concern is that it makes every operation access twice as many btrees.  Even blind inserts would need to make sure the key being inserted is not in the deleted tree.  If the deleted tree is small, that extra lookup may not cost much, but it will be a bottleneck for concurrent inserts.
-> >
-That said, the more I think about it, the less I like empty values.  One additional problem they cause is that indices make extensive use of empty values, and indices are one of the places where LSM trees are particularly useful.
-> >
-Another thought I had was to modify values on the way through to create an out-of-bound value (in effect, adding a "deleted" column), but that is space inefficient and doesn't work for fixed-width values.
-> >
-I guess I could live with a tree of deleted items (per LSM component), but only create the tree lazily when the first record is deleted.  Then the extra checks can be skipped for workloads with no deletes...  I'm pretty sure that's going to lead to some ugliness but I think I can make it work.  It's the best idea I've got at the moment.
-
-> > > [keith]
-I was thinking of some kind of encoding in the cursor layer, too.  What fixed-width values are you concerned with?  Column-store is already LSM-like because you can only insert at the tail of the tree, so I think we're only talking about row-store btrees.  So, imagine a cheap encoding: any entry that's a single 0x1 byte is a deleted entry.  If the application attempts to insert a single 0x1 byte as the key, we make it two 0x1 bytes (any get/set of byte-strings consisting of only 0x1 bytes get one additional 0x1 byte appended/discarded from the byte string in the LSM cursor functions).   Given a low probability of actually inserting strings of 0x1 bytes, it's cheap computationally, it's space efficient, and we can discard the 0x1 bytes during the merge if we want to. 
+> > [keith] Did you consider a separate tree that holds the deleted values, that is, each LSM has two trees, one of which is the existing values, one of which are the deleted values?   If there aren't many deleted values (and for many workloads there won't be, this is a high-rate-of-insert design), the deleted tree should be small.
+>
+> [mjc] I did think about it a little.  My concern is that it makes every operation access twice as many btrees.  Even blind inserts would need to make sure the key being inserted is not in the deleted tree.  If the deleted tree is small, that extra lookup may not cost much, but it will be a bottleneck for concurrent inserts.
+>
+> [mjc] That said, the more I think about it, the less I like empty values.  One additional problem they cause is that indices make extensive use of empty values, and indices are one of the places where LSM trees are particularly useful.
+>
+> > [mjc] Another thought I had was to modify values on the way through to create an out-of-bound value (in effect, adding a "deleted" column), but that is space inefficient and doesn't work for fixed-width values.
+>
+> [keith] I was thinking of some kind of encoding in the cursor layer, too.  What fixed-width values are you concerned with?  Column-store is already LSM-like because you can only insert at the tail of the tree, so I think we're only talking about row-store btrees.  So, imagine a cheap encoding: any entry that's a single 0x1 byte is a deleted entry.  If the application attempts to insert a single 0x1 byte as the key, we make it two 0x1 bytes (any get/set of byte-strings consisting of only 0x1 bytes get one additional 0x1 byte appended/discarded from the byte string in the LSM cursor functions).   Given a low probability of actually inserting strings of 0x1 bytes, it's cheap computationally, it's space efficient, and we can discard the 0x1 bytes during the merge if we want to. 
+>
+> [mjc] OK, I'll go down that path.
 
 Operations that need to check for existence of records, including search as well as checked inserts and updates, use the following algorithm:
 
