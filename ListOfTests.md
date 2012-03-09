@@ -13,10 +13,14 @@ For now, we'll mark them as TODO until the test is written, then with the test f
 * wt printlog TODO: in future version
 * Testing implicitly created records: when you create a record past the maximum current record in a fixed-length column-store file, any skipped records are implicitly created with a value of 0. Here is a list of possibly interesting tests:
 
-1. Search should work for implicitly created records
-2. Search-near should succeed for implicitly created records (that is, an exact match is certain unless you're past the end of the table)
-3. Insert should fail for implicitly created records if the cursor isn't configured for "overwrite" (that is, the record is certain to exist unless you're past the end of the table)
-4. Remove should succeed for implicitly created records (that is, the record is certain to exist unless you're past the end of the table)
-5. Update should succeed for implicitly created records (that is, the record is certain to exist unless you're past the end of the table)
+    \+ Search should work for implicitly created records
+
+    \+ Search-near should succeed for implicitly created records (that is, an exact match is certain unless you're past the end of the table)
+
+    \+ Insert should fail for implicitly created records if the cursor isn't configured for "overwrite" (that is, the record is certain to exist unless you're past the end of the table)
+
+    \+ Remove should succeed for implicitly created records (that is, the record is certain to exist unless you're past the end of the table)
+
+    \+ Update should succeed for implicitly created records (that is, the record is certain to exist unless you're past the end of the table)
 
 * Test 'verbose' config option for wiredtiger_open. In python there are no callbacks, so we need to capture the output some other way.
