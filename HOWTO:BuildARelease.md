@@ -29,5 +29,5 @@ Then:
 * Update the `release` branch.  With git, this is:
     
     ```
-    git checkout master && git pull && git checkout release && git merge master && git push
+    git checkout master && git pull && git checkout release && git merge master && git push origin release
     ```
