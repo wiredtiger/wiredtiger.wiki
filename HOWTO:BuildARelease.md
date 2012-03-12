@@ -14,6 +14,7 @@ Then:
 ```
 hg log -r release: --template '{desc}\n\n'
 ```
+
 * Be sure to commit any changes (a local commit is sufficient).
 * Cut a release:
 
@@ -22,8 +23,8 @@ cd dist && sh s_release
 ```
 
  This will cut a release as of the latest commit in your current tree.  Uncommitted changes will not be included in the release.  The release package will be written to ../releases/wiredtiger-X.Y.Z.tar.bz2.
-* Sanity check the release by unpacking, then running `./configure && make check`
 
+* Sanity check the release by unpacking, then running `./configure && make check`
 * If required, tag the tree.  With Mercurial, that is `hg tag X.Y.Z`
 * Push changes to github.
 * Update the `release` branch.  With git, this is:
