@@ -8,26 +8,34 @@ You need:
 
 Then:
 
-* if required, bump the version by editing `dist/RELEASE` and running `s_all`.
-* if required, update the `NEWS` file with the changelog since the last release.  With Mercurial, I use the output from this then edit manually (removing anything that has no impact on applications):
+1. if required, bump the version by editing `dist/RELEASE` and running `s_all`.
+
+2. if required, update the `NEWS` file with the changelog since the last release.  With Mercurial, I use the output from this then edit manually (removing anything that has no impact on applications):
     
     ```
     hg log -r release: --template '{desc}\n\n'
     ```
 
-* Be sure to commit any changes (a local commit is sufficient).
-* Cut a release:
+3. Commit any changes (a local commit is sufficient).
+
+4. Cut a release:
     
     ``` 
     cd dist && sh s_release
     ```
     
     This will cut a release as of the latest commit in your current tree.  Uncommitted changes will not be included in the release.  The release package will be written to `../releases/wiredtiger-X.Y.Z.tar.bz2`.
-* Sanity check the release by unpacking, then running `./configure && make check`
-* If required, tag the tree.  With Mercurial, that is `hg tag X.Y.Z`
-* Push changes to github.
-* Update the `release` branch.  With git, this is:
+
+5. Sanity check the release by unpacking, then running `./configure && make check`
+
+6. If required, tag the tree.  With Mercurial, that is `hg tag X.Y.Z`
+
+7. Push changes to github.
+
+8. Update the `release` branch.  With git, this is:
     
     ```
     git checkout master && git pull && git checkout release && git merge master && git push origin release
     ```
+
+9. Announce the release on the Google Group's wiredtiger-users list.
