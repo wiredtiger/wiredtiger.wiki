@@ -1,6 +1,7 @@
 This is a list of specific tests that we'll need, in no particular order. For our general plan of action see TestPlan.
 For now, we'll mark them as TODO until the test is written, then with the test file they are in.
 
+* tiny files: create a file and then close it, make sure we can do standard operations on empty files (for example, dump, cursor-forward, cursor-backward, verify and salvage).
 * cursor test: preexisting N keys. Insert before first key and iterate. Insert after last key and iterate. TODO
 * "home" argument to wiredtiger_open() (sets the database directory) Done: test_config02.py
 * WIREDTIGER_HOME environment variable (sets the database directory if the "home_environment" configuration string is set for wiredtiger_open(), or if the "home_environment_priv" configuration string is set for wiredtiger_open() and the process has appropriate privileges. Done: test_config02.py and test_priv01.py
