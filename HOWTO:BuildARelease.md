@@ -35,7 +35,7 @@ Then:
 8. Update the `release` branch.  With git, this is:
     
     ```
-    git checkout master && git pull && git checkout release && git merge master && git push origin release
+    git checkout master && git pull -a && git merge develop && git push origin master
     ```
 
 9. Announce the release on the Google Group's wiredtiger-users list.
