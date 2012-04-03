@@ -13,7 +13,7 @@ Then:
 2. if required, update the `NEWS` file with the changelog since the last release.  With Mercurial, I use the output from this then edit manually (removing anything that has no impact on applications):
     
     ```
-    hg log -r release: --template '{desc}\n\n'
+    hg log -r master: --template '{desc}\n\n'
     ```
 
 3. Commit any changes (a local commit is sufficient).
