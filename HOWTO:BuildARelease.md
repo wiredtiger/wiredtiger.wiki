@@ -32,7 +32,7 @@ Then:
 
 7. Push changes to github.
 
-8. Update the `release` branch.  With git, this is:
+8. Update the `master` branch.  With git, this is:
     
     ```
     git checkout master && git pull -a && git merge develop && git push origin master
