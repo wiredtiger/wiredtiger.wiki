@@ -1,6 +1,7 @@
 This is a list of specific tests that we'll need, in no particular order. For our general plan of action see TestPlan.
 For now, we'll mark them as TODO until the test is written, then with the test file they are in.
 
+* test file truncation: if pages are deleted from a file, the file should shrink.
 * tiny files: create a file and then close it, make sure we can do standard operations on empty files (for example, dump, cursor-forward, cursor-backward, verify and salvage).
 * cursor test: preexisting N keys. Insert before first key and iterate. Insert after last key and iterate. TODO
 * "home" argument to wiredtiger_open() (sets the database directory) Done: test_config02.py
