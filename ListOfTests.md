@@ -2,6 +2,7 @@ This is a list of specific tests that we'll need, in no particular order. For ou
 For now, we'll mark them as TODO until the test is written, then with the test file they are in.
 
 * snapshot: test/format doesn't test that snapshots are correct.  Can we add a test to the test suite where we snapshot objects and check back after additional operations, to be sure the content of the snapshot is correct?
+* snapshot: test the snapshot-drop group operations: snap-from, snap-to, snap-all, ensure we drop the right set of snapshots, including any default snapshots that appear, test that creating a named snapshot drops any existing default snapshots.
 * test file truncation: if pages are deleted from a file, the file should shrink.
 * tiny files: create a file and then close it, make sure we can do standard operations on empty files (for example, dump, cursor-forward, cursor-backward, verify and salvage).
 * cursor test: preexisting N keys. Insert before first key and iterate. Insert after last key and iterate. TODO
