@@ -8,7 +8,7 @@ Intended uses of snapshots are:
 
 Snapshots are not writable clones, and it is not possible to modify snapshots (see the implementation notes for a short discussion of the reasons). 
 
-Snapshots are always named: applications can name snapshots using arbitrary strings, internal snapshots (snapshots created by closing a modified file (WT_SESSION.close), or flushing a modified file (WT_SESSION.sync without specifying a snapshot name), will use the name "WiredTigerInternal").   Applications may not open "unnamed" snapshots, except as a result of opening the object without naming a snapshot.
+Snapshots are always named: applications can name snapshots using arbitrary strings, internal snapshots (snapshots created by closing a modified file (WT_SESSION.close), or flushing a modified file (WT_SESSION.sync without specifying a snapshot name), will use the name "WiredTigerInternalSnapshot").   Applications may not open "unnamed" snapshots, except as a result of opening the object without naming a snapshot.
 
 Creating a new named or unnamed snapshot deletes all previous snapshots of that name, as well as all unnamed snapshots, that is, there is never more than a single snapshot of any name.   If a snapshot which would be deleted is currently open in a cursor, the attempt to create a snapshot will fail.  Any snapshot may be deleted if it has no open cursor, it is not a requirement the snapshots be deleted in any particular order.
 
