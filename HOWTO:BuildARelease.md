@@ -39,3 +39,5 @@ Then:
     ```
 
 9. Announce the release on the Google Group's wiredtiger-users list.
+
+10. Update the wiredtiger.github.com tree with the new documentation.
