@@ -1,14 +1,18 @@
-## HOWTOs
+# Ignored line
+
+# WiredTiger Wiki
+
+### HOWTOs
 
 * [[HOWTO:BuildARelease]]
 
-## Design docs
+### Design docs
 
 * [[LSMTrees]]
  * [[LSMTrees+Bloom]]
 * [[snapshots]]
 
-## Testing
+### Testing
 
 * [[TestPlan]]
 * [[ListOfTests]]
