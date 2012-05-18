@@ -1,13 +1,21 @@
+## 3rd party code built into WiredTiger binaries
+
+The WiredTiger library binary includes the following 3rd party software, distributed under the following licenses:
+
+| Location | License | Purpose |
+|----------|---------|---------|
+| `src/include/bitstring.i` | [Modified BSD](http://www.opensource.org/licenses/bsd-license.php) | Bitmap functions in C |
+| `src/include/queue.h` | [Modified BSD](http://www.opensource.org/licenses/bsd-license.php) | Basic data tructures in C |
+| `src/utilities/util_getopt.h` | [Modified BSD](http://www.opensource.org/licenses/bsd-license.php) | Command line parsing to avoid portability issues with `getopt` |
+
+
 ## 3rd party code included in the repository
 
-WiredTiger includes a number of 3rd party files in the main repository (and thus also in release packages).  The details are as follows:
+In addition, WiredTiger includes a number of 3rd party files in the source repository (and also in release packages).  These files are not included in any WiredTiger binaries.  The details are as follows:
 
 | Location | License | Purpose |
 |----------|---------|---------|
 | `src/docs/tools/doxypy` | [GPLv2](http://gnu.org/licenses/gpl-2.0.html) | API documentation helper script for the Python API |
-| `src/include/bitstring.i` | [Modified BSD](http://www.opensource.org/licenses/bsd-license.php) | Bitmap functions in C |
-| `src/include/queue.h` | [Modified BSD](http://www.opensource.org/licenses/bsd-license.php) | Basic data tructures in C |
-| `src/utilities/util_getopt.h` | [Modified BSD](http://www.opensource.org/licenses/bsd-license.php) | Command line parsing to avoid portability issues with `getopt` |
 | `test/3rdparty/discover-*` | [Modified BSD](http://www.opensource.org/licenses/bsd-license.php) | Python unit test discovery (for Python versions prior to 2.7) |
 | `test/3rdparty/testscenarios-*` | [Modified BSD](http://www.opensource.org/licenses/bsd-license.php) | Python unit test support |
 | `test/3rdparty/testscenarios-*` | [MIT](http://www.opensource.org/licenses/mit-license.php) | Python unit test extensions |
@@ -15,7 +23,7 @@ WiredTiger includes a number of 3rd party files in the main repository (and thus
 
 ## Tools used to build packages
 
-WiredTiger uses a number of 3rd party tools to build release packages.  These tools are used under the following open source licenses:
+WiredTiger uses a number of 3rd party tools to build release packages that generate files in the release.  These tools are used under the following open source licenses:
 
 | Tool name | License | Purpose | Generated files |
 |-----------|---------|---------|-----------------|
