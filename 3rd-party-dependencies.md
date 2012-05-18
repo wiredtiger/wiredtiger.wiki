@@ -21,7 +21,7 @@ In addition, WiredTiger includes a number of 3rd party files in the source repos
 | `test/3rdparty/testscenarios-*` | [MIT](http://www.opensource.org/licenses/mit-license.php) | Python unit test extensions |
 
 
-## Tools used to build packages
+## Tools used to build release packages
 
 WiredTiger uses a number of 3rd party tools to build release packages that generate files in the release.  These tools are used under the following open source licenses:
 
