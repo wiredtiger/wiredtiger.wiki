@@ -47,3 +47,4 @@ Then:
     ```
 
 1. Announce the release on the Google Group's wiredtiger-users list.
+1. Announce the release on the WiredTiger "announce" list.
