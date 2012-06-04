@@ -13,7 +13,7 @@ Then:
 2. if required, update the `NEWS` file with the changelog since the last release.  With Mercurial, I use the output from this then edit manually (removing anything that has no impact on applications):
     
     ```
-    hg log -r master: --template '{desc}\n\n'
+    hg log -M -r master: --template '{desc}\n\n'
     ```
 
 3. Commit any changes (a local commit is sufficient).
@@ -41,3 +41,9 @@ Then:
 9. Announce the release on the Google Group's wiredtiger-users list.
 
 10. Update the wiredtiger.github.com tree with the new documentation.
+
+    ```
+    cd /path/to/wiredtiger.github.com
+    mkdir X.Y.Z
+    tar xjvf /path/to/wiredtiger-X.Y.Z-docs.tar.bz2 --strip-components 2 wiredtiger-X.Y.Z/docs
+    ````
