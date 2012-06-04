@@ -46,5 +46,6 @@ Then:
     tar xjvf /path/to/wiredtiger-X.Y.Z-docs.tar.bz2 --strip-components 2 wiredtiger-X.Y.Z/docs
     ```
 
-1. Announce the release on the Google Group's wiredtiger-users list.
+1. Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
 1. Announce the release on the WiredTiger "announce" list.
+1. Announce the release on the [WiredTiger Facebook page](https://www.facebook.com/WiredTigerInc) page.
