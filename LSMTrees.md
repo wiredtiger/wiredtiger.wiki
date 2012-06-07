@@ -152,13 +152,6 @@ Each component of an LSM tree will be an ordinary btree file.  No changes will b
 
 TODO: describe the schema table entries for LSM trees and the notification / locking mechanism for background operations.
 
-## Project Planning
-
-* Schema file changes to manage multiple components: 2 days
-* Cursor implementation: 2 weeks
-* Synchronization / notification of schema changes: 1 week
-* Merge implementation: 1 week
-
 ## References
 
 [lsm paper]: http://www.cs.umb.edu/~poneil/lsmtree.pdf
