@@ -87,11 +87,6 @@ Bloom filters will be implemented with a column store bitmap (with single bit va
 
 TODO: describe the schema table entries for Bloom filters.
 
-## Project Planning
-
-* Create a Bloom filter, update the schema table: 1 week
-* Cursor implementation: 1 week
-
 ## References
 
 [scalable bloom]: http://gsd.di.uminho.pt/members/cbm/ps/dbloom.pdf
