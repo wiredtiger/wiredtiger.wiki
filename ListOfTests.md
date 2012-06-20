@@ -1,5 +1,11 @@
 This is a list of specific tests that we'll need, in no particular order. For our general plan of action see TestPlan.
 
+* smoke-test the cursor.random method.
+
+* test that run-time configuration options can be configured at run-time, and that other can't (use the stats API to check the operation result)
+
+* test that options can be turned off (use the stats API to check the operation result)
+
 * test that snapshots are correct:
   1. for each file type
   2. create 10 snapshots, each with some small numbers of records
