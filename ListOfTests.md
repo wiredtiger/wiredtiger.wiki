@@ -2,6 +2,8 @@ This is a list of specific tests that we'll need, in no particular order. For ou
 
 * smoke-test the cursor.random method.
 
+* add tests for bulk cursors
+
 * test that run-time configuration options can be configured at run-time, and that other can't (use the stats API to check the operation result)
 
 * test that options can be turned off (use the stats API to check the operation result)
