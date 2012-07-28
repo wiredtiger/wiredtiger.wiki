@@ -1,10 +1,6 @@
 This is a list of specific tests that we'll need, in no particular order. For our general plan of action see TestPlan.
 
-* smoke-test the cursor.random method.
-
 * add tests for bulk cursors
-
-* add tests for duplicating cursors
 
 * test that run-time configuration options can be configured at run-time, and that other can't (use the stats API to check the operation result)
 
