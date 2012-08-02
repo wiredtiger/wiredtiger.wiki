@@ -152,6 +152,41 @@ Each component of an LSM tree will be an ordinary btree file.  No changes will b
 
 TODO: describe the schema table entries for LSM trees and the notification / locking mechanism for background operations.
 
+## Project Planning and Status
+
+* Data source interface for LSM implementation
+  <font color=blue>Completed</font>
+
+* Data structures to represent LSM state in memory
+  <font color=blue>Completed</font>
+
+* LSM implementation of data source interface
+  <font color=blue>Completed</font>
+
+* Implement LSM reads after deletion
+  <font color=orange>Partial</font>
+
+* Implement LSM file swap
+  <font color=orange>Partial</font>
+
+* Implement LSM major merge
+  <font color=red>Incomplete</font>
+
+* Allow tables / colgroups / indices on top of LSM trees
+  <font color=red>Incomplete</font>
+
+* Create a Bloom filter during merge
+  <font color=red>Incomplete</font>
+
+* Use Bloom filters during reads, if available
+  <font color=red>Incomplete</font>
+
+## Open issues
+
+* Supporting long-running transactional reads
+
+* File swap with transactions running at snapshot isolation.  In particular, ensure that concurrent transactions that update the same item will conflict, even if a file swap is necessary.  A possible solution is to delay new transactions from accessing the LSM tree until the file swap is complete, and all older update transactions are complete.
+
 ## References
 
 [lsm paper]: http://www.cs.umb.edu/~poneil/lsmtree.pdf
