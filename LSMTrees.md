@@ -183,9 +183,11 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
 
 ## Open issues
 
-* Supporting long-running transactional reads
+* Supporting long-running transactional reads: ideally, we would start long-running reads at a file boundary.  Long-running reads will also constrain either the boundaries for merges or when files can be discarded after a merge.
 
 * File swap with transactions running at snapshot isolation.  In particular, ensure that concurrent transactions that update the same item will conflict, even if a file swap is necessary.  A possible solution is to delay new transactions from accessing the LSM tree until the file swap is complete, and all older update transactions are complete.
+
+* Configuring skiplist depth for large trees: the in-memory tree is essentially a single leaf page where all of the data is contained in a skiplist.  Our current implementation has a compile-time maximum depth: we will need to make that configurable or the skiplist will start looking like a linked list.
 
 ## References
 
