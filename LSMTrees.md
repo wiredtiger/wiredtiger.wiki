@@ -155,33 +155,44 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
 ## Project Planning and Status
 
 * Data source interface for LSM implementation
-  <font color=blue>Completed</font>
+ * <font color=blue>Completed</font>
 
 * Data structures to represent LSM state in memory
-  <font color=blue>Completed</font>
+ * <font color=blue>Completed</font>
 
 * LSM implementation of data source interface
-  <font color=blue>Completed</font>
+ * <font color=blue>Completed</font>
 
 * Implement LSM reads after deletion
-  <font color=orange>Partial</font>
+ * <font color=orange>Partial</font>
 
 * Implement LSM file swap
-  <font color=orange>Partial</font>
+ * Swap out the top-level tree.
+ * Have a thread that requests a checkpoint on the old tree (the same thread will do merges).
+ * <font color=orange>Partial</font>
+
+* Represent LSM trees in metadata so they are properly persistent
+ * <font color=red>Incomplete</font>
 
 * Implement LSM major merge
-  <font color=red>Incomplete</font>
+ * <font color=red>Incomplete</font>
+
+* Handle locking for LSM trees
+ * This involves generalizing `session_btree.c` and `conn_btree.c` to work on generic "data source handles" rather than directly on `WT_BTREE` handles.  Then the btree code and LSM code can share the same handle locking.
+ * <font color=red>Incomplete</font>
 
 * Allow tables / colgroups / indices on top of LSM trees
-  <font color=red>Incomplete</font>
+ * <font color=red>Incomplete</font>
 
 * Create a Bloom filter during merge
-  <font color=red>Incomplete</font>
+ * <font color=red>Incomplete</font>
 
 * Use Bloom filters during reads, if available
-  <font color=red>Incomplete</font>
+ * <font color=red>Incomplete</font>
 
 ## Open issues
+
+* We will use empty values as tombstones.  This significantly simplifies the implementation, but may cause problems for some applications.  In particular, indices on LSM trees will need to insert one-byte values that are never used, to work around this restriction.
 
 * Supporting long-running transactional reads: ideally, we would start long-running reads at a file boundary.  Long-running reads will also constrain either the boundaries for merges or when files can be discarded after a merge.
 
