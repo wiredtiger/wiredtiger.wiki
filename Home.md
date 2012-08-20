@@ -11,6 +11,7 @@
 * [[LSMTrees]]
  * [[LSMTrees+Bloom]]
 * [[snapshots]]
+* [[transactional fast truncate]]
 
 ### Testing
 
