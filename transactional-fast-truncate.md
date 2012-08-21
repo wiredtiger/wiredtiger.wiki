@@ -126,4 +126,11 @@ else
 
 Second, if the state is WT_REF_READING, we can no longer say the page hasn't been modified, we have to wait until the state settles to WT_REF_MEM or WT_REF_DELETED (then check the usual information).  That means reconciliation is spinning on a page state, waiting for a read to finish instantiating the page.  That is pretty unlikely to happen, but it's certainly possible.
 
+### Notes on concurrent operations
 
+<table>
+<tr><th>Phase</th><th>cursor access</th><th>checkpoint</th><th>LRU eviction</th><th>truncate</th></tr>
+<tr><td><b>truncate in progress</b></td><td>read page<br>instantiate <code>WT_UPDATE</code>s</td><td>treat as clean</td><td>ignore</td><td>?</td></tr>
+<tr><td><b>truncate rolling back</b></td><td>?</td><td>treat as clean</td><td>ignore</td><td>?</td></tr>
+<tr><td><b>truncate committed</b></td><td>create empty page</td><td>treat as empty</td><td>ignore</td><td>treat as empty<br>i.e., ignore</td></tr>
+</table>
