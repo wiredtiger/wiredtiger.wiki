@@ -177,6 +177,9 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
 * Implement LSM major merge (including the oldest chunk)
  * <font color=blue>Completed</font>
 
+* Drop obsolete chunks after a merge.  This can opportunistically try to drop chunks: if they are busy, just keep them on a list and retry later.
+ * <font color=red>Incomplete</font>
+
 * Implement LSM minor merge (not including the oldest chunk)
  * <font color=red>Incomplete</font> -- the issues here are (a) configuring a
    cursor to only read from a subset of the chunks, and (b) returning
