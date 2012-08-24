@@ -186,11 +186,20 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
    tombstones from cursor scans rather than skipping those records (in case
    the record exists in an older chunk).
 
+* split cache_resident into "no_eviction" and "no_hazard_references" -- this will allow LSM to safely turn eviction off and then on for the in-memory chunk.  While there, check that "no_eviction" disables forced eviction.
+ * <font color=red>Incomplete</font>
+
 * Handle locking for LSM trees
  * This involves generalizing `session_btree.c` and `conn_btree.c` to work on generic "data source handles" rather than directly on `WT_BTREE` handles.  Then the btree code and LSM code can share the same handle locking.
  * <font color=red>Incomplete</font>
 
+* Schema-level operations for LSM trees -- drop, rename
+ * <font color=red>Incomplete</font> -- needs handle locking.
+
 * Use a special, non-empty tombstone
+ * <font color=red>Incomplete</font>, not planned to fix for 1.3
+
+* Allow in-memory chunks larger than 4GB
  * <font color=red>Incomplete</font>, not planned to fix for 1.3
 
 * Allow tables / colgroups / indices on top of LSM trees
