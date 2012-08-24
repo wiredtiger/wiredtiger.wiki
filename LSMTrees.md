@@ -205,6 +205,15 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
 * Allow tables / colgroups / indices on top of LSM trees
  * <font color=red>Incomplete</font>, not planned for 1.3.
 
+* Update the utility to deal with LSM trees.
+ * create
+ * dump, load
+ * <font color=red>Incomplete</font>
+
+* LSM API issues
+ * check the `key_format`: don't allow row-store LSM trees
+ * disable bulk loads into LSM trees
+
 * Create a Bloom filter during merge
  * <font color=red>Incomplete</font>
 
