@@ -164,25 +164,34 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
  * <font color=blue>Completed</font>
 
 * Implement LSM reads after deletion
- * <font color=orange>Partial</font>
+ * <font color=blue>Completed</font>
 
 * Implement LSM file swap
  * Swap out the top-level tree.
  * Have a thread that requests a checkpoint on the old tree (the same thread will do merges).
- * <font color=orange>Partial</font>
+ * <font color=orange>Partial</font> -- not yet checking that updates are complete on old chunks before running the checkpoint.  This includes concurrent cursors and uncommitted transactions.
 
 * Represent LSM trees in metadata so they are properly persistent
- * <font color=red>Incomplete</font>
+ * <font color=blue>Completed</font>
 
-* Implement LSM major merge
- * <font color=red>Incomplete</font>
+* Implement LSM major merge (including the oldest chunk)
+ * <font color=blue>Completed</font>
+
+* Implement LSM minor merge (not including the oldest chunk)
+ * <font color=red>Incomplete</font> -- the issues here are (a) configuring a
+   cursor to only read from a subset of the chunks, and (b) returning
+   tombstones from cursor scans rather than skipping those records (in case
+   the record exists in an older chunk).
 
 * Handle locking for LSM trees
  * This involves generalizing `session_btree.c` and `conn_btree.c` to work on generic "data source handles" rather than directly on `WT_BTREE` handles.  Then the btree code and LSM code can share the same handle locking.
  * <font color=red>Incomplete</font>
 
+* Use a special, non-empty tombstone
+ * <font color=red>Incomplete</font>, not planned to fix for 1.3
+
 * Allow tables / colgroups / indices on top of LSM trees
- * <font color=red>Incomplete</font>
+ * <font color=red>Incomplete</font>, not planned for 1.3.
 
 * Create a Bloom filter during merge
  * <font color=red>Incomplete</font>
