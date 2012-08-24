@@ -169,7 +169,7 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
 * Implement LSM file swap
  * Swap out the top-level tree.
  * Have a thread that requests a checkpoint on the old tree (the same thread will do merges).
- * <font color=orange>Partial</font> -- not yet checking that updates are complete on old chunks before running the checkpoint.  This includes concurrent cursors and uncommitted transactions.
+ * <font color=orange>Partial</font> -- not yet checking that updates are complete on old chunks before running the checkpoint.  This includes concurrent cursors and uncommitted transactions.  Also, need to detect conflicts between concurrent snapshot isolation transactions, where one update is in chunk N and another in chunk N + 1.
 
 * Represent LSM trees in metadata so they are properly persistent
  * <font color=blue>Completed</font>
