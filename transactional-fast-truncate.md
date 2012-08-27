@@ -58,6 +58,17 @@ We have to "modify" the page while we have it "locked", we're not in a serialize
 <p>
 I've reviewed the WT_REF_LOCKED state and the only problem I see is the code in __evict_page_request_walk() that blindly sets WT_REF_LOCKED regardless of the previous state.   If we changed that code to only set WT_REF_LOCKED if the previous state was WT_REF_MEM, I think we can think of WT_REF_LOCKED as a general "lock this WT_REF structure state", but I want you to review and agree.  It also seems to me we would replace WT_REF_READING with WT_REF_LOCKED?</font>
 
+<font color=blue>Do you mean this code in `__evict_page_request_walk`?</font>
+
+```
+		WT_ASSERT(session, ref->state == WT_REF_EVICT_FORCE);
+		ref->state = WT_REF_LOCKED;
+```
+
+<font color=blue>It doesn't look blind to me -- we're always switching from `WT_REF_EVICT_FORCE` to `WT_REF_LOCKED`.</font>
+
+<font color=blue>I think it should be fine to use `WT_REF_LOCKED` everywhere, including the current case of `WT_REF_READING`.</font>
+
 ### Truncate rollback:
 
 Change __wt_txn_rollback to additionally walk the list of WT_REF's the operation has modified, and revert the pages to WT_REF_DISK if they have not been instantiated by a read, or clean up the pages if they have been instantiated by a read.
@@ -138,6 +149,9 @@ Here's what the reader thread does:
 
 <font color=green>Michael, I'm not confident about the setting of the transaction ID for the first update to the page; is that correct and/or necessary?</font>
 
+<font color=blue>Yes, that is correct -- it should be the earliest txnid of a
+`WT_UPDATE` on the page.</font>
+
 ### Cursor reads
 
 Cursor iterators have the information available to avoid reading a page if the deleted records are visible to them: if walking a page and we find a WT_REF_DELETED slot, test if the deleted records are visible to us, in which case we skip the slot instead of instantiating it, at the cost of an atomic swap:
@@ -216,6 +230,9 @@ __page_modified(
 ```
 
 <font color=green>I've expanded on this code to include the spin until a page is resolved.  The problem here is if we've done a truncate, then subsequently a reading thread is forcing us to instantiate the page, and then a checkpoint happens, the checkpoint potentially waits on the page to be read.  I think I'm OK with that because the checkpoint is waiting on lots of write I/O, what's a bit more read I/O going to matter?</font>
+
+<font color=blue>That seems okay, but shouldn't the read of `ref->page` move
+inside the loop?</font>
 
 ### Notes on concurrent operations
 
