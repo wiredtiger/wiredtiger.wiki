@@ -217,6 +217,9 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
  * check the `key_format`: don't allow row-store LSM trees
  * disable bulk loads into LSM trees
 
+* Turn debugging output into verbose messaages.
+ * <font color=red>Incomplete</font>
+
 * Create a Bloom filter during merge
  * <font color=red>Incomplete</font>
  * missing from LSM for Bloom support:
