@@ -187,11 +187,11 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
    the record exists in an older chunk).
 
 * split cache_resident into "no_eviction" and "no_hazard_references" -- this will allow LSM to safely turn eviction off and then on for the in-memory chunk.  While there, check that "no_eviction" disables forced eviction.
- * <font color=red>Incomplete</font>
+ * <font color=blue>Complete</font>
 
 * Handle locking for LSM trees
  * This involves generalizing `session_btree.c` and `conn_btree.c` to work on generic "data source handles" rather than directly on `WT_BTREE` handles.  Then the btree code and LSM code can share the same handle locking.
- * <font color=red>Incomplete</font>
+ * <font color=orange>Partial</font>
 
 * Schema-level operations for LSM trees -- drop, rename
  * <font color=red>Incomplete</font> -- needs handle locking.
