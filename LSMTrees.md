@@ -219,6 +219,10 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
 
 * Create a Bloom filter during merge
  * <font color=red>Incomplete</font>
+ * missing from LSM for Bloom support:
+  * configuration API,
+  * tracking expected #records in a merge,
+  * representation of Bloom filter in LSM metadata / Bloom filter naming scheme.
 
 * Use Bloom filters during reads, if available
  * <font color=red>Incomplete</font>
