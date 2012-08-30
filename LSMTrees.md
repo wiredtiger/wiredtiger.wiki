@@ -210,6 +210,9 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
  * dump, load
  * <font color=red>Incomplete</font>
 
+* Update `test/format` to test LSM trees.
+ * <font color=orange>Partial</font>
+
 * LSM API issues
  * check the `key_format`: don't allow row-store LSM trees
  * disable bulk loads into LSM trees
