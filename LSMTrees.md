@@ -9,7 +9,9 @@ That is, inserts are very fast while the data set remains in cache, but once the
 1. once the data fills the cache, new inserts have some probability of going to a page that is not in cache, requiring a read; and
 2. the cache is full of dirty pages, so pages have to be written to free space in the cache before the read can be satisfied.
 
-### Benchmark
+### Benchmarks
+
+#### Basho Benchmark
 
 The Basho benchmark to evaluate LevelDB vs InnoDB [basho bench][] did the following:
 
@@ -19,6 +21,28 @@ The Basho benchmark to evaluate LevelDB vs InnoDB [basho bench][] did the follow
 In other words, a total of 10.4GB data (assuming 4 byte keys), where the key size is 400MB.
 
 The goal should be over 20K inserts / second, and the 99th percentile latency under 0.25ms.  This should be sustained regardless of data volume, which implies no I/O in the ordinary insert path.  In contrast, random reads have ~20ms 99th percentile latency and a throughput around 100 reads / second.
+
+### Level DB benchmark
+
+The Google Level DB code comes with a benchmark implementation. The benchmark is in the source package at: `doc/bench`
+
+There is an implementation of the benchmark using Wired Tiger LSM implementation. The diff file for adding the WiredTiger benchmark to the LevelDB 1.5.0 package is here:
+https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb-bench-wt.diff
+
+Apply the diff, then build Level DB with:
+
+```
+$ make && make db_bench
+$ env LDFLAGS="-L../wiredtiger/build_posix/.libs" CXXFLAGS="-I../wiredtiger/build_posix" make db_bench_wiredtiger
+```
+
+Replace the paths with locations of your (optimised) Wired Tiger build.
+
+The Wired Tiger benchmark runs best with a larger cache size. It can be run with:
+
+```
+$ ./db_bench_wiredtiger --cache_size=104857600
+```
 
 ## Constraints
 
