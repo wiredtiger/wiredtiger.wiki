@@ -29,7 +29,9 @@ The Google Level DB code comes with a benchmark implementation. The benchmark is
 There is an implementation of the benchmark using Wired Tiger LSM implementation. The diff file for adding the WiredTiger benchmark to the LevelDB 1.5.0 package is here:
 https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb-bench-wt.diff
 
-Apply the diff, then build Level DB with:
+1. Apply the diff,
+2. Check to be sure patch didn't put the file db_bench_wiredtiger.cc in the top-level directory, if it did, move that file to doc/bench/,
+3. Then build Level DB with:
 
 ```
 $ make && make db_bench
