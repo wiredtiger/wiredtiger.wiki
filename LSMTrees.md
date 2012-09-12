@@ -38,10 +38,25 @@ $ env LDFLAGS="-L../wiredtiger/build_posix/.libs" CXXFLAGS="-I../wiredtiger/buil
 
 Replace the paths with locations of your (optimised) Wired Tiger build.
 
+The benchmark will need to be able to find the Wired Tiger library files, if you built a shared library. It will also need to be able to find the snappy compression library (unless it was disabled in the db_bench_wiredtiger.cc source file).
+
 The Wired Tiger benchmark runs best with a larger cache size. It can be run with:
 
 ```
 $ ./db_bench_wiredtiger --cache_size=104857600
+```
+
+I personally disable snappy, and increase the hazard reference count. The following are the changes I made to db_bench_wiredtiger.cc:
+
+```c
+71c71
+< static bool FLAGS_compression = true;
+---
+> static bool FLAGS_compression = false;
+371c371
+<     config << "create,cache_size=" << FLAGS_cache_size;
+---
+>     config << "create,hazard_max=100,cache_size=" << FLAGS_cache_size;
 ```
 
 ## Constraints
