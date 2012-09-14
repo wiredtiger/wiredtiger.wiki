@@ -210,7 +210,8 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
 * Implement LSM file swap
  * Swap out the top-level tree.
  * Have a thread that requests a checkpoint on the old tree (the same thread will do merges).
- * <font color=orange>Partial</font> -- not yet checking that updates are complete on old chunks before running the checkpoint.  This includes concurrent cursors and uncommitted transactions.  Also, need to detect conflicts between concurrent snapshot isolation transactions, where one update is in chunk N and another in chunk N + 1.
+ * <font color=orange>Partial</font> -- uncommitted transactions after a
+ * switch may not be written.  Also, need to detect conflicts between concurrent snapshot isolation transactions, where one update is in chunk N and another in chunk N + 1.
 
 * Represent LSM trees in metadata so they are properly persistent
  * <font color=blue>Completed</font>
@@ -219,7 +220,7 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
  * <font color=blue>Completed</font>
 
 * Drop obsolete chunks after a merge.  This can opportunistically try to drop chunks: if they are busy, just keep them on a list and retry later.
- * <font color=red>Incomplete</font>
+ * <font color=blue>Completed</font>
 
 * Implement LSM minor merge (not including the oldest chunk)
  * <font color=red>Incomplete</font> -- the issues here are (a) configuring a
@@ -235,7 +236,7 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
  * <font color=orange>Partial</font>
 
 * Schema-level operations for LSM trees -- drop, rename
- * <font color=red>Incomplete</font> -- needs handle locking.
+ * <font color=blue>Completed</font>
 
 * Use a special, non-empty tombstone
  * <font color=red>Incomplete</font>, not planned to fix for 1.3
@@ -249,27 +250,26 @@ TODO: describe the schema table entries for LSM trees and the notification / loc
 * Update the utility to deal with LSM trees.
  * create
  * dump, load
- * <font color=red>Incomplete</font>
+ * <font color=blue>Completed</font>
 
 * Update `test/format` to test LSM trees.
- * <font color=orange>Partial</font>
+ * <font color=blue>Completed</font>
 
 * LSM API issues
  * check the `key_format`: don't allow row-store LSM trees
  * disable bulk loads into LSM trees
 
 * Turn debugging output into verbose messaages.
- * <font color=red>Incomplete</font>
+ * <font color=blue>Completed</font>
 
 * Create a Bloom filter during merge
- * <font color=red>Incomplete</font>
- * missing from LSM for Bloom support:
-  * configuration API,
-  * tracking expected #records in a merge,
-  * representation of Bloom filter in LSM metadata / Bloom filter naming scheme.
+ * configuration API,
+ * tracking expected #records in a merge,
+ * representation of Bloom filter in LSM metadata / Bloom filter naming scheme.
+ * <font color=blue>Completed</font>
 
 * Use Bloom filters during reads, if available
- * <font color=red>Incomplete</font>
+ * <font color=blue>Completed</font>
 
 ## Open issues
 
