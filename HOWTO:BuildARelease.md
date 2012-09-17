@@ -42,8 +42,9 @@ Then:
 
     ```
     cd /path/to/wiredtiger.github.com
-    mkdir X.Y.Z
-    tar xjvf /path/to/wiredtiger-X.Y.Z-docs.tar.bz2 --strip-components 2 wiredtiger-X.Y.Z/docs
+    VERSION=X.Y.Z
+    mkdir $VERSION && cd $VERSION
+    tar xjvf /path/to/wiredtiger-$VERSION-docs.tar.bz2 --strip-components 2 wiredtiger-$VERSION/docs
     ```
 
 1. Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
