@@ -47,6 +47,13 @@ Then:
     tar xjvf /path/to/wiredtiger-$VERSION-docs.tar.bz2 --strip-components 2 wiredtiger-$VERSION/docs
     ```
 
+1. Edit the landing page in `src/docs/top/main.dox`, generate and copy it into place:
+
+    ```
+    cd dist && sh s_docs -l
+    cp ../docs/top/* /path/to/wiredtiger.github.com
+    ```
+
 1. Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
 1. Announce the release on the WiredTiger "announce" list.
 1. Announce the release on the [WiredTiger Facebook page](https://www.facebook.com/WiredTigerInc) page.
