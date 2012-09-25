@@ -16,6 +16,13 @@ Then:
     hg log -M -r master: --template '{desc}\n\n'
     ```
 
+1. Edit the landing page in `src/docs/top/main.dox`, generate and copy it into place:
+
+    ```
+    cd dist && sh s_docs -l
+    cp ../docs/top/* /path/to/wiredtiger.github.com
+    ```
+
 1. Commit any changes (a local commit is sufficient).
 
 1. Cut a release:
@@ -45,13 +52,6 @@ Then:
     VERSION=X.Y.Z
     mkdir $VERSION && cd $VERSION
     tar xjvf /path/to/wiredtiger-$VERSION-docs.tar.bz2 --strip-components 2 wiredtiger-$VERSION/docs
-    ```
-
-1. Edit the landing page in `src/docs/top/main.dox`, generate and copy it into place:
-
-    ```
-    cd dist && sh s_docs -l
-    cp ../docs/top/* /path/to/wiredtiger.github.com
     ```
 
 1. Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
