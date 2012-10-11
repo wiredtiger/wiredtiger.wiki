@@ -13,7 +13,7 @@ Then:
 1. if required, update the `NEWS` file with the changelog since the last release.  With Mercurial, I use the output from this then edit manually (removing anything that has no impact on applications):
     
     ```
-    hg log -M -r master: --template '{desc}\n\n'
+    hg log -M -r master::. --template '{desc}\n\n'
     ```
 
 1. Edit the landing page in `src/docs/top/main.dox`, generate and copy it into place:
