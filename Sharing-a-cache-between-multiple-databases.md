@@ -26,7 +26,7 @@ The first connection will initialize the cache pool infrastructure, and start a 
 
 The cache configuration can't be changed by subsequent connections. Any configuration options specified by those connections will be ignored.
 
-## Implementation
+### Implementation
 
 The existing src/include/api.h WT_PROCESS structure will have a pointer to a shared resource structure added to it. The shared resource structure will contain:
 
@@ -63,4 +63,5 @@ The 'shared_resource' thread will:
 
 ## Open issues
 
-What happens if the connection that opened the shared pool is closed. How do we manage the life span of the cache pool thread. Can it safely live until the queue is empty?
+ * What happens if the connection that opened the shared pool is closed. How do we manage the life span of the cache pool thread. Can it safely live until the queue is empty?
+ * I have not yet planned how the read_pressure and write_pressure fields will be calculated. Probably using statistics kept by a connection about the cache. It's difficult because we really want those stats to be from a time window - since as connections are open for longer, the stats will become skewed.
