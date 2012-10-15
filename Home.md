@@ -12,7 +12,7 @@
  * [[LSMTrees+Bloom]]
 * [[snapshots]]
 * [[transactional fast truncate]]
-* [Shared cache pool](Sharing a cache between multiple databases)
+* [Shared cache pool](Sharing-a-cache-between-multiple-databases)
 
 ### Testing
 
