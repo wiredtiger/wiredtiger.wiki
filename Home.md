@@ -12,6 +12,7 @@
  * [[LSMTrees+Bloom]]
 * [[snapshots]]
 * [[transactional fast truncate]]
+* [[Shared cache pool]]
 
 ### Testing
 
