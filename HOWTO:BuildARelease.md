@@ -45,13 +45,15 @@ Then:
 
 1. If required, tag the tree.  With Mercurial, that is `hg tag X.Y.Z`
 
-1. Push changes to github.
+1. Push changes to github.  Use `git push --tags` if using git to create a tag.
 
 1. Update the `master` branch.  With git, this is:
     
     ```
     git checkout develop && git pull origin develop && git checkout master && git pull origin master && git merge develop && git push origin master
     ```
+
+1. Upload the release packages to https://github.com/wiredtiger/wiredtiger/downloads (documentation first).  While there, remove older releases.
 
 1. Update the wiredtiger.github.com tree with the new documentation.
 
