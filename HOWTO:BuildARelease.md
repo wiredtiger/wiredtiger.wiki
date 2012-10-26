@@ -8,6 +8,8 @@ You need:
 
 Then:
 
+1. Ensure that you are working on the develop branch.
+
 1. if required, bump the version by editing `RELEASE` and running `s_all`.
 
 1. if required, update the `NEWS` file with the changelog since the last release.  With Mercurial, I use the output from this then edit manually (removing anything that has no impact on applications):
@@ -15,6 +17,12 @@ Then:
     ```
     hg log -M -r master::. --template '{desc}\n\n'
     ```
+    
+    With Git I use:
+    ```
+    git log --pretty=medium origin/master..develop
+    ```
+    It is possible to replace ```--pretty=medium``` with ```--oneline```, but that will truncate any multi paragraph commit descriptions.
 
 1. Edit the landing page in `src/docs/top/main.dox`, generate and copy it into place:
 
