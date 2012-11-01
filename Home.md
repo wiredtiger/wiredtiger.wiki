@@ -12,7 +12,7 @@
  * [[LSMTrees+Bloom]]
 * [[snapshots]]
 * [[transactional fast truncate]]
-* [Shared cache pool](Sharing-a-cache-between-multiple-databases)
+* [Shared cache pool](https://github.com/wiredtiger/wiredtiger/wiki/Sharing-a-cache-between-multiple-databases)
 
 ### Testing
 
