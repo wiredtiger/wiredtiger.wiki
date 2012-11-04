@@ -87,6 +87,11 @@ https://github.com/wiredtiger/wiredtiger/pull/377
 
 Solution 3) has not been implemented, but is a simple change based on 2.
 
+> Keith:
+After reviewing this, I'm switching my choice from #3 to #1; could we create a new thread the first time a cache pool is specified that has its own session, the same way the eviction thread has its own session?  If the connection exits, that session would have to close, and so the balancing thread would have to find a new connection & open a new session, but I think that's safe.
+>
+I think this thread should set a timer and wake up every few seconds to re-balance, of course, connection exit will need to wake it as well.
+
 ### Locking
 
 We already have a process wide lock that is used to ensure only a single connection to a database is opened at any one time.
@@ -98,6 +103,9 @@ There are two choices:
 
 The current implementation uses the second option, but could be simplified.
 
+> Keith:
+The work done during balancing is minimal enough that I don't think it matters that a connection open would be blocked for such a short period of time.   Regardless, I don't feel strongly.
+
 ### Cache overdraft
 
 At the moment we allocate a connection cache if we can find another connection that we can take it from. We don't wait for a connection to reduce the amount of cache actually in use before allowing the other connection to begin using it's allocated chunk.
@@ -108,3 +116,31 @@ This could be a large overhead if many new connections are started in parallel.
 
 We can add code to wait for a connection to give up it's share of the pool before proceeding, but that will block new connections - meaning it can take an indeterminate amount of time for a connection to open.
 
+> Keith:
+I think the chance of many new connections being started, in parallel, after the cache is already established and in use, are minimal -- I don't think we should worry about this until there is a work-load we're trying to handle that has a problem with the simpler solution.
+
+### Chunk and quota configurations:
+
+> Keith:
+I would like to understand the use-cases that made you want "quota" and "chunk" configurations.
+
+### Multiple cache structures:
+
+> Keith:
+I suggest we split the existing cache structure (btree/bt_cache.c, include/cache.h) into two parts, eviction information and cache information, and move the cache information into the cache pool structure, that way there's a single piece of cache information that may or may not be shared and/or participate in balancing, and a separate piece of eviction information that's owned and operated by the eviction thread.  This adds some complexity (don't start the balance thread until there's a named pool), but it simplifies at least as many things as it complicates.   Specifically, the cache balance thread "owns" the cache information, and the cache information isn't split between two structures.   I would suggest we rename the WT_CACHE_POOL_ENTRY structure to be WT_CACHE, and the eviction information from WT_CACHE would become some new structure (WT_EVICT?)   This isn't a big change, it's really just a bunch of data shuffling.
+>
+The only question, I think, is where the read-generation value belongs.  Right now, read-generations are local to the database, so there's no relationship between read generation values in a shared cache -- I think that's correct, I'd leave it the way it is, but I wanted to raise it as a question.
+
+### Cache configuration:
+
+> Keith:
+I think we should create a new cache configuration string that takes a set of values.
+```
+cache=(size=N,name="string",eviction_target=N,eviction_trigger=N,chunk=N,quota=N)
+```
+>
+My reasoning is it avoids programmatic mistakes, simplifies API interactions, simplifies the code (we don't have to compare two separate sets of values), and results in fewer configuration strings.
+>
+We already have the notion of configuration strings that take multiple values. For example, "drop=(June,July)", or even something like "key_format=r,value_format=S" is a group of multiple values.
+>
+Also, I think that "eviction_target" and "eviction_trigger" are part of this question: it doesn't make sense to me that different eviction threads would operate in the same cache with different target & trigger configurations, since it would be impossible to make them meaningful as the amount of memory "owned" by any particular eviction thread shifted during re-balancing. I can squint and rationalize the reverse: whatever chunk of memory a particular eviction thread owns, it treats it using the boundaries set by the global target/trigger values, and therefore the overall target/trigger values are respected.
