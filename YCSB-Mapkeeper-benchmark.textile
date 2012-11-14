@@ -1,16 +1,16 @@
 h2. Introduction
 
-The goal of this benchmark is to compare WiredTiger, MySQL and LevelDB for disk I/O bound, multiple-reader/multiple-writer workload.
+The goal of this benchmark is to compare WiredTiger, MySQL and LevelDB for disk I/O bound, multiple-reader/multiple-writer workload, based on the original "YCSB mapkeeper":https://github.com/m1ch1/mapkeeper/wiki/MySQL-vs.-LevelDB benchmark.
 
 h2. Configurations
 
-The benchmark code used can be cloned from github:
+The YCSB mapkeeper benchmark code used can be cloned from github:
 
-https://github.com/wiredtiger/mapkeeper
+"https://github.com/wiredtiger/mapkeeper":https://github.com/wiredtiger/mapkeeper
 
-This page has information on the process for setting up other dependencies required to run the YCSB benchmark:
+This page has information on the process for setting up other dependencies required to run the YCSB mapkeeper benchmark:
 
-https://github.com/m1ch1/mapkeeper/wiki/Getting-Started
+"https://github.com/m1ch1/mapkeeper/wiki/Getting-Started":https://github.com/m1ch1/mapkeeper/wiki/Getting-Started
 
 h3. Hardware
 
