@@ -66,9 +66,9 @@ h3. Sequential Insert Performance
 
 WiredTiger sustains a much higher throughput and lower latency than either LevelDB or MySQL. LevelDB maintains a higher overall throughput than MySQL, though there are long periods where no inserts at all are being processed in LevelDB.
 
-!https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.png
+!https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.pdf
 
-!https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_latency.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_latency.png
+!https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_latency.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_latency.pdf
 
 h3. 80% Read / 20% Update Performance
 
@@ -76,10 +76,10 @@ WiredTiger performs significantly better than LevelDB in this benchmark. It main
 
 WiredTiger demonstrates better read and update latency performance than MySQL, until the server becomes severely overloaded. When the server is severely overloaded MySQL has more user friendly performance degradation.
 
-!https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.png
-!https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.png
-!https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency.png
-!https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency99.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency99.png
+!https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.pdf
+!https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.pdf
+!https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency.pdf
+!https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency99.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency99.pdf
 
 h2. Comments?
 
