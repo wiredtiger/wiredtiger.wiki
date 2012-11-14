@@ -56,7 +56,7 @@ h2. Results
 
 h3. Sequential Insert Performance
 
-LevelDB gets higher throughput / lower latency overall, but MySQL is much more stable both in throughput and latency.
+WiredTiger sustains a much higher throughput and lower latency than either LevelDB or MySQL. LevelDB maintains a higher overall throughput than MySQL, though there are long periods where no inserts at all are being processed in LevelDB.
 
 !https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.png
 
@@ -64,7 +64,7 @@ LevelDB gets higher throughput / lower latency overall, but MySQL is much more s
 
 h3. 80% Read / 20% Update Performance
 
-MySQL performs slightly better than LevelDB in this workload, but the difference is not very significant. 
+WiredTiger performs significantly better than LevelDB in this benchmark. It maintains much lower and more consistent average and 99th percentile latency until it becomes extremely over saturated. Once it is over saturated it maintains a higher overall throughput, but does not perform well in terms of consistent response times.
 
 !https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.png
 !https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.png
