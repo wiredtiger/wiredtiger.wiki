@@ -4,6 +4,14 @@ The goal of this benchmark is to compare WiredTiger, MySQL and LevelDB for disk 
 
 h2. Configurations
 
+The benchmark code used can be cloned from github:
+
+https://github.com/wiredtiger/mapkeeper
+
+This page has information on the process for setting up other dependencies required to run the YCSB benchmark:
+
+https://github.com/m1ch1/mapkeeper/wiki/Getting-Started
+
 h3. Hardware
 
 * Amazon Web Services (AWS) High I/O instance:
@@ -65,6 +73,8 @@ WiredTiger sustains a much higher throughput and lower latency than either Level
 h3. 80% Read / 20% Update Performance
 
 WiredTiger performs significantly better than LevelDB in this benchmark. It maintains much lower and more consistent average and 99th percentile latency until it becomes extremely over saturated. Once it is over saturated it maintains a higher overall throughput, but does not perform well in terms of consistent response times.
+
+WiredTiger demonstrates better read and update latency performance than MySQL, until the server becomes severely overloaded. When the server is severely overloaded MySQL has more user friendly performance degradation.
 
 !https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.png
 !https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.png
