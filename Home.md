@@ -2,9 +2,9 @@
 
 # WiredTiger Wiki
 
-### HOWTOs
+### Benchmarks
 
-* [[HOWTO:BuildARelease]]
+* [[YCSB Mapkeeper benchmark]]
 
 ### Design docs
 
@@ -13,6 +13,10 @@
 * [[snapshots]]
 * [[transactional fast truncate]]
 * [Shared cache pool](https://github.com/wiredtiger/wiredtiger/wiki/Sharing-a-cache-between-multiple-databases)
+
+### HOWTOs
+
+* [[HOWTO:BuildARelease]]
 
 ### Testing
 
