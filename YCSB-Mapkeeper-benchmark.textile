@@ -62,7 +62,7 @@ h3. YCSB Workload
 
 h2. Results
 
-The raw data and scripts used to process it are "here":https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb.tgz
+The raw data and scripts used to process it are "here":https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb.tgz.
 
 h3. Sequential Insert Performance
 
