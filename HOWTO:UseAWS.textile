@@ -1,24 +1,23 @@
-h1. Why am I Interested
+If you want a machine for testing or development and don't have a physical one available, WiredTiger has an AWS account that provides free access to virtual servers and storage.
 
-When you want a machine to do some testing/development and don't have a physical one available.
+h2. How to Login
 
-h1. How to Login
+The account is called "aws-test@wiredtiger.com", contact Alex for the credentials. There is a set of ssh keys that should be used to login.
 
-WiredTiger has an AWS account. Contact Alex for login details. There is a set of ssh keys that should be used to login.
 Navigate to http://console.aws.amazon.com and login.
 
 Navigate to the EC2 management tab - this is where you can see running instances and launch new instances.
 
 It's worth noting here that there are different availability zones in AWS. The console allows you to see a single availability zone at a time. The main reasons to choose different availability zones are: latency with your connection, availability of particular machine types.
 
-h1. Which Machine Type to Choose
+h2. Choosing an instance type
 
 There are many different types of machines available on AWS. Which one you should choose depends on what you want to do. I recommend:
 
-* For benchmarks/performance tests. The High I/O instances are the best way to get good I/O performance. They have two attached SSD drives. These instance types are expensive.
-* For general development/testing. The m2.2xlarge instances are good. They have attached disks (which perform much better than EBS generally, and a good amount of processing power.
+* For benchmarks/performance tests. The High I/O instances are the best way to get good I/O performance. They have two attached SSD drives. These instance types would be expensive if not for the free account.
+* For general development/testing. The m2.2xlarge instances are good. They have local storage (which performs much better than EBS generally), and a good amount of processing power.
 
-The list of machine types is available here:
+The full list of machine types is available here:
 http://aws.amazon.com/ec2/instance-types/
 
 I recommend choosing a machine with attached storage.
@@ -41,6 +40,15 @@ From the AWS console EC2 tab:
 * Click launch and wait for the console to report the new machine in the "running" state
 * Click on the new instance in the instances list, and you can then copy the URL for the new instance (it'll be something like ec2-XXX-XXX-XXX-XXX.compute-1.amazonaws.com
 * SSH to your new machine. I use: ssh -i ~/.ssh/aws-wt ec2-user@ec2-174-129-183-149.compute-1.amazonaws.com. You'll need to adjust that depending on where you have the ssh keys installed and the URL of the machine you created.
+
+* You may find it convenient to edit your ~/.ssh/config file to simplify the command line:
+<pre><code>
+Host aws-test
+	IdentityFile ~/.ssh/aws-wt
+	User ec2-user
+	HostName ec2-174-129-183-149.compute-1.amazonaws.com
+	CheckHostIP no
+</code></pre>
 
 h2. Configuring a Machine for Development
 
