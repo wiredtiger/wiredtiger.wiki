@@ -1,4 +1,4 @@
-If you want a machine for testing or development and don't have a physical one available, WiredTiger has an AWS account that provides free access to virtual servers and storage.
+If you want a machine for testing or development and don't have a physical one available, WiredTiger has an AWS account that provides access to virtual servers and storage.
 
 h2. How to Login
 
@@ -14,7 +14,7 @@ h2. Choosing an instance type
 
 There are many different types of machines available on AWS. Which one you should choose depends on what you want to do. I recommend:
 
-* For benchmarks/performance tests. The High I/O instances are the best way to get good I/O performance. They have two attached SSD drives. These instance types would be expensive if not for the free account.
+* For benchmarks/performance tests. The High I/O instances are the best way to get good I/O performance. They have two attached SSD drives.
 * For general development/testing. The m2.2xlarge instances are good. They have local storage (which performs much better than EBS generally), and a good amount of processing power.
 
 The full list of machine types is available "here":http://aws.amazon.com/ec2/instance-types/
