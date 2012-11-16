@@ -17,7 +17,7 @@
 ### HOWTOs
 
 * [[HOWTO:BuildARelease]]
-* [[HOWTO:UseAnAWSMachine]]
+* [[HOWTO:UseAWS]]
 
 ### Testing
 
