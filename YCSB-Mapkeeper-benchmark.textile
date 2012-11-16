@@ -40,10 +40,11 @@ h3. WiredTiger
 h3. MySQL 
 
 * MySQL Server 5.5.28 Percona
-* Compression: Does not have compression enabled
+* Compression: Enabled via InnoDB RAW_FORMAT=compressed
 * innodb_buffer_pool_size = 2G
 * innodb_flush_log_at_trx_commit = 0
-* innodb_flush_method = ALL_O_DIRECT (note: This matches the original benchmark, but puts the MySQL engine at a disadvantage compared to WiredTiger and LevelDB in these comparisons, since it disables file system buffering)
+
+NOTE: The MySQL configuration differs from that of the original benchmark. We enabled compression and disabled DIRECT_IO (enabled the disk buffer cache). The changes were made so the different data stores are configured as similarly as possible.
 
 h3. LevelDB
 
@@ -79,7 +80,7 @@ h3. 80% Read / 20% Update Performance
 
 WiredTiger performs significantly better than LevelDB in this benchmark. It maintains much lower and more consistent average and 99th percentile latency until it becomes extremely over saturated. Once it is over saturated it maintains a higher overall throughput, but does not perform well in terms of consistent response times.
 
-WiredTiger demonstrates better read and update latency performance than MySQL, until the server becomes severely overloaded. When the server is severely overloaded MySQL has more user friendly performance degradation.
+WiredTiger demonstrates better read and update latency performance than MySQL, until the server becomes severely overloaded. When the server is severely overloaded MySQL has more user friendly performance degradation for read operations. MySQL also maintains a higher throughput rate than WiredTiger when saturated with updates, but has poor response times (latency).
 
 !https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.pdf
 !https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.pdf
