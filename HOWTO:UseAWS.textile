@@ -4,7 +4,7 @@ h2. How to Login
 
 The account is called "aws-test@wiredtiger.com", contact Alex for the credentials. There is a set of ssh keys that should be used to login.
 
-Navigate to http://console.aws.amazon.com and login.
+Navigate to the "AWS Console":https://console.aws.amazon.com/ and login.
 
 Navigate to the EC2 management tab - this is where you can see running instances and launch new instances.
 
@@ -17,8 +17,7 @@ There are many different types of machines available on AWS. Which one you shoul
 * For benchmarks/performance tests. The High I/O instances are the best way to get good I/O performance. They have two attached SSD drives. These instance types would be expensive if not for the free account.
 * For general development/testing. The m2.2xlarge instances are good. They have local storage (which performs much better than EBS generally), and a good amount of processing power.
 
-The full list of machine types is available here:
-http://aws.amazon.com/ec2/instance-types/
+The full list of machine types is available "here":http://aws.amazon.com/ec2/instance-types/
 
 I recommend choosing a machine with attached storage.
 
