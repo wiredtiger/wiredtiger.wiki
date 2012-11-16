@@ -1,0 +1,99 @@
+h1. Why am I Interested
+
+When you want a machine to do some testing/development and don't have a physical one available.
+
+h1. How to Login
+
+WiredTiger has an AWS account. Contact Alex for login details. There is a set of ssh keys that should be used to login.
+Navigate to http://console.aws.amazon.com and login.
+
+Navigate to the EC2 management tab - this is where you can see running instances and launch new instances.
+
+It's worth noting here that there are different availability zones in AWS. The console allows you to see a single availability zone at a time. The main reasons to choose different availability zones are: latency with your connection, availability of particular machine types.
+
+h1. Which Machine Type to Choose
+
+There are many different types of machines available on AWS. Which one you should choose depends on what you want to do. I recommend:
+
+* For benchmarks/performance tests. The High I/O instances are the best way to get good I/O performance. They have two attached SSD drives. These instance types are expensive.
+* For general development/testing. The m2.2xlarge instances are good. They have attached disks (which perform much better than EBS generally, and a good amount of processing power.
+
+The list of machine types is available here:
+http://aws.amazon.com/ec2/instance-types/
+
+I recommend choosing a machine with attached storage.
+
+h2. Launching a Machine
+
+Following is my recommendation, choose anything you prefer :)
+
+From the AWS console EC2 tab:
+* Click the "Launch instance" button
+* Select continue to use the classic wizard
+* Select the standard 64-bit Amazon Linux AMI
+* Select the instance type you would like to launch (m2.2xlarge) and click continue
+* Leave the Advanced Instance configuration defaults
+* In Storage Device configuration, choose edit
+* Select the instance store tab and configure how you like
+* Assign a name to the machine if you would like - this can help finding it in the console
+* Choose the aws-wt ssh key
+* Use the default security group
+* Click launch and wait for the console to report the new machine in the "running" state
+* Click on the new instance in the instances list, and you can then copy the URL for the new instance (it'll be something like ec2-XXX-XXX-XXX-XXX.compute-1.amazonaws.com
+* SSH to your new machine. I use: ssh -i ~/.ssh/aws-wt ec2-user@ec2-174-129-183-149.compute-1.amazonaws.com. You'll need to adjust that depending on where you have the ssh keys installed and the URL of the machine you created.
+
+h2. Configuring a Machine for Development
+
+The Amazon Linux AMI uses the Yum package manager. Steps to getting a reasonable development environment:
+
+h3. Basic development tools
+
+<pre><code>sudo yum -y update
+sudo yum -y install gcc46 gcc46-c++ ack aspell aspell-en.x86_64 bison bzip2-devel flex gdb git-all libtool-ltdl-devel make patch patchutils pcre-devel perl-devel python26 python26-devel python-setuptools
+sudo debuginfo-install glibc-2.12-1.80.42.amzn1.x86_64
+sudo easy_install unittest2
+</code></pre>
+
+h3. Manual installs
+
+There are a number of applications that WiredTiger developers need to care about versions for (WiredTiger users don't need to care so much)
+
+<pre><code>mkdir download && cd download
+wget http://ftp.gnu.org/gnu/autoconf/autoconf-2.69.tar.gz
+wget http://ftp.gnu.org/gnu/automake/automake-1.12.2.tar.gz
+wget http://mirror.aarnet.edu.au/pub/gnu/libtool/libtool-2.4.2.tar.gz
+wget http://sourceforge.net/projects/swig/files/swig/swig-2.0.7/swig-2.0.7.tar.gz
+wget http://sourceforge.net/projects/doxygen/files/rel-1.8.2/doxygen-1.8.2.src.tar.gz
+wget http://download.oracle.com/berkeley-db/db-5.3.21.tar.gz
+tar zxvf autoconf-2.69.tar.gz && cd autoconf-2.69 && ./configure && make && sudo make install && cd ../
+tar zxvf automake-1.12.2.tar.gz && cd automake-1.12.2 && ./configure && make && sudo make install && cd ../
+tar zxvf libtool-2.4.2.tar.gz && cd libtool-2.4.2 && ./configure && make && sudo make install && cd ../
+tar zxvf swig-2.0.7.tar.gz && cd swig-2.0.7 && ./configure && make && sudo make install && cd ../
+tar zxvf doxygen-1.8.2.src.tar.gz && cd doxygen-1.8.2 && ./configure && make && sudo make install && cd ../
+tar zxvf db-5.3.21.tar.gz && cd db-5.3.21/build_unix && ../dist/configure && make && cd ../../
+</code></pre>
+
+h3. Enable epel Yum repository
+
+Needed to get Snappy and some other more 'experimental' packages.
+
+<pre><code>sudo sed -i 's/enabled=0/enabled=1/g' /etc/yum.repos.d/epel.repo
+sudo yum -y install snappy snappy-devel</code></pre>
+
+# WiredTiger build
+
+<pre><code>cd
+mkdir work && cd work
+git clone https://github.com/wiredtiger/wiredtiger.git
+cd wiredtiger
+git checkout develop
+sh build_posix/reconf
+cd build_posix
+# Link to the Berkeley DB build, so that test/format works.
+ln -s ~/download/db-5.3.21 db
+export warnings="-Wall -Wextra -Waddress -Waggregate-return -Wbad-function-cast -Wcast-align -Wdeclaration-after-statement -Wformat-security -Wformat-nonliteral -Wformat=2 -Winline -Wmissing-declarations -Wmissing-field-initializers -Wmissing-prototypes -Wnested-externs -Wpointer-arith -Wredundant-decls -Wshadow -Wunused -Wwrite-strings -Werror"
+env CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" \
+CC="gcc" CFLAGS="$CFLAGS $warnings -fPIC -DWIREDTIGER_DEVEL -g" \
+../configure -C --enable-silent-rules --enable-bzip2 --enable-snappy --enable-debug --enable-diagnostic --enable-python $CONF_EXTRA && make
+</code></pre>
+
