@@ -17,6 +17,7 @@
 ### HOWTOs
 
 * [[HOWTO:BuildARelease]]
+* [[HOWTO:UseAnAWSMachine]]
 
 ### Testing
 
