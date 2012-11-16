@@ -97,3 +97,59 @@ CC="gcc" CFLAGS="$CFLAGS $warnings -fPIC -DWIREDTIGER_DEVEL -g" \
 ../configure -C --enable-silent-rules --enable-bzip2 --enable-snappy --enable-debug --enable-diagnostic --enable-python $CONF_EXTRA && make
 </code></pre>
 
+h3. Mapkeeper/YCSB dependencies
+
+To run the Mapkeeper/YCSB benchmark (https://github.com/wiredtiger/wiredtiger/wiki/YCSB-Mapkeeper-benchmark) you need a number of other packages. The packages are discussed here: (https://github.com/wiredtiger/mapkeeper/wiki/Getting-Started), the following instructions install newer versions.
+
+<pre><code>sudo yum -y install libevent
+cd ~/download
+wget http://superb-sea2.dl.sourceforge.net/project/boost/boost/1.52.0/boost_1_52_0.tar.gz
+tar xfvz boost_1_52_0.tar.gz
+cd boost_1_52_0
+./bootstrap.sh --prefix=/usr/local
+sudo ./b2 install
+cd ~/download
+wget http://archive.apache.org/dist/thrift/0.9.0/thrift-0.9.0.tar.gz
+tar xfvz thrift-0.9.0.tar.gz
+cd thrift-0.9.0
+./configure
+echo "WARNING: Check to ensure that C++ and TNonBlockingServer are being built"
+make && sudo make install
+cd ~/download
+wget http://www.apache.org/dyn/closer.cgi/maven/maven-3/3.0.4/source/apache-maven-3.0.4-src.tar.gz
+export M2_HOME=$HOME/apps/maven/apache-maven-3.0-SNAPSHOT
+echo 'export M2_HOME=$HOME/apps/maven/apache-maven-3.0-SNAPSHOT' >> ~/.bashrc
+ant
+</code></pre>
+
+Build and install LevelDB. Two options:
+
+<pre><code>sudo yum -y install leveldb leveldb-devel</code></pre>
+
+OR
+
+<pre><code>cd ~/download
+git clone https://code.google.com/p/leveldb/
+cd leveldb
+make && sudo make install
+</code></pre>
+
+Install Percona MySQL:
+
+<pre><code>sudo echo "# Name: Percona RPM Repository
+# URL: http://www.percona.com/percona-lab.html
+[percona]
+name = CentOS $releasever - Percona
+baseurl=http://repo.percona.com/centos/$releasever/os/$basearch/
+enabled = 1
+gpgkey = file:///etc/pki/rpm-gpg/RPM-GPG-KEY-percona
+gpgcheck = 1" > /etc/yum.repos.d/Percona.repo
+sudo chmod 644 /etc/yum.repos.d/Percona.repo
+sudo yum -y install mysql mysql-devel cmake
+cd ~/download
+wget http://dev.mysql.com/get/Downloads/Connector-C/mysql-connector-c-6.0.2.tar.gz
+tar zxvf mysql-connector-c-6.0.2.tar.gz && cd mysql-connector-c-6.0.2
+cmake -G "Unix Makefiles" && make && sudo make install
+# Setup the MySQL server configuration file.
+sudo cp /usr/share/mysql/my-large.cnf /etc/my.cnf
+</code></pre>
