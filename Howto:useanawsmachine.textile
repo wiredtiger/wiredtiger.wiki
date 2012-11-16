@@ -80,7 +80,13 @@ Needed to get Snappy and some other more 'experimental' packages.
 <pre><code>sudo sed -i 's/enabled=0/enabled=1/g' /etc/yum.repos.d/epel.repo
 sudo yum -y install snappy snappy-devel</code></pre>
 
-# WiredTiger build
+h3. Setup hard disks
+
+TODO: specific instructions.
+
+For most machines, the drives will be in /media/ephemeral. For SSD (High I/O) based machines you should configure RAID on the drives - I mounted them to /mnt/fast.
+
+h3. WiredTiger build
 
 <pre><code>cd
 mkdir work && cd work
@@ -97,7 +103,7 @@ CC="gcc" CFLAGS="$CFLAGS $warnings -fPIC -DWIREDTIGER_DEVEL -g" \
 ../configure -C --enable-silent-rules --enable-bzip2 --enable-snappy --enable-debug --enable-diagnostic --enable-python $CONF_EXTRA && make
 </code></pre>
 
-h3. Mapkeeper/YCSB dependencies
+h2. Mapkeeper/YCSB dependencies
 
 To run the Mapkeeper/YCSB benchmark (https://github.com/wiredtiger/wiredtiger/wiki/YCSB-Mapkeeper-benchmark) you need a number of other packages. The packages are discussed here: (https://github.com/wiredtiger/mapkeeper/wiki/Getting-Started), the following instructions install newer versions.
 
