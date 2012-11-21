@@ -32,10 +32,11 @@ h3. File System
 
 h3. WiredTiger
 
-* Release 1.3.7
 * Compression: Snappy compression
 * LSM configuration: "internal_page_max=128K,leaf_page_max=128k,lsm_chunk_size=200MB,lsm_bloom_config=(leaf_page_max=10M),block_compressor=snappy"
 * Database configuration: "transactional,cache_size=2GB,sync=false,session_max=120"
+* Dotted line: WiredTiger release 1.3.7
+* Solid line: current develop branch ("commit":https://github.com/wiredtiger/wiredtiger/commit/7c5fec29f30e7e7c6e1f4b3668b5d663fbff4cce), which includes some optimizations and tweaks to the merge heuristics added since the 1.3.7 release
 
 h3. MySQL 
 
@@ -44,7 +45,7 @@ h3. MySQL
 * innodb_buffer_pool_size = 2G
 * innodb_flush_log_at_trx_commit = 0
 
-NOTE: The MySQL configuration differs from that of the original benchmark. We enabled compression and disabled DIRECT_IO (enabled the disk buffer cache). The changes were made so the different data stores are configured as similarly as possible.
+NOTE: The MySQL configuration differs from that of the original benchmark. We enabled compression and disabled DIRECT_IO (enabled the disk buffer cache). The changes were made based on feedback we received so the different data stores are configured as similarly as possible.
 
 h3. LevelDB
 
