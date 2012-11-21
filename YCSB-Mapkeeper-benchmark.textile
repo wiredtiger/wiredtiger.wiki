@@ -79,9 +79,9 @@ WiredTiger sustains a much higher throughput and lower latency than either Level
 
 h3. 80% Read / 20% Update Performance
 
-WiredTiger performs significantly better than LevelDB in this benchmark. It maintains much lower and more consistent average and 99th percentile latency until it becomes extremely over saturated. Once it is over saturated it maintains a higher overall throughput, but does not perform well in terms of consistent response times.
+WiredTiger performs significantly better than LevelDB and MySQL in this benchmark. It maintains much lower and more consistent average and 99th percentile latency even when heavily loaded.
 
-WiredTiger demonstrates better read and update latency performance than MySQL, until the server becomes severely overloaded. When the server is severely overloaded MySQL has more user friendly performance degradation for read operations. MySQL also maintains a higher throughput rate than WiredTiger when saturated with updates, but has poor response times (latency).
+The most recent version of WiredTiger is able to maintain much better throughput and latency under high load than earlier releases due to changes in the LSM tree merge algorithm.
 
 !https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.pdf
 !https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.png!:https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.pdf
