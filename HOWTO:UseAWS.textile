@@ -88,9 +88,11 @@ sudo yum -y install snappy snappy-devel</code></pre>
 
 h3. Setup hard disks
 
-TODO: specific instructions.
+If using a High I/O instance, set it up with RAID 0. I followed the instructions here:
+http://www.rustyrazorblade.com/2012/07/setting-up-raid0-in-ubuntu-12-04-in-aws-high-io/
 
-For most machines, the drives will be in /media/ephemeral. For SSD (High I/O) based machines you should configure RAID on the drives - I mounted them to /mnt/fast.
+Except for the mdadm command, I need to use:
+<pre><code>sudo mdadm --create /dev/md0 -l 0 -n 2 /dev/xvdf1 /dev/xvdg1</pre></code>
 
 h3. WiredTiger build
 
