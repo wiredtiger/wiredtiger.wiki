@@ -2,7 +2,7 @@ If you want a machine for testing or development and don't have a physical one a
 
 h2. How to Login
 
-The account is called "aws-test@wiredtiger.com", contact Alex for the credentials. There is a set of ssh keys that should be used to login.
+The account is called "aws-test@wiredtiger.com", contact Alex for the credentials (if you have access to Bengal the ssh keys and console password can be found at bengal:~alexg/aws/). There is a set of ssh keys that should be used to login.
 
 Navigate to the "AWS Console":https://console.aws.amazon.com/ and login.
 
