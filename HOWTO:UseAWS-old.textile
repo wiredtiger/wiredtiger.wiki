@@ -2,7 +2,7 @@ If you want a machine for testing or development and don't have a physical one a
 
 h2. How to Login
 
-The account is called "aws-test@wiredtiger.com", contact Alex for the credentials (if you have access to Bengal the ssh keys and console password can be found at bengal:~alexg/aws/). There is a set of ssh keys that should be used to login.
+The account is called "aws-test@wiredtiger.com", contact Alex for the credentials (if you have access to Bengal the ssh keys and console password can be found at @bengal:~alexg/aws/@). There is a set of ssh keys that should be used to login.
 
 Navigate to the "AWS Console":https://console.aws.amazon.com/ and login.
 
@@ -15,7 +15,7 @@ h2. Choosing an instance type
 There are many different types of machines available on AWS. Which one you should choose depends on what you want to do. I recommend:
 
 * For benchmarks/performance tests. The High I/O instances are the best way to get good I/O performance. They have two attached SSD drives.
-* For general development/testing. The m2.2xlarge instances are good. They have local storage (which performs much better than EBS generally), and a good amount of processing power.
+* For general development/testing. The @m2.2xlarge@ instances are good. They have local storage (which performs much better than EBS generally), and a good amount of processing power.
 
 The full list of machine types is available "here":http://aws.amazon.com/ec2/instance-types/
 
@@ -26,10 +26,11 @@ h2. Launching a Machine
 Following is my recommendation, choose anything you prefer :)
 
 From the AWS console EC2 tab:
+
 * Click the "Launch instance" button
 * Select continue to use the classic wizard
 * Select the standard 64-bit Amazon Linux AMI
-* Select the instance type you would like to launch (m2.2xlarge) and click continue
+* Select the instance type you would like to launch (@m2.2xlarge@) and click continue
 * Leave the Advanced Instance configuration defaults
 * In Storage Device configuration, choose edit
 * Select the instance store tab and configure how you like
@@ -37,16 +38,16 @@ From the AWS console EC2 tab:
 * Choose the aws-wt ssh key
 * Use the default security group
 * Click launch and wait for the console to report the new machine in the "running" state
-* Click on the new instance in the instances list, and you can then copy the URL for the new instance (it'll be something like ec2-XXX-XXX-XXX-XXX.compute-1.amazonaws.com
-* SSH to your new machine. I use: ssh -i ~/.ssh/aws-wt ec2-user@ec2-174-129-183-149.compute-1.amazonaws.com. You'll need to adjust that depending on where you have the ssh keys installed and the URL of the machine you created. You may need to choose a different user (not ec2-user) if the AMI you launched is not from Amazon.
+* Click on the new instance in the instances list, and you can then copy the URL for the new instance (it'll be something like @ec2-XXX-XXX-XXX-XXX.compute-1.amazonaws.com@
+* SSH to your new machine. I use: @ssh -i ~/.ssh/aws-wt ec2-user@ec2-174-129-183-149.compute-1.amazonaws.com@. You'll need to adjust that depending on where you have the ssh keys installed and the URL of the machine you created. You may need to choose a different user (not @ec2-user@) if the AMI you launched is not from Amazon.
 
-* You may find it convenient to edit your ~/.ssh/config file to simplify the command line:
-<pre><code>Host aws-test
+* You may find it convenient to edit your @~/.ssh/config@ file to simplify the command line:
+
+bc. Host aws-test
 	IdentityFile ~/.ssh/aws-wt
 	User ec2-user
 	HostName ec2-174-129-183-149.compute-1.amazonaws.com
 	CheckHostIP no
-</code></pre>
 
 h2. Configuring a Machine for Development
 
@@ -54,17 +55,16 @@ The Amazon Linux AMI uses the Yum package manager. Steps to getting a reasonable
 
 h3. Basic development tools
 
-<pre><code>sudo yum -y update
+bc. sudo yum -y update
 sudo yum -y install gcc46 gcc46-c++ ack aspell aspell-en.x86_64 bison bzip2-devel flex gdb git-all libtool-ltdl-devel make patch patchutils pcre-devel perl-devel python26 python26-devel python-setuptools
 sudo debuginfo-install glibc-2.12-1.80.42.amzn1.x86_64
 sudo easy_install unittest2
-</code></pre>
 
 h3. Manual installs
 
 There are a number of applications that WiredTiger developers need to care about versions for (WiredTiger users don't need to care so much)
 
-<pre><code>mkdir download && cd download
+bc. mkdir download && cd download
 wget http://ftp.gnu.org/gnu/autoconf/autoconf-2.69.tar.gz
 wget http://ftp.gnu.org/gnu/automake/automake-1.12.2.tar.gz
 wget http://mirror.aarnet.edu.au/pub/gnu/libtool/libtool-2.4.2.tar.gz
@@ -77,14 +77,13 @@ tar zxvf libtool-2.4.2.tar.gz && cd libtool-2.4.2 && ./configure && make && sudo
 tar zxvf swig-2.0.7.tar.gz && cd swig-2.0.7 && ./configure && make && sudo make install && cd ../
 tar zxvf doxygen-1.8.2.src.tar.gz && cd doxygen-1.8.2 && ./configure && make && sudo make install && cd ../
 tar zxvf db-5.3.21.tar.gz && cd db-5.3.21/build_unix && ../dist/configure && make && cd ../../
-</code></pre>
 
 h3. Enable epel Yum repository
 
 Needed to get Snappy and some other more 'experimental' packages.
 
-<pre><code>sudo sed -i 's/enabled=0/enabled=1/g' /etc/yum.repos.d/epel.repo
-sudo yum -y install snappy snappy-devel</code></pre>
+bc. sudo sed -i 's/enabled=0/enabled=1/g' /etc/yum.repos.d/epel.repo
+sudo yum -y install snappy snappy-devel
 
 h3. Setup hard disks
 
@@ -92,11 +91,12 @@ If using a High I/O instance, set it up with RAID 0. I followed the instructions
 http://www.rustyrazorblade.com/2012/07/setting-up-raid0-in-ubuntu-12-04-in-aws-high-io/
 
 Except for the mdadm command, I need to use:
-<pre><code>sudo mdadm --create /dev/md0 -l 0 -n 2 /dev/xvdf1 /dev/xvdg1</code></pre>
+
+bc. sudo mdadm --create /dev/md0 -l 0 -n 2 /dev/xvdf1 /dev/xvdg1
 
 h3. WiredTiger build
 
-<pre><code>cd
+bc. cd
 mkdir work && cd work
 git clone https://github.com/wiredtiger/wiredtiger.git
 cd wiredtiger
@@ -109,13 +109,12 @@ export warnings="-Wall -Wextra -Waddress -Waggregate-return -Wbad-function-cast 
 env CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" \
 CC="gcc" CFLAGS="$CFLAGS $warnings -fPIC -DWIREDTIGER_DEVEL -g" \
 ../configure -C --enable-silent-rules --enable-bzip2 --enable-snappy --enable-debug --enable-diagnostic --enable-python $CONF_EXTRA && make
-</code></pre>
 
 h2. Mapkeeper/YCSB dependencies
 
 To run the Mapkeeper/YCSB benchmark (https://github.com/wiredtiger/wiredtiger/wiki/YCSB-Mapkeeper-benchmark) you need a number of other packages. The packages are discussed here: (https://github.com/wiredtiger/mapkeeper/wiki/Getting-Started), the following instructions install newer versions.
 
-<pre><code>sudo yum -y install libevent
+bc. sudo yum -y install libevent
 cd ~/download
 wget http://superb-sea2.dl.sourceforge.net/project/boost/boost/1.52.0/boost_1_52_0.tar.gz
 tar xfvz boost_1_52_0.tar.gz
@@ -134,23 +133,21 @@ wget http://www.apache.org/dyn/closer.cgi/maven/maven-3/3.0.4/source/apache-mave
 export M2_HOME=$HOME/apps/maven/apache-maven-3.0-SNAPSHOT
 echo 'export M2_HOME=$HOME/apps/maven/apache-maven-3.0-SNAPSHOT' >> ~/.bashrc
 ant
-</code></pre>
 
 Build and install LevelDB. Two options:
 
-<pre><code>sudo yum -y install leveldb leveldb-devel</code></pre>
+bc. sudo yum -y install leveldb leveldb-devel
 
 OR
 
-<pre><code>cd ~/download
+bc. cd ~/download
 git clone https://code.google.com/p/leveldb/
 cd leveldb
 make && sudo make install
-</code></pre>
 
 Install Percona MySQL:
 
-<pre><code>sudo echo "# Name: Percona RPM Repository
+bc. sudo echo "# Name: Percona RPM Repository
 # URL: http://www.percona.com/percona-lab.html
 [percona]
 name = CentOS $releasever - Percona
@@ -166,7 +163,6 @@ tar zxvf mysql-connector-c-6.0.2.tar.gz && cd mysql-connector-c-6.0.2
 cmake -G "Unix Makefiles" && make && sudo make install
 # Setup the MySQL server configuration file.
 sudo cp /usr/share/mysql/my-large.cnf /etc/my.cnf
-</code></pre>
 
 h2. Building on OpenSolaris, using "OmniOS":http://aws.amazon.com/ec2/instance-types/
 
@@ -174,16 +170,17 @@ Building on OmniOS requires some minor changes:
 1. Search for OmniOS in "Community AMIs" (I'm currently using "OmniOS stable r151004"), and start an instance.
 2. Use "root" instead of "ec2-user" as the login user name.
 3. Install the packages:
-<pre><code>pkg set-publisher -g http://pkg.omniti.com/omniti-ms/ ms.omniti.com
+
+bc. pkg set-publisher -g http://pkg.omniti.com/omniti-ms/ ms.omniti.com
 pkg install gcc46 gnu-tar linker object-file gnu-coreutils lint system/header
-pkg install autoconf automake-111 libtool</code></pre>
-4. Add "/opt/gcc-4.6.3/bin/" to PATH, in ~/.profile
+pkg install autoconf automake-111 libtool
+
+4. Add @/opt/gcc-4.6.3/bin/@ to PATH, in @~/.profile@
 5. Download the develop branch:
-<pre><code>wget --no-check-certificate https://github.com/wiredtiger/wiredtiger/archive/develop.zip
+
+bc. wget --no-check-certificate https://github.com/wiredtiger/wiredtiger/archive/develop.zip
 unzip develop.zip
 cd wiredtiger-develop
 sh build_posix/reconf
 ./configure
-make >& mklog</code></pre>
-
-
+make >& mklog
