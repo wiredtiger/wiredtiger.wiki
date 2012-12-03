@@ -1,11 +1,7 @@
 Introduction
 ------------
 
-The goal of this benchmark is to compare WiredTiger, MySQL and LevelDB
-for disk I/O bound, multiple-reader/multiple-writer workload, based on
-the original [YCSB
-mapkeeper](https://github.com/m1ch1/mapkeeper/wiki/MySQL-vs.-LevelDB)
-benchmark.
+The goal of this benchmark is to compare WiredTiger, MySQL and LevelDB for disk I/O bound, multiple-reader/multiple-writer workload, based on the original [YCSB mapkeeper](https://github.com/m1ch1/mapkeeper/wiki/MySQL-vs.-LevelDB) benchmark.
 
 Configurations
 --------------
@@ -93,9 +89,9 @@ either LevelDB or MySQL. LevelDB maintains a higher overall throughput
 than MySQL, though there are long periods where no inserts at all are
 being processed in LevelDB.
 
-![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.png):[https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper\_ycsb\_insert\_throughput.pdf](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.pdf)
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.pdf)
 
-![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_latency.png):[https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper\_ycsb\_insert\_latency.pdf](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_latency.pdf)
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_latency.png)(https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_latency.pdf)
 
 ### 80% Read / 20% Update Performance
 
@@ -107,16 +103,15 @@ The most recent version of WiredTiger is able to maintain much better
 throughput and latency under high load than earlier releases due to
 changes in the LSM tree merge algorithm.
 
-![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.png):[https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper\_ycsb\_read\_latency.pdf](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.pdf)\
-![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.png):[https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper\_ycsb\_read\_latency99.pdf](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.pdf)\
-![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency.png):[https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper\_ycsb\_update\_latency.pdf](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency.pdf)\
-![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency99.png):[https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper\_ycsb\_update\_latency99.pdf](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency99.pdf)
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.pdf)
+
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency99.pdf)\
+
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency.pdf)
+
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency99.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency99.pdf)
 
 Comments?
 ---------
 
-Send me email at
-<a href="mailto:wiredtiger@googlegroups.com">[wiredtiger-users@googlegroups.com](mailto:wiredtiger-users@googlegroups.com)</a>
-or post your comments
-[here](http://groups.google.com/group/wiredtiger-users) if you have any
-questions/suggestions.
+Send me email at <wiredtiger-users@googlegroups.com> or post your comments in the [wiredtiger-users group](http://groups.google.com/group/wiredtiger-users) if you have any questions/suggestions.
