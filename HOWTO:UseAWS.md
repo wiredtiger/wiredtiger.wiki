@@ -208,23 +208,21 @@ Building on OpenSolaris, using [OmniOS](http://aws.amazon.com/ec2/instance-types
 
 Building on OmniOS requires some minor changes:
 
-1. Search for OmniOS in “Community AMIs” (I’m currently using “OmniOS
-stable r151004”), and start an instance.
-2. Use “root” instead of “ec2-user” as the login user name.
-3. Install the packages:
-
-    pkg set-publisher -g http://pkg.omniti.com/omniti-ms/ ms.omniti.com
-    pkg install gcc46 gnu-tar linker object-file gnu-coreutils lint system/header
-    pkg install autoconf automake-111 libtool
-
-​4. Add `/opt/gcc-4.6.3/bin/` to PATH, in `~/.profile`
-
-5. Download the `develop` branch:
-
-    wget --no-check-certificate https://github.com/wiredtiger/wiredtiger/archive/develop.zip
-    unzip develop.zip
-    cd wiredtiger-develop
-    sh build_posix/reconf
-    ./configure
-    make >& mklog
-
+1. Search for OmniOS in "Community AMIs" (I'm currently using "OmniOS stable r151004"), and start an instance.
+1. Use "root" instead of "ec2-user" as the login user name.
+1. Install the packages:
+```
+pkg set-publisher -g http://pkg.omniti.com/omniti-ms/ ms.omniti.com
+pkg install gcc46 gnu-tar linker object-file gnu-coreutils lint system/header
+pkg install autoconf automake-111 libtool
+```
+1. Add `/opt/gcc-4.6.3/bin/` to PATH, in `~/.profile`.
+1. Download the `develop` branch:
+```
+wget --no-check-certificate https://github.com/wiredtiger/wiredtiger/archive/develop.zip
+unzip develop.zip
+cd wiredtiger-develop
+sh build_posix/reconf
+./configure
+make >& mklog
+```
