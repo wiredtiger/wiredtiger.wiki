@@ -43,9 +43,9 @@ Then:
 
 1. Sanity check the release by unpacking, then running `./configure && make check`
 
-1. If required, tag the tree.  With Mercurial, that is `hg tag X.Y.Z`
+1. If required, tag the tree.  With Mercurial, that is `hg tag X.Y.Z`, with Git `git tag X.Y.Z`.
 
-1. Push changes to github.  Use `git push --tags` if using git to create a tag.
+1. Push changes to github.  You also need to push the new tag `git push --tags` if using git to create a tag.
 
 1. Update the `master` branch.  With git, this is:
     
