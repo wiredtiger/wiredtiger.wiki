@@ -218,7 +218,8 @@ stable r151004”), and start an instance.
     pkg install autoconf automake-111 libtool
 
 ​4. Add `/opt/gcc-4.6.3/bin/` to PATH, in `~/.profile`
-5. Download the develop branch:
+
+5. Download the `develop` branch:
 
     wget --no-check-certificate https://github.com/wiredtiger/wiredtiger/archive/develop.zip
     unzip develop.zip
