@@ -2,7 +2,7 @@
 
 # WiredTiger Wiki
 
-* [Useful links]
+* [[Useful links]]
 
 ### Benchmarks
 
