@@ -35,3 +35,6 @@ Benchmark configuration:
 
 # Initial measurements
 
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/ckpt_perf/checkpoint_throughput.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/ckpt_perf/checkpoint_throughput.pdf)
+
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/ckpt_perf/checkpoint_throughput_dirty.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/ckpt_perf/checkpoint_throughput_dirty.pdf)
