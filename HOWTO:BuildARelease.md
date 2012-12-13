@@ -61,6 +61,7 @@ Then:
     cp /path/to/wiredtiger-$VERSION.tar.bz2 releases/
     mkdir $VERSION && cd $VERSION
     tar xjvf /path/to/wiredtiger-$VERSION-docs.tar.bz2 --strip-components 2 wiredtiger-$VERSION/docs
+    cd ..
     git add $VERSION releases/wiredtiger-$VERSION.tar.bz2 && git commit -m "Release $VERSION" && git push origin
     ```
 
