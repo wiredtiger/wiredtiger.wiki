@@ -53,15 +53,15 @@ Then:
     git checkout develop && git pull origin develop && git checkout master && git pull origin master && git merge develop && git push origin master
     ```
 
-1. Upload the release packages to https://github.com/wiredtiger/wiredtiger/downloads (documentation first).  While there, remove older releases.
-
-1. Update the wiredtiger.github.com tree with the new documentation.
+1. Update the wiredtiger.github.com tree with the new release package and documentation.
 
     ```
     cd /path/to/wiredtiger.github.com
     VERSION=X.Y.Z
+    cp /path/to/wiredtiger-$VERSION.tar.bz2 releases/
     mkdir $VERSION && cd $VERSION
     tar xjvf /path/to/wiredtiger-$VERSION-docs.tar.bz2 --strip-components 2 wiredtiger-$VERSION/docs
+    git add $VERSION releases/wiredtiger-$VERSION.tar.bz2 && git commit -m "Release $VERSION" && git push origin
     ```
 
 1. Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
