@@ -62,7 +62,7 @@ Currently the results for WiredTiger for the 'fillsync' operation are not meanin
 
 ### Sequential Insert Performance
 
-WiredTiger's LSM configuration performs 7% better than LevelDB for sequential insert.  WiredTiger's Btree configuration has more than 7 times the LevelDB performance for the insert of 1000 keys with 100Kb values.
+WiredTiger's LSM configuration performs 7% better than LevelDB for sequential insert.  WiredTiger's Btree configuration has more than 7 times the LevelDB performance for the insert of 1000 keys with 100Kb values and the LSM configuration is almost 3 times LevelDB.
 
 [![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.pdf)
 
