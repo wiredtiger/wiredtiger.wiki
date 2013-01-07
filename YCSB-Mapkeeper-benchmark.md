@@ -40,11 +40,7 @@ dependencies required to run the YCSB mapkeeper benchmark:
     `"internal_page_max=128K,leaf_page_max=128k,lsm_chunk_size=200MB,lsm_bloom_config=(leaf_page_max=10M),block_compressor=snappy"`
 -   Database configuration:
     `"transactional,cache_size=2GB,sync=false,session_max=120"`
--   Dotted line: WiredTiger release 1.3.7
--   Solid line: current develop branch
-    ([commit](https://github.com/wiredtiger/wiredtiger/commit/7c5fec29f30e7e7c6e1f4b3668b5d663fbff4cce)),
-    which includes some optimizations and tweaks to the merge heuristics
-    added since the 1.3.7 release
+-   Solid line: 1.3.8 WiredTiger release
 
 ### MySQL
 
@@ -98,10 +94,6 @@ being processed in LevelDB.
 WiredTiger performs significantly better than LevelDB and MySQL in this
 benchmark. It maintains much lower and more consistent average and 99th
 percentile latency even when heavily loaded.
-
-The most recent version of WiredTiger is able to maintain much better
-throughput and latency under high load than earlier releases due to
-changes in the LSM tree merge algorithm.
 
 [![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_read_latency.pdf)
 
