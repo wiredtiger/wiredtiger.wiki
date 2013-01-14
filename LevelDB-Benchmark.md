@@ -84,7 +84,7 @@ WiredTiger's LSM configuration performs about 10% better than LevelDB for random
 
 WiredTiger's LSM configuration performs 76% better than LevelDB for random overwrites.  WiredTiger's Btree configuration performs 46% better than LevelDB.
 
-[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.fillrandom.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.fillrandom.jpg)
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.overwrite.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.overwrite.jpg)
 
 ### Random Large Value Performance
 
