@@ -6,9 +6,8 @@ The goal of this benchmark is to compare WiredTiger and LevelDB for the original
 Configurations
 --------------
 
-The LevelDB code, including the WT benchmark found in doc/bench, can be cloned from github:
-
-[https://github.com/wiredtiger/leveldb](https://github.com/wiredtiger/leveldb)
+The LevelDB code, including the WT benchmark found in doc/bench, can be found
+[here](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_bench.tgz).
 
 ### Hardware
 
@@ -44,8 +43,7 @@ The LevelDB code, including the WT benchmark found in doc/bench, can be cloned f
 We run all the tests for WiredTiger and LevelDB with a cache size of 128Mb.  This size is not quite large enough to contain the one million 16 byte keys, 100 bytes values plus any overhead.
 
 -   Compression: Snappy compression
--   LSM and Btree configuration (internal to db_bench_wiredtiger.cc):
-    `"internal_page_max=16kb,leaf_page_max=16kb,lsm_chunk_size=20MB,block_compressor=snappy,memory_page_max=120795955"`
+-   LSM and Btree configuration (internal to db_bench_wiredtiger.cc):   `"internal_page_max=16kb,leaf_page_max=16kb,lsm_chunk_size=20MB,block_compressor=snappy,memory_page_max=120795955"`
 -   Database configuration:
     `"key_format=S,value_format=S"`
 -   Cursor configuration:
@@ -64,13 +62,13 @@ Results
 -------
 
 The raw data and scripts used to process it are
-[here](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_bench.tgz).
+[here](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_data.tgz).
 
 The entire benchmark was run five times for each database product.  The benchmark runs some operations more than once.  The results script uses the last instance of an operation in a run's output file as the final value.  We eliminate the minimum and maximum value for each operation and then average the remaining three values.
 
 ### Sequential Insert Performance
 
-WiredTiger's Btree configuration performs 86% better than LevelDB for sequential insert, due to the effect of the bulk insert configuration option for the cursor.  WiredTiger's LSM configuration performs 12% better than Leveldb for sequential inserts.
+WiredTiger's Btree configuration performs 86% better than LevelDB for sequential insert, due to the effect of the bulk insert configuration option for the cursor.  WiredTiger's LSM configuration performs 12% better than LevelDB for sequential inserts.
 
 WiredTiger's Btree configuration has more than 7 times the LevelDB performance for the insert of 1000 keys with 100Kb values and the LSM configuration is more than 3 times LevelDB performance.
 
@@ -78,19 +76,33 @@ WiredTiger's Btree configuration has more than 7 times the LevelDB performance f
 
 ### Random Insert Performance
 
-WiredTiger's LSM configuration performs about 10% better than Leveldb for random inserts.
+WiredTiger's LSM configuration performs about 10% better than LevelDB for random inserts.
 
 [![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.fillrandom.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.fillrandom.jpg)
 
-### Sequential Read Forward and Back
-WiredTiger's Btree implementation performs 71% better than LevelDB for sequential reads.  WiredTiger's LSM configuration performs 47% better than Leveldb.  
+### Random Overwrite Performance
 
-Both Btree and LSM configurations get more than double the operations/second of LevelDB for reading reverse.  LevelDB suffers a significant performance hit of 54% in its reverse direction compared to its forward direction.
+WiredTiger's LSM configuration performs 76% better than LevelDB for random overwrites.  WiredTiger's Btree configuration performs 46% better than LevelDB.
+
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.fillrandom.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.fillrandom.jpg)
+
+### Random Large Value Performance
+
+WiredTiger's Btree configuration achieves over 7 times the performance of LevelDB for writing large values.  WiredTiger's LSM configuration performs over 3 times better.
+
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.fill100K.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.fill100K.jpg)
+
+### Sequential Read Forward and Reverse
+WiredTiger's Btree implementation performs 71% better than LevelDB for sequential reads.  WiredTiger's LSM configuration performs 47% better than LevelDB.  
 
 [![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.readseq.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.readseq.jpg)
 
+Both Btree and LSM configurations get more than double the operations/second of LevelDB for reading reverse.  LevelDB suffers a significant performance hit of 54% in its reverse direction compared to its forward direction.
+
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.readreverse.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.readreverse.jpg)
+
 ### Random Read
-WiredTiger's Btree configuration performs 122% better than LevelDB for random reads.  WiredTiger's LSM configuration performs almost 60% better than Leveldb.
+WiredTiger's Btree configuration performs 122% better than LevelDB for random reads.  WiredTiger's LSM configuration performs almost 60% better than LevelDB.
 
 [![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.readrandom.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.readrandom.jpg)
 Comments?
