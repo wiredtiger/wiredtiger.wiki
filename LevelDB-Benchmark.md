@@ -19,6 +19,8 @@ The LevelDB code, including the WT benchmark found in doc/bench, can be cloned f
 -   64-bit platform
 -   I/O Performance: Very High (10 Gigabit Ethernet)
 -   API name: `hi1.4xlarge`
+-   LevelDB standard random implementation (which does not guarantee uniqueness of keys in random tests).  A discussion of this can be found 
+[here](https://groups.google.com/forum/#!msg/leveldb/9Ol2Gi4Yv6I/ZI5tH1ThfoUJ).  Our experiments found that about 37% of the possible keys are never written or read during the random operations.
 
 ### Operating System
 
@@ -35,13 +37,18 @@ The LevelDB code, including the WT benchmark found in doc/bench, can be cloned f
 -   Number of entries is 1000000.
 -   One operation, fill100K, uses values of 100Kb and 1000 entries.
 
+
 ### WiredTiger
+
+We run all the tests for WiredTiger and LevelDB with a cache size of 128Mb.  This size is not quite large enough to contain the one million 16 byte keys, 100 bytes values plus any overhead.
 
 -   Compression: Snappy compression
 -   LSM and Btree configuration (internal to db_bench_wiredtiger.cc):
-    `"internal_page_max=16kb,leaf_page_max=16kb,lsm_chunk_size=20MB,block_compressor=snappy"`
+    `"internal_page_max=16kb,leaf_page_max=16kb,lsm_chunk_size=20MB,block_compressor=snappy,memory_page_max=120795955"`
 -   Database configuration:
     `"key_format=S,value_format=S"`
+-   Cursor configuration:
+    `"bulk=true"` (only for the sequential write cursor)
 -   Arguments to db_bench_wiredtiger:
     `"--cache_size=134217728 [--use_lsm=0]"`
 -   WiredTiger release 1.4.2
@@ -56,23 +63,35 @@ Results
 -------
 
 The raw data and scripts used to process it are
-[hereXX](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb.tgz).
+[here](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_bench.tgz).
 
-Currently the results for WiredTiger for the 'fillsync' operation are not meaningful because WiredTiger does not have fine-grained transactions implemented.
+Currently the results for WiredTiger for the 'fillsync' operation are not meaningful because WiredTiger does not have fine-grained transactions implemented.  The entire benchmark was run five times for each database product.  The benchmark runs some operations more than once.  The results script uses the last instance of an operation in a run's output file as the final value.  We eliminate the minimum and maximum value for each operation and then average the remaining three values.
 
 ### Sequential Insert Performance
 
-WiredTiger's LSM configuration performs 7% better than LevelDB for sequential insert.  WiredTiger's Btree configuration has more than 7 times the LevelDB performance for the insert of 1000 keys with 100Kb values and the LSM configuration is almost 3 times LevelDB.
+WiredTiger's Btree configuration performs 86% better than LevelDB for sequential insert, due to the effect of the bulk insert configuration option for the cursor.  WiredTiger's LSM configuration performs 12% better than Leveldb for sequential inserts.
 
-[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_insert_throughput.pdf)
+WiredTiger's Btree configuration has more than 7 times the LevelDB performance for the insert of 1000 keys with 100Kb values and the LSM configuration is more than 3 times LevelDB performance.
 
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.fillseq.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.fillseq.jpg)
 
-### Read Sequential Forward and Reverse
+### Random Insert Performance
 
-WiredTiger performs better than LevelDB in the forward sequential benchmark, and significantly better than LevelDB in the reverse.  Both Btree and LSM configurations get more than double the operations/second of LevelDB for reading reverse.  The throughput numbers for WiredTiger are essentially the same in either direction.  LevelDB suffers a significant performance hit of 54% in its reverse direction.
+WiredTiger's LSM configuration performs about 10% better than Leveldb for random inserts.
 
-[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency99.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/mapkeeper_ycsb_update_latency99.pdf)
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.fillrandom.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.fillrandom.jpg)
 
+### Sequential Read Forward and Back
+WiredTiger's Btree implementation performs 71% better than LevelDB for sequential reads.  WiredTiger's LSM configuration performs 47% better than Leveldb.  
+
+Both Btree and LSM configurations get more than double the operations/second of LevelDB for reading reverse.  LevelDB suffers a significant performance hit of 54% in its reverse direction compared to its forward direction.
+
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.readseq.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.readseq.jpg)
+
+### Random Read
+WiredTiger's Btree configuration performs 122% better than LevelDB for random reads.  WiredTiger's LSM configuration performs almost 60% better than Leveldb.
+
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.readrandom.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.readrandom.jpg)
 Comments?
 ---------
 
