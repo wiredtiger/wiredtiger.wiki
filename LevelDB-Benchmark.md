@@ -6,7 +6,7 @@ The goal of this benchmark is to compare WiredTiger and LevelDB for the original
 Configurations
 --------------
 
-The LevelDB code, including the WT benchmark found in doc/bench, can be found
+The LevelDB code, including the WT benchmark found in doc/bench/db_bench_wiredtiger.cc, can be found
 [here](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_bench.tgz).
 
 ### Hardware
