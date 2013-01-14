@@ -65,7 +65,7 @@ Results
 The raw data and scripts used to process it are
 [here](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_bench.tgz).
 
-Currently the results for WiredTiger for the 'fillsync' operation are not meaningful because WiredTiger does not have fine-grained transactions implemented.  The entire benchmark was run five times for each database product.  The benchmark runs some operations more than once.  The results script uses the last instance of an operation in a run's output file as the final value.  We eliminate the minimum and maximum value for each operation and then average the remaining three values.
+The entire benchmark was run five times for each database product.  The benchmark runs some operations more than once.  The results script uses the last instance of an operation in a run's output file as the final value.  We eliminate the minimum and maximum value for each operation and then average the remaining three values.
 
 ### Sequential Insert Performance
 
