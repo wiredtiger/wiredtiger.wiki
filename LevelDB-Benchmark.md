@@ -19,8 +19,6 @@ The LevelDB code, including the WT benchmark found in doc/bench, can be cloned f
 -   64-bit platform
 -   I/O Performance: Very High (10 Gigabit Ethernet)
 -   API name: `hi1.4xlarge`
--   LevelDB standard random implementation (which does not guarantee uniqueness of keys in random tests).  A discussion of this can be found 
-[here](https://groups.google.com/forum/#!msg/leveldb/9Ol2Gi4Yv6I/ZI5tH1ThfoUJ).  Our experiments found that about 37% of the possible keys are never written or read during the random operations.
 
 ### Operating System
 
@@ -36,6 +34,9 @@ The LevelDB code, including the WT benchmark found in doc/bench, can be cloned f
 -   Values are 100 bytes each (50 bytes after compression).
 -   Number of entries is 1000000.
 -   One operation, fill100K, uses values of 100Kb and 1000 entries.
+-   LevelDB standard random implementation (which does not guarantee uniqueness of keys in random tests).  A discussion of this can be found 
+[here](https://groups.google.com/forum/#!msg/leveldb/9Ol2Gi4Yv6I/ZI5tH1ThfoUJ).  Our experiments found that about 37% of the possible keys are never written or read during the random operations.
+
 
 
 ### WiredTiger
