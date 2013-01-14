@@ -73,25 +73,25 @@ WiredTiger's Btree configuration performs 86% better than LevelDB for sequential
 
 WiredTiger's Btree configuration has more than 7 times the LevelDB performance for the insert of 1000 keys with 100Kb values and the LSM configuration is more than 3 times LevelDB performance.
 
-[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.fillseq.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.fillseq.jpg)
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.fillseq.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.fillseq.jpg)
 
 ### Random Insert Performance
 
 WiredTiger's LSM configuration performs about 10% better than Leveldb for random inserts.
 
-[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.fillrandom.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.fillrandom.jpg)
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.fillrandom.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.fillrandom.jpg)
 
 ### Sequential Read Forward and Back
 WiredTiger's Btree implementation performs 71% better than LevelDB for sequential reads.  WiredTiger's LSM configuration performs 47% better than Leveldb.  
 
 Both Btree and LSM configurations get more than double the operations/second of LevelDB for reading reverse.  LevelDB suffers a significant performance hit of 54% in its reverse direction compared to its forward direction.
 
-[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.readseq.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.readseq.jpg)
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.readseq.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.readseq.jpg)
 
 ### Random Read
 WiredTiger's Btree configuration performs 122% better than LevelDB for random reads.  WiredTiger's LSM configuration performs almost 60% better than Leveldb.
 
-[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.readrandom.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wiki.readrandom.jpg)
+[![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.readrandom.jpg)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/leveldb_wt142.readrandom.jpg)
 Comments?
 ---------
 
