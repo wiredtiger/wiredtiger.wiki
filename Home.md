@@ -7,6 +7,7 @@
 ### Benchmarks
 
 * [[YCSB Mapkeeper benchmark]]
+* [[LevelDB benchmark]]
 
 ### Design docs
 
