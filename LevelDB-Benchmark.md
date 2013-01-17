@@ -43,7 +43,7 @@ The LevelDB code, including the WT benchmark found in doc/bench/db_bench_wiredti
 We run all the tests for WiredTiger and LevelDB with a cache size of 128Mb.  This size is not quite large enough to contain the one million 16 byte keys, 100 bytes values plus any overhead.
 
 -   Compression: Snappy compression
--   LSM and Btree configuration (internal to db_bench_wiredtiger.cc):   `"internal_page_max=16kb,leaf_page_max=16kb,lsm_chunk_size=20MB,block_compressor=snappy,memory_page_max=120795955"`
+-   LSM and Btree configuration (internal to db_bench_wiredtiger.cc):   `"internal_page_max=16kb,leaf_page_max=16kb,lsm_chunk_size=20MB,block_compressor=snappy,memory_page_max=120795955,prefix_compression=false,checksum=off"`
 -   Database configuration:
     `"key_format=S,value_format=S"`
 -   Cursor configuration:
