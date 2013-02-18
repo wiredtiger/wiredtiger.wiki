@@ -65,12 +65,9 @@ From the AWS console EC2 tab:
 Connecting to a Launched Instance
 ---------------------------------
 
--   Click on an instance in the instances list and information about the instance will appear at the bottom of the screen, including its URL; the URL will be something like
-    `ec2-XXX-XXX-XXX-XXX.compute-1.amazonaws.com`.
+-   Click on an instance in the instances list and information about the instance will appear at the bottom of the screen, including its URL; the URL will be something like `ec2-174-129-183-149.compute-1.amazonaws.com`.
 -   SSH to the instance. I use:
-    `ssh -i ~/.ssh/aws-wt ec2-user@ec2-174-129-183-149.compute-1.amazonaws.com`. You'll need to adjust that depending on where you have the ssh keys installed and the URL of the machine you created. You may need to choose a different user (not `ec2-user@`)
-    if the AMI you launched is not from Amazon.
-
+    `ssh -i ~/.ssh/aws-wt ec2-user@ec2-XXX-XXX-XXX-XXX.compute-1.amazonaws.com`. You'll need to adjust that depending on where you have the ssh keys installed and the URL of the machine you created. You may need to choose a user other than `ec2-user@` if the AMI you launched is not from Amazon.
 -   You may find it convenient to edit your `~/.ssh/config` file to simplify the command line:
 
 <!-- -->
