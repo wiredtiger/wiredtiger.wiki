@@ -2,8 +2,7 @@ If you want a machine for testing or development and don’t have a
 physical one available, WiredTiger has an AWS account that provides
 access to virtual servers and storage.
 
-How to Login
-------------
+### How to Login
 
 The account is called
 “[aws-test@wiredtiger.com](mailto:aws-test@wiredtiger.com)”, contact
@@ -22,8 +21,7 @@ AWS. The console allows you to see a single availability zone at a time.
 The main reasons to choose different availability zones are: latency
 with your connection, availability of particular machine types.
 
-Choosing an instance type
--------------------------
+### Choosing an instance type
 
 There are many different types of machines available on AWS. Which one
 you should choose depends on what you want to do. I recommend:
@@ -40,8 +38,7 @@ The full list of machine types is available
 
 I recommend choosing a machine with attached storage.
 
-Launching a Machine
--------------------
+### Launching a Machine
 
 Following is my recommendation, choose anything you prefer :)
 
@@ -62,8 +59,7 @@ From the AWS console EC2 tab:
 -   Click launch and wait for the console to report the new machine in
     the “running” state
 
-Connecting to a Launched Instance
----------------------------------
+### Connecting to a Launched Instance
 
 -   Click on an instance in the instances list and information about the instance will appear at the bottom of the screen, including its URL; the URL will be something like `ec2-174-129-183-149.compute-1.amazonaws.com`.
 -   SSH to the instance. I use:
@@ -78,8 +74,7 @@ Connecting to a Launched Instance
         HostName ec2-XXX-XXX-XXX-XXX.compute-1.amazonaws.com
         CheckHostIP no
 
-Configuring a Machine for Development
--------------------------------------
+### Configuring a Machine for Development
 
 The Amazon Linux AMI uses the Yum package manager. Steps to getting a
 reasonable development environment:
@@ -128,9 +123,6 @@ Except for the mdadm command, I need to use:
     sudo mdadm --create /dev/md0 -l 0 -n 2 /dev/xvdf1 /dev/xvdg1
 
 ### WiredTiger build
-
-    cd
-    mkdir work && cd work
     git clone https://github.com/wiredtiger/wiredtiger.git
     cd wiredtiger
     git checkout develop
@@ -143,8 +135,7 @@ Except for the mdadm command, I need to use:
     CC="gcc" CFLAGS="$CFLAGS $warnings -fPIC -DWIREDTIGER_DEVEL -g" \
     ../configure -C --enable-silent-rules --enable-bzip2 --enable-snappy --enable-debug --enable-diagnostic --enable-python $CONF_EXTRA && make
 
-Mapkeeper/YCSB dependencies
----------------------------
+### Mapkeeper/YCSB dependencies
 
 To run the Mapkeeper/YCSB benchmark
 ([https://github.com/wiredtiger/wiredtiger/wiki/YCSB-Mapkeeper-benchmark](https://github.com/wiredtiger/wiredtiger/wiki/YCSB-Mapkeeper-benchmark))
@@ -202,8 +193,7 @@ Install Percona MySQL:
     # Setup the MySQL server configuration file.
     sudo cp /usr/share/mysql/my-large.cnf /etc/my.cnf
 
-Building on OpenSolaris, using [OmniOS](http://aws.amazon.com/ec2/instance-types/)
-----------------------------------------------------------------------------------
+### Building on OpenSolaris, using [OmniOS](http://aws.amazon.com/ec2/instance-types/)
 
 Building on OmniOS requires some minor changes:
 
