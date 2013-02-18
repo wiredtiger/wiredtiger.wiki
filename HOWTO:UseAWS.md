@@ -132,7 +132,7 @@ Except for the mdadm command, I need to use:
     ln -s ~/download/db-5.3.21 db
     export warnings="-Wall -Wextra -Waddress -Waggregate-return -Wbad-function-cast -Wcast-align -Wdeclaration-after-statement -Wformat-security -Wformat-nonliteral -Wformat=2 -Winline -Wmissing-declarations -Wmissing-field-initializers -Wmissing-prototypes -Wnested-externs -Wpointer-arith -Wredundant-decls -Wshadow -Wunused -Wwrite-strings -Werror"
     env CPPFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" \
-    CC="gcc" CFLAGS="$CFLAGS $warnings -fPIC -DWIREDTIGER_DEVEL -g" \
+    CC="gcc" CFLAGS="$CFLAGS $warnings -fPIC -g" \
     ../configure -C --enable-silent-rules --enable-bzip2 --enable-snappy --enable-debug --enable-diagnostic --enable-python $CONF_EXTRA && make
 
 ### Mapkeeper/YCSB dependencies
