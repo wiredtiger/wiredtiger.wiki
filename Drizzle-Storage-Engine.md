@@ -12,8 +12,8 @@ Steps required to get a working Drizzle WiredTiger storage engine are:
 * Clone the WiredTiger Drizzle using `bzr branch lp:~wiredtiger/drizzle/wiredtiger`
 * Configure and build the Drizzle tree: `http://docs.drizzle.org/installing/from_source.html`
 * Ensure that wiredtiger was found and configured. The configure output should contain something like:
-> checking wiredtiger.h usability... yes
-> checking for wiredtiger.h... yes
+`checking wiredtiger.h usability... yes`
+`checking for wiredtiger.h... yes`
 * Build drizzle `make`
 * Run the WiredTiger storage engine test suite:
 `cd tests && ./test-run.pl --suite=wiredtiger`
