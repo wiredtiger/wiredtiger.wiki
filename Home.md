@@ -17,6 +17,7 @@
 * [[snapshots]]
 * [[transactional fast truncate]]
 * [Shared cache pool](https://github.com/wiredtiger/wiredtiger/wiki/Sharing-a-cache-between-multiple-databases)
+* [[Drizzle Storage Engine]]
 
 ### HOWTOs
 
