@@ -1,6 +1,6 @@
 ## Motivation
 
-If an application has multiple WiredTiger databases managed by a single process, and are not sure which of those databases will benefit most from a larger cache. It would be useful if the application could specify a single pool of cache that is shared amongst databases automatically.
+If an application has multiple WiredTiger databases managed by a single process, and are not sure which of those databases will benefit most from a larger cache or those needing a large cache is likely to change over time.
 
 ## Requirements
 
@@ -14,47 +14,21 @@ In the following discussion, a connection is used to refer to a WT_CONNECTION ob
 
 ### API changes
 
-Add the following new configuration options to wiredtiger_open:
-
-    shared_cache=<name> /* Use the shared cache with given name. */
-    shared_cache_pool=<size> /* Set the shared cache pool size. */
-    shared_cache_chunk=<size> /* Set the granularity with which a connections cache size is adjusted. */
-    shared_cache_quota=<size> /* Set the maximum amount of cache a connection can use. */
-
+Add the following new configuration option to wiredtiger_open:
+    shared_cache=()
+The shared cache configuration consists of the following sub-settings:
+    name=<name> /* Use the shared cache with given name. */
+    size=<size> /* Set the shared cache pool size. */
+    chunk=<size> /* Set the granularity with which a connections cache size is adjusted. */
+    reserve=<size> /* Set the minimum amount of cache a connection can be allocated. Can be different for each entry in the cache pool. */
 
 The first connection will initialize the cache pool.
 
-The cache configuration can't be changed by subsequent connections. Any configuration options specified by those connections will be ignored.
-
 ### Implementation
 
-The existing src/include/api.h WT_PROCESS structure will have a pointer to a shared resource structure added to it. The shared resource structure will contain:
-
-    struct __wt_shared_cache {
-	WT_SPINLOCK cache_pool_lock;
-	const char *name;
-	uint64_t size;
-	uint64_t quota;
-	uint64_t chunk;
-	uint64_t currently_used;
-	uint32_t flags;
-	TAILQ_HEAD(__wt_cache_pool_qh,
-	    __wt_cache_pool_entry) cache_pool_qh;
-    };
-
-Each connection that is participating in the shared cache will have an entry added to the queue.
-
-The shared cache entry will look like:
-
-    struct __wt_shared_cache_entry {
-	WT_CONNECTION_IMPL *conn;
-	uint64_t cache_size;		/* Amount of cache assigned */
-	uint64_t saved_evict;		/* Evict count from last pass */
-	uint64_t current_evict;		/* Evict count from current pass */
-	int32_t skip_count;		/* Post change stabilization */
-	uint32_t active;		/* Whether to include the chunk */
-	TAILQ_ENTRY(__wt_cache_pool_entry) q;
-    };
+See the source code for the implementation:
+https://github.com/wiredtiger/wiredtiger/blob/master/src/include/cache.h
+https://github.com/wiredtiger/wiredtiger/blob/master/src/conn/conn_cache_pool.c
 
 The first connection to specify a shared cache setting will setup the WT_CACHE_POOL structure. Each time a new connection joins the shared cache, an entry will be added to the shared cache queue.
 
@@ -87,11 +61,6 @@ https://github.com/wiredtiger/wiredtiger/pull/377
 
 Solution 3) has not been implemented, but is a simple change based on 2.
 
-> Keith:
-After reviewing this, I'm switching my choice from #3 to #1; could we create a new thread the first time a cache pool is specified that has its own session, the same way the eviction thread has its own session?  If the connection exits, that session would have to close, and so the balancing thread would have to find a new connection & open a new session, but I think that's safe.
->
-I think this thread should set a timer and wake up every few seconds to re-balance, of course, connection exit will need to wake it as well.
-
 ### Locking
 
 We already have a process wide lock that is used to ensure only a single connection to a database is opened at any one time.
@@ -108,7 +77,7 @@ The work done during balancing is minimal enough that I don't think it matters t
 
 ### Cache overdraft
 
-At the moment we allocate a connection cache if we can find another connection that we can take it from. We don't wait for a connection to reduce the amount of cache actually in use before allowing the other connection to begin using it's allocated chunk.
+At the moment we allocate cache to a connection if we can find another connection that we can take it from. We don't wait for a connection to reduce the amount of cache actually in use before allowing the other connection to begin using it's allocated chunk.
 
 It is likely that there will be a period when more than the total cache pool is in use.
 
@@ -119,28 +88,9 @@ We can add code to wait for a connection to give up it's share of the pool befor
 > Keith:
 I think the chance of many new connections being started, in parallel, after the cache is already established and in use, are minimal -- I don't think we should worry about this until there is a work-load we're trying to handle that has a problem with the simpler solution.
 
-### Chunk and quota configurations:
-
-> Keith:
-I would like to understand the use-cases that made you want "quota" and "chunk" configurations.
-
 ### Multiple cache structures:
 
 > Keith:
 I suggest we split the existing cache structure (btree/bt_cache.c, include/cache.h) into two parts, eviction information and cache information, and move the cache information into the cache pool structure, that way there's a single piece of cache information that may or may not be shared and/or participate in balancing, and a separate piece of eviction information that's owned and operated by the eviction thread.  This adds some complexity (don't start the balance thread until there's a named pool), but it simplifies at least as many things as it complicates.   Specifically, the cache balance thread "owns" the cache information, and the cache information isn't split between two structures.   I would suggest we rename the WT_CACHE_POOL_ENTRY structure to be WT_CACHE, and the eviction information from WT_CACHE would become some new structure (WT_EVICT?)   This isn't a big change, it's really just a bunch of data shuffling.
 >
 The only question, I think, is where the read-generation value belongs.  Right now, read-generations are local to the database, so there's no relationship between read generation values in a shared cache -- I think that's correct, I'd leave it the way it is, but I wanted to raise it as a question.
-
-### Cache configuration:
-
-> Keith:
-I think we should create a new cache configuration string that takes a set of values.
-```
-cache=(size=N,name="string",eviction_target=N,eviction_trigger=N,chunk=N,quota=N)
-```
->
-My reasoning is it avoids programmatic mistakes, simplifies API interactions, simplifies the code (we don't have to compare two separate sets of values), and results in fewer configuration strings.
->
-We already have the notion of configuration strings that take multiple values. For example, "drop=(June,July)", or even something like "key_format=r,value_format=S" is a group of multiple values.
->
-Also, I think that "eviction_target" and "eviction_trigger" are part of this question: it doesn't make sense to me that different eviction threads would operate in the same cache with different target & trigger configurations, since it would be impossible to make them meaningful as the amount of memory "owned" by any particular eviction thread shifted during re-balancing. I can squint and rationalize the reverse: whatever chunk of memory a particular eviction thread owns, it treats it using the boundaries set by the global target/trigger values, and therefore the overall target/trigger values are respected.
