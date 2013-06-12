@@ -11,7 +11,6 @@
 
 ### Design docs
 
-* [[ArchitectureOverview]]
 * [[LSMTrees]]
  * [[LSMTrees+Bloom]]
 * [[snapshots]]
