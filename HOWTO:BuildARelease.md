@@ -58,10 +58,11 @@ Then:
     ```
     cd wiredtiger/dist
     sh s_release_docs
-    cd /patch/to/wiredtiger.github.com
+    cd /path/to/wiredtiger.github.com
     git push origin
     ```
 
 1. Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
 1. Announce the release on the WiredTiger "announce" list.
 1. Announce the release on the [WiredTiger Facebook page](https://www.facebook.com/WiredTigerInc) page.
+1. Bump patch number in RELEASE file on develop branch, run dist/s_all, commit and push result.
