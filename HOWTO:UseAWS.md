@@ -98,19 +98,14 @@ care about versions for (WiredTiger users don’t need to care so much)
     wget http://sourceforge.net/projects/swig/files/swig/swig-2.0.8/swig-2.0.8.tar.gz
     wget http://sourceforge.net/projects/doxygen/files/rel-1.8.3.1/doxygen-1.8.3.1.src.tar.gz
     wget http://download.oracle.com/berkeley-db/db-5.3.21.tar.gz
+    wget https://snappy.googlecode.com/files/snappy-1.1.0.tar.gz
     tar zxvf autoconf-2.69.tar.gz && cd autoconf-2.69 && ./configure && make && sudo make install && cd ../
     tar zxvf automake-1.12.2.tar.gz && cd automake-1.12.2 && ./configure && make && sudo make install && cd ../
     tar zxvf libtool-2.4.2.tar.gz && cd libtool-2.4.2 && ./configure && make && sudo make install && cd ../
     tar zxvf swig-2.0.8.tar.gz && cd swig-2.0.8 && ./configure && make && sudo make install && cd ../
     tar zxvf doxygen-1.8.3.1.src.tar.gz && cd doxygen-1.8.3.1 && ./configure && make && sudo make install && cd ../
     tar zxvf db-5.3.21.tar.gz && cd db-5.3.21/build_unix && ../dist/configure && make && cd ../../
-
-### Enable epel Yum repository
-
-Needed to get Snappy and some other more ‘experimental’ packages.
-
-    sudo sed -i 's/enabled=0/enabled=1/g' /etc/yum.repos.d/epel.repo
-    sudo yum -y install snappy snappy-devel
+    tar zxvf snappy-1.1.0.tar.gz && cd snappy-1.1.0 && ./configure && make && sudo make install && cd ../
 
 ### Setup hard disks
 
