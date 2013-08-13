@@ -95,14 +95,14 @@ care about versions for (WiredTiger users don’t need to care so much)
     wget http://ftp.gnu.org/gnu/autoconf/autoconf-2.69.tar.gz
     wget http://ftp.gnu.org/gnu/automake/automake-1.12.2.tar.gz
     wget http://mirror.aarnet.edu.au/pub/gnu/libtool/libtool-2.4.2.tar.gz
-    wget http://sourceforge.net/projects/swig/files/swig/swig-2.0.7/swig-2.0.7.tar.gz
-    wget http://sourceforge.net/projects/doxygen/files/rel-1.8.2/doxygen-1.8.2.src.tar.gz
+    wget http://sourceforge.net/projects/swig/files/swig/swig-2.0.8/swig-2.0.8.tar.gz
+    wget http://sourceforge.net/projects/doxygen/files/rel-1.8.3.1/doxygen-1.8.3.1.src.tar.gz
     wget http://download.oracle.com/berkeley-db/db-5.3.21.tar.gz
     tar zxvf autoconf-2.69.tar.gz && cd autoconf-2.69 && ./configure && make && sudo make install && cd ../
     tar zxvf automake-1.12.2.tar.gz && cd automake-1.12.2 && ./configure && make && sudo make install && cd ../
     tar zxvf libtool-2.4.2.tar.gz && cd libtool-2.4.2 && ./configure && make && sudo make install && cd ../
-    tar zxvf swig-2.0.7.tar.gz && cd swig-2.0.7 && ./configure && make && sudo make install && cd ../
-    tar zxvf doxygen-1.8.2.src.tar.gz && cd doxygen-1.8.2 && ./configure && make && sudo make install && cd ../
+    tar zxvf swig-2.0.8.tar.gz && cd swig-2.0.8 && ./configure && make && sudo make install && cd ../
+    tar zxvf doxygen-1.8.3.1.src.tar.gz && cd doxygen-1.8.3.1 && ./configure && make && sudo make install && cd ../
     tar zxvf db-5.3.21.tar.gz && cd db-5.3.21/build_unix && ../dist/configure && make && cd ../../
 
 ### Enable epel Yum repository
