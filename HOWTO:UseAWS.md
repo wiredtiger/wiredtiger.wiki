@@ -82,7 +82,7 @@ reasonable development environment:
 ### Basic development tools
 
     sudo yum -y update
-    sudo yum -y install gcc46 gcc46-c++ ack aspell aspell-en.x86_64 bison bzip2-devel flex gdb git-all libtool-ltdl-devel make patch patchutils pcre-devel perf perl-devel python26 python26-devel python-setuptools xfsprogs
+    sudo yum -y install gcc46 gcc46-c++ ack aspell aspell-en.x86_64 bison bzip2-devel flex gdb git-all kerl libtool-ltdl-devel make ncurses ncurses-devel openssl openssl-devel patch patchutils pcre-devel perf perl-devel python26 python26-devel python-setuptools xfsprogs
     sudo debuginfo-install glibc-2.12-1.80.42.amzn1.x86_64
     sudo easy_install unittest2
 
