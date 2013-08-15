@@ -46,7 +46,7 @@ We have an AMI that is configured to be easy to use for development and benchmar
 * Login to the machine as the ```bench``` user. I use: ```ssh -i ~/.ssh/aws-wt bench@ec2-54-227-124-143.compute-1.amazonaws.com```
 * Run ```sudo yum -y update```
 * Run the init_raid.sh script in the home directory as root: ```sudo sh ./init_raid.sh```. Answer yes when it asks a question.
-* Check to ensure that /mnt/fast contains the raid by running ```mount```, and checking for a string like: ```/dev/md0 on /mnt/fast type xfs (rw)```
+* Check to ensure that /mnt/fast contains the raid by running ```mount``` or ```df```, and checking for a string like: ```/dev/md0 on /mnt/fast type xfs (rw)```
 
 Now you are up and running!
 
