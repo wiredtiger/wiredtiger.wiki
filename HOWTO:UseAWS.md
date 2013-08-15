@@ -21,6 +21,35 @@ AWS. The console allows you to see a single availability zone at a time.
 The main reasons to choose different availability zones are: latency
 with your connection, availability of particular machine types.
 
+### Launching an instance with the WiredTiger AMI
+
+We have an AMI that is configured to be easy to use for development and benchmarking. To launch such an instance:
+
+* Login to the AWS console, and navigate to the EC2, instances page.
+* Click on the ```Launch instance``` button
+* Click ```Continue``` to select the classic launcher
+* Select the ```My AMIs``` tab, choose ```ami-d291d0bb``` from the list (or DevAMITwoInstancesX with the highest value of X)
+* Choose an instance type. Any type with two (or more) instance drives works with our AMI. The currently supported instance types are m1.large, m2.4xlarge, hi1.4xlarge. Click ```continue```
+* Click ```continue```
+* In the ```Storage device configuration``` view, click the edit button.
+* Select the ```EBS volumes``` tab. From the ```snapshot``` dropdown select the ```snap-dcf7518b``` (or the entry that contains home directories and the highest revision number).
+* From the ```Device``` dropdown select ```/dev/sdf```
+* Click the ```Add``` button
+* Check the list of drives and ensure that ```Ephemeral0``` is mapped to ```/dev/sdb``` and ```Ephemeral1``` is mapped to ```/dev/sdc```
+* Click ```Continue```
+* Click ```Continue```
+* Ensure that the keypair selected is ```aws-wt```
+* Click ```Continue```
+* Click ```Continue```
+* Click ```Launch```
+* Wait for the instance to be in the ```running``` state
+* Login to the machine as the ```bench``` user. I use: ```ssh -i ~/.ssh/aws-wt bench@ec2-54-227-124-143.compute-1.amazonaws.com```
+* Run ```sudo yum -u update```
+* Run the init_raid.sh script in the home directory as root: ```sudo sh ./init_raid.sh```. Answer yes when it asks a question.
+* Check to ensure that /mnt/fast contains the raid by running ```mount```, and checking for a string like: ```/dev/md0 on /mnt/fast type xfs (rw)```
+
+Now you are up and running!
+
 ### Choosing an instance type
 
 There are many different types of machines available on AWS. Which one
@@ -82,7 +111,7 @@ reasonable development environment:
 ### Basic development tools
 
     sudo yum -y update
-    sudo yum -y install gcc46 gcc46-c++ ack aspell aspell-en.x86_64 bison bzip2-devel flex gdb git-all kerl libtool-ltdl-devel make ncurses ncurses-devel openssl openssl-devel patch patchutils pcre-devel perf perl-devel python26 python26-devel python-setuptools xfsprogs
+    sudo yum -y install gcc46 gcc46-c++ ack aspell aspell-en.x86_64 bison bzip2-devel flex gdb git-all kerl libtool-ltdl-devel make mdadm ncurses ncurses-devel openssl openssl-devel patch patchutils pcre-devel perf perl-devel python26 python26-devel python-setuptools xfsprogs
     sudo debuginfo-install glibc-2.12-1.80.42.amzn1.x86_64
     sudo easy_install unittest2
 
