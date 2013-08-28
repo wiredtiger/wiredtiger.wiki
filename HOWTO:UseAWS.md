@@ -28,11 +28,11 @@ We have an AMI that is configured to be easy to use for development and benchmar
 * Login to the AWS console, and navigate to the EC2, instances page.
 * Click on the ```Launch instance``` button
 * Click ```Continue``` to select the classic launcher
-* Select the ```My AMIs``` tab, choose ```ami-d291d0bb``` from the list (or DevAMITwoInstancesX with the highest value of X)
+* Select the ```My AMIs``` tab, choose ```ami-db2568b2``` from the list (or DevAMITwoInstancesX with the highest value of X)
 * Choose an instance type. Any type with two (or more) instance drives works with our AMI. The currently supported instance types are m1.large, m2.4xlarge, hi1.4xlarge. Click ```continue```
 * Click ```continue```
 * In the ```Storage device configuration``` view, click the edit button.
-* Select the ```EBS volumes``` tab. From the ```snapshot``` dropdown select the ```snap-dcf7518b``` (or the entry that contains home directories and the highest revision number).
+* Select the ```EBS volumes``` tab. From the ```snapshot``` dropdown select the ```snap-2de3b721``` (or the entry that contains home directories and the highest revision number).
 * From the ```Device``` dropdown select ```/dev/sdf```
 * Click the ```Add``` button
 * Check the list of drives and ensure that ```Ephemeral0``` is mapped to ```/dev/sdb``` and ```Ephemeral1``` is mapped to ```/dev/sdc```
