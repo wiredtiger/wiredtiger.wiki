@@ -70,6 +70,9 @@ define skip_insert_single
         set $p = ($arg0)->head[$arg1]
         while ($p != 0)
                 print *$p
+                if ($p->upd != 0)
+                        print *$p->upd
+                end
                 set $p = ($p)->next[$arg1]
         end
 end
