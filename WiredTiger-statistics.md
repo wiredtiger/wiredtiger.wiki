@@ -82,9 +82,20 @@ $ mkdir WT_TEST && ./bench/wtperf/wtperf -O bench/wtperf/runners/update-lsm.wtpe
 $ python ./tools/wtstats.py WT_TEST/WiredTigerStat.*
 ```
 
-Now you can open the generated `wtstats.html` file in a web browser and review the statistics. If you double click on the "btree cursor insert calls per second" key, it will show just that statistic in the window. This is an interesting statistic. We can do some analysis on the meaning of the results:
+Now you can open the generated `wtstats.html` file in a web browser and review the statistics. The page you see should look something like:
 
-From time 0 to about 180, there are about 130k inserts a second. This probably corresponds to the time during which the cache isn't full, so we get a lot of work done. Between times 240 and 510 we see approximately 110k inserts per second - this is probably the rate we will sustain once the cache is full. At 510 seconds we see a huge spike to 210k inserts a second - this corresponds to the time in the wtperf application where we are about to switch from populating a database, to running the workload phase. Since this is an LSM tree, the inserts here are the result of merge operations. The remainder of the time we sustain approximately 80k inserts a second - this is probably the steady state during the workload phase of the benchmark.
+![First page](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wtstats_all_lines.png)
 
-From this particular statistic we can gather that it's unlikely the insert rate that is a bottle neck in this particular test - since we could achieve an insert rate over double the steady state insert rate when required.
+If you double click on the "btree cursor insert calls per second" key, it will show just that statistic in the window. Depending on the test you ran (I ran a modified version of the `update-large-lsm.wtperf` configuration), the graph may look something like:
+
+![Cursor insert graph](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wtstats_cursor_inserts.png)
+
+This is an interesting graph. We can do some analysis on the meaning of the results:
+
+* From 0 to about 180 seconds there are about 130k inserts a second. This probably corresponds to the time during which the cache isn't full, so we get a lot of work done. 
+* Between 240 and 510 seconds we see approximately 110k inserts per second - this is probably the rate we will sustain once the cache is full.
+ * At 510 seconds we see a huge spike to 210k inserts a second - this corresponds to the time in the wtperf application where we are about to switch from populating a database, to running the workload phase. Since this is an LSM tree, the inserts here are the result of merge operations. 
+ * The remainder of the time we sustain approximately 80k inserts a second - this is probably the steady state during the workload phase of the benchmark.
+
+From this particular statistic we can gather that it's unlikely the cursor insert rate that is a bottle neck in this particular test - since we could achieve an insert rate over double the steady state insert rate when required.
 
