@@ -1,12 +1,12 @@
 # Introduction
 
-WiredTiger can generate statistics that can be useful to monitor database health, and help provide information to be used when performance tuning your WiredTiger application.
+WiredTiger can generate statistics that are useful for monitoring database health and providing information necessary when performance tuning your WiredTiger application.
 
 The following content describes a subset of the statistics features available in WiredTiger. For more complete information see the [statistics](http://source.wiredtiger.com/1.6.6/statistics.html) page in the WiredTiger documentation.
 
 # Enabling Statistics
 
-By default statistics are disabled in WiredTiger - this is because tracking statistics has a performance overhead. WiredTiger has two modes for tracking statistics `fast` and `all`. Fast statistics are those that don't incur a significant performance overhead, `all` statistics is a super-set of `fast`. The affect on performance of enabling statistics varies depending on the database and access characteristics. To enable statistics you should include either:
+By default statistics are disabled in WiredTiger - this is because tracking statistics has a performance overhead. WiredTiger has two modes for tracking statistics `fast` and `all`. Fast statistics are those that don't incur a significant performance overhead. The affect on performance of enabling statistics varies depending on the database and access characteristics. To enable statistics you should include either:
 
 `statistics=[fast,clear]` or `statistics=[all,clear]` in the configuration string to `wiredtiger_open`.
 
@@ -14,19 +14,19 @@ Alternatively you can set the `WIREDTIGER_CONFIG` environment variable to includ
 
 # Accessing Statistics
 
-WiredTiger provides two methods for accessing statistics. Either via the WiredTiger `WT_CURSOR` API, using a `statistics:` uri, or using built in statistics logging functionality. Enabling statistics logging causes WiredTiger to generate files containing statistics information in the WiredTiger database directory. To enable statistics logging include:
+WiredTiger provides two methods for accessing statistics. Either via the WiredTiger `WT_CURSOR` API, using a `statistics:` uri, or using built in statistics logging functionality. Enabling statistics logging causes WiredTiger to generate files containing statistics information in the database directory. To enable statistics logging include:
 
 `statistics_log=(wait=30)` in the configuration string to `wiredtiger_open`.
 
-The wait option configures how often the statistics are written to the log file in seconds. Gathering and writing statistics has some overhead - so this period should not be too small. The default location for statistics log files is in the WiredTiger database folder, in files named `WiredTigerStat.XX` where XX corresponds to the current hour - a new file is created for each hour. Statistics log file names are configurable.
+The wait option configures how often the statistics are written to the log file in seconds. Gathering and writing statistics has overhead - so this period should not be too small. The default location for statistics log files is in the WiredTiger database folder, in files named `WiredTigerStat.XX` where XX corresponds to the current hour - a new file is created for each hour. Statistics log file names are configurable.
 
 # Visualizing Statistics
 
-WiredTiger provides several scripts that generate visual representations of statistics based on statistics log files.
+WiredTiger provides several tools that generate visual representations of statistics based on statistics log files.
 
 ## Data Driven Documents (D3) Graph
 
-[D3](http://d3js.org/) is a standard for generating interactive graphs in a HTML page. There is a python program in the WiredTiger source tree at `tools/wtstats.py` that can be used to generate a D3 html page based on WiredTiger statistics log(s). In order to use the Python script you need to have Python installed, you also need to have a recent version of the Python `nvd3` library. To install `nvd3` follow steps like:
+[D3](http://d3js.org/) is a standard for generating interactive graphs in a HTML page. There is a python program in the WiredTiger source tree at `tools/wtstats.py` that can be used to generate a D3 html page based on WiredTiger statistics log(s). In order to use the Python script you need to have Python installed, you also need to have a recent version of the Python `nvd3` library. To install `nvd3` I ran:
 
 ```
 $ git clone https://github.com/areski/python-nvd3.git
@@ -36,7 +36,7 @@ $ sudo python setup.py install
 
 It is not sufficient to run `pip install python-nvd3` - the version provided by the library is too old.
 
-Then you can generate a graph that contains your statistics by running:
+Once you have the prerequisites installed you can generate a graph that contains your statistics by running:
 
 ```
 $ cd ~/work/wiredtiger
@@ -71,18 +71,21 @@ Each of the images contains a graph for the statistic over time.
 
 # A complete example
 
-The following steps will guide you through the process of generating a D3 graph of WiredTiger statistics based on the statistics generated from running an application included in the WiredTiger release called `wtperf`. Assuming you have all the necessary tools to build WiredTiger, Python and python-nvd3 installed.
+The following steps take you through the process of generating a D3 graph of WiredTiger statistics based on the statistics generated from running an application included in the WiredTiger tree called `wtperf`. These instructions assume you have all the necessary tools to build WiredTiger, Python and python-nvd3 installed.
 
 ```
+$ echo "First get and build a working WiredTiger install"
 $ cd work
 $ wget http://source.wiredtiger.com/releases/wiredtiger-2.0.0.tar.bz2
 $ tar jxf wiredtiger-2.0.0.tar.bz2 && cd wiredtiger-2.0.0
 $ ./configure && make -j 12
+$ echo "Run an application that will generate statistics"
 $ mkdir WT_TEST && ./bench/wtperf/wtperf -O bench/wtperf/runners/update-lsm.wtperf -o "conn_config=\"cache_size=1G,statistics=[fast,clear],statistics_log=(wait=30)\""
+$ echo "Now generate a graph from the statistics"
 $ python ./tools/wtstats.py WT_TEST/WiredTigerStat.*
 ```
 
-Now you can open the generated `wtstats.html` file in a web browser and review the statistics. The page you see should look something like:
+The above steps will have genrated a file called `wtstats.html` open this file in a web browser and review the statistics. The page you see should look something like:
 
 ![First page](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/wtstats_all_lines.png)
 
