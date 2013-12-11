@@ -70,3 +70,21 @@ report.009.png  report.019.png  report.029.png  report.039.png
 Each of the images contains a graph for the statistic over time.
 
 # A complete example
+
+The following steps will guide you through the process of generating a D3 graph of WiredTiger statistics based on the statistics generated from running an application included in the WiredTiger release called `wtperf`. Assuming you have all the necessary tools to build WiredTiger, Python and python-nvd3 installed.
+
+```
+$ cd work
+$ wget http://source.wiredtiger.com/releases/wiredtiger-2.0.0.tar.bz2
+$ tar jxf wiredtiger-2.0.0.tar.bz2 && cd wiredtiger-2.0.0
+$ ./configure && make -j 12
+$ mkdir WT_TEST && ./bench/wtperf/wtperf -O bench/wtperf/runners/update-lsm.wtperf -o "conn_config=\"cache_size=1G,statistics=[fast,clear],statistics_log=(wait=30)\""
+$ python ./tools/wtstats.py WT_TEST/WiredTigerStat.*
+```
+
+Now you can open the generated `wtstats.html` file in a web browser and review the statistics. If you double click on the "btree cursor insert calls per second" key, it will show just that statistic in the window. This is an interesting statistic. We can do some analysis on the meaning of the results:
+
+From time 0 to about 180, there are about 130k inserts a second. This probably corresponds to the time during which the cache isn't full, so we get a lot of work done. Between times 240 and 510 we see approximately 110k inserts per second - this is probably the rate we will sustain once the cache is full. At 510 seconds we see a huge spike to 210k inserts a second - this corresponds to the time in the wtperf application where we are about to switch from populating a database, to running the workload phase. Since this is an LSM tree, the inserts here are the result of merge operations. The remainder of the time we sustain approximately 80k inserts a second - this is probably the steady state during the workload phase of the benchmark.
+
+From this particular statistic we can gather that it's unlikely the insert rate that is a bottle neck in this particular test - since we could achieve an insert rate over double the steady state insert rate when required.
+
