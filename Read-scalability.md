@@ -2,24 +2,9 @@
 
 WiredTiger is designed to scale linearly on multi-threaded workloads. This test demonstrates that scaling.
 
-# Setup
-
-## Benchmark configuration
-
-The benchmark inserts 10 million items into a WiredTiger table, with 16 byte keys and 100 byte values creating about 1.4 GB of data.
-
-The read phase of the benchmark uses a 10GB cache, has a variable number of threads doing `WT_CURSOR::search` operations for random values over the key range. The read phase is run for 240 seconds.
-
-The benchmark is run using the `wtperf` application that is included with the WiredTiger package.
-
-## Machine information
-
-Run on an AWS c3.8xlarge instance type, which has:
- * 60 GB RAM
- * 2 x 320 GB SSD drives configured with raid 0 and xfs
- * 4 physical Xeon E5-2680 CPUs - 32 vCPUs
-
 # Results
+
+Running a read only in cache workload with a varying number of threads for 240 seconds.
 
 | Thread count | Operations/second | Per thread |
 | --- | --- | --- |
@@ -34,7 +19,15 @@ Run on an AWS c3.8xlarge instance type, which has:
 | 28 | 10493167 | 374755 |
 | 32 | 11223554 | 350736 |
 
-# Benchmark running
+# Setup
+
+## Benchmark configuration
+
+The benchmark inserts 10 million items into a WiredTiger table, with 16 byte keys and 100 byte values creating about 1.4 GB of data.
+
+The read phase of the benchmark uses a 10GB cache, has a variable number of threads doing `WT_CURSOR::search` operations for random values over the key range. The read phase is run for 240 seconds.
+
+The benchmark is run using the `wtperf` application that is included with the WiredTiger package.
 
 The wtperf configuration file is:
 ```
@@ -47,3 +40,10 @@ run_time=240
 populate_threads=1
 threads=((count=28,reads=1))
 ```
+
+## Machine information
+
+Run on an AWS c3.8xlarge instance type, which has:
+ * 60 GB RAM
+ * 2 x 320 GB SSD drives configured with raid 0 and xfs
+ * 4 physical Xeon E5-2680 CPUs - 32 vCPUs
