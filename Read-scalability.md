@@ -92,3 +92,7 @@ This test executes 10 million reads in each of the threads. So the 32 thread ver
 | 24 | 3.73 | 45.44 |
 | 28 | 3.94 | 56.97 |
 | 32 | 4.25 | 69.72 |
+
+Here are those results in a chart:
+
+[![Read scalability graph](attachments/read-scalability.png)](attachments/read-scalability.pdf)
