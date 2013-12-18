@@ -47,3 +47,48 @@ Run on an AWS c3.8xlarge instance type, which has:
  * 60 GB RAM
  * 2 x 320 GB SSD drives configured with raid 0 and xfs
  * 4 physical Xeon E5-2680 CPUs - 32 vCPUs
+
+# Results using LevelDB benchmark
+
+# Code setup
+
+Source code at:
+https://github.com/wiredtiger/leveldb_wt/commit/97f6fff1d2b374d4d801a2c36546ce9d5fc6b4b2
+
+With compression disabled for the WiredTiger version.
+
+WiredTiger at:
+https://github.com/wiredtiger/wiredtiger/commit/562892d2c5ed3c2e4679e1650411224324059f58
+
+Berkeley DB at 6.0.21 release
+
+## Load command
+
+```
+./db_bench_wiredtiger --use_lsm=0 --cache_size=10000000000 --benchmarks=fillseq --num=10000000 --value_size=100 --db=results --use_existing_db=0 --threads=1
+```
+
+## Read phase command
+
+```
+./db_bench_wiredtiger --use_lsm=0 --cache_size=10000000000 --benchmarks=readrandom --num=10000000 --reads=10000000 --value_size=100 --db=results --use_existing_db=1 --threads=8
+```
+
+With `threads` varying between 1 and 32.
+
+# Results
+
+This test executes 10 million reads in each of the threads. So the 32 thread version is doing 32 times as much work as the single threaded version.
+
+| Thread count | WiredTiger us/op | LevelDB us/op |
+| --- | --- |--- |
+| 1 | 3.44 | 7.19 |
+| 2 | 3.41 | 7.63 |
+| 4 | 2.97 | 7.85 |
+| 8 | 3.39 | 9.71 |
+| 12 | 3.31 | 19.05 |
+| 16 | 3.31 | 27.31 |
+| 20 | 3.55 | 35.63 |
+| 24 | 3.73 | 45.44 |
+| 28 | 3.94 | 56.97 |
+| 32 | 4.25 | 69.72 |
