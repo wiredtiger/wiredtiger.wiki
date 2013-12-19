@@ -1,10 +1,10 @@
 # Introduction
 
-WiredTiger is designed to scale linearly on multi-threaded workloads. This test demonstrates that scaling.
+WiredTiger is designed to scale linearly on multi-threaded workloads. This test demonstrates that scaling for a read only workload. It also compares the results to another popular key/value store - LevelDB.
 
 # Results
 
-This test executes 10 million reads in each of the threads. So the 32 thread version is doing 32 times as much work as the single threaded version.
+The test executes 10 million reads in each of the threads. So the 32 thread version is doing 32 times as much work as the single threaded version.
 
 [![Read scalability graph](attachments/read-scalability.png)](attachments/read-scalability.pdf)
 
@@ -53,7 +53,7 @@ https://github.com/wiredtiger/wiredtiger/commit/562892d2c5ed3c2e4679e16504112243
 ### WiredTiger
 
 ```
-./configure --enable-snappy --enable-bzip2 && make
+./configure --enable-snappy && make
 ```
 
 ### LevelDB and Benchmark Code
