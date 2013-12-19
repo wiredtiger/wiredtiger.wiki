@@ -23,6 +23,8 @@ Here are those results in a table:
 | 28 | 3.94 | 56.97 |
 | 32 | 4.25 | 69.72 |
 
+The same results stated as operations per second, rather than latency.
+
 | Thread count | WiredTiger ops/second | LevelDB ops/second |
 | --- | --- |--- |
 | 1 | 290,697 | 139,682 |
