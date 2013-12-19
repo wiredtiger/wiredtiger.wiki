@@ -1,6 +1,6 @@
 # Introduction
 
-WiredTiger is designed to scale linearly on multi-threaded workloads. This test demonstrates that scaling for a read only workload. It also compares the results to another popular key/value store - LevelDB.
+WiredTiger is architected to scale linearly on multi-threaded workloads. This test demonstrates that scaling for a read only workload. It also compares the results to another popular key/value store - LevelDB.
 
 # Results
 
@@ -29,7 +29,7 @@ Here are those results in a table:
 
 The benchmark inserts 10 million items into a WiredTiger table, with 16 byte keys and 100 byte values creating about 800 MB of data.
 
-The read phase of the benchmark uses a 10GB cache, has a variable number of threads doing `WT_CURSOR::search` operations for random values over the key range. The read phase is run for 10 million operations.
+The read phase of the benchmark uses a 10GB cache, has a variable number of threads doing `WT_CURSOR::search` operations for random values over the key range. During the read phase each thread completes 10 million operations.
 
 ## Machine information
 
