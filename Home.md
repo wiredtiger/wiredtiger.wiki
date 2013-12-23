@@ -9,7 +9,7 @@
 * [[YCSB Mapkeeper benchmark]]
 * [[LevelDB benchmark]]
 
-## Application Developer resources
+## Application Developer Resources
 
 * [Statistics logging](WiredTiger-statistics)
 * [Read scalability](Read-Scalability)
