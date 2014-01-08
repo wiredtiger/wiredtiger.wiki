@@ -1,5 +1,3 @@
-# Ignored line
-
 # WiredTiger Wiki
 
 * [[Useful links]]
