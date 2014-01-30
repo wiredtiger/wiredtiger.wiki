@@ -92,7 +92,7 @@ Obviously, there's a race between steps 4 and 5, where a page's parent pointer r
 * Page discards: during page discard, we discard all of the allocated chunks by walking the page's list in the WT_PAGE_MODIFY structure.
 
 
-### mjc notes:
+### Concurrency analysis
 
 Attempt at a conflict matrix for this design, for discussion:
 
