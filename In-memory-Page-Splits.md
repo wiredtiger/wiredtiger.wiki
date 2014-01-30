@@ -107,7 +107,13 @@ evict/split child | | | | ? | X | X | X | X
 reading | X | X | | | X | X | X | X
 evict | X | X | X | X | X | X | X | X
 
-The idea is that "X" marks operations that can't happen concurrently.  We currently enforce some of these at different levels: e.g., there is only ever one checkpoint active in the whole system, whereas eviction uses page states and hazard pointers to get exclusive access to a page.
+The idea is that "X" marks operations that can't happen to the same page concurrently.  We currently enforce some of these at different levels: e.g., there is only ever one checkpoint active in the whole system, whereas eviction uses page states and hazard pointers to get exclusive access to a page.
+
+"lru walk" is the pass through a file by the eviction server to find eviction candidates.
+
+"split internal" is an operation to split an internal page without evicting it (we don't currently do this: instead, we try to avoid creating internal pages that are "too big" by stopping merges once they reach a certain size).
+
+"evict/split child" means access to a parent page while a child page is being evicted or split while in cache.  We don't know when we start eviction whether a page will split or not, so these cases are difficult to separate.
 
 A few things to note about this:
 
