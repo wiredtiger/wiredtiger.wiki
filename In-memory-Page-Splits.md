@@ -22,20 +22,19 @@ When the page is read into memory, page.orig_ref is populated with the 10 childr
 Then, imagine L5 splits into 3 new pages
 
 1. initially, L5's WT_REF is `parent.orig_ref[4]`, and `parent.index[4] = &parent.orig_ref[4]`.
-2. a new array is allocated to hold the WT_REF arrays in the modify structure
-3. a new array is allocated to hold the WT_REFs for 3 new pages
-4. at the end of step 3, `parent.modify.child_ref[0]` is an array of 3 WT_REF structures.
-5. a new parent.index is allocated at size 12 ((10 - 1) original pages + 3 new pages)
-6. `page.index[0...3]` are unchanged, `page.index[3] = &page.orig_ref[3]`
-7. `page.index[4...6]` point to elements in `page.modify.child_ref[0]`, `page.index[4] = &page.modify.child_ref[0][0]`
-8. `page.index[7...11]` point to the elements in `page.orig_ref, `page.index[7] = &page.orig_ref[5]`
+1. a new array is allocated to hold the WT_REF arrays in the modify structure
+1. a new array is allocated to hold the WT_REFs for 3 new pages
+1. at the end of step 3, `parent.modify.child_ref[0]` is an array of 3 WT_REF structures.
+1. a new parent.index is allocated at size 12 ((10 - 1) original pages + 3 new pages)
+1. `page.index[0...3]` are unchanged, `page.index[3] = &page.orig_ref[3]`
+1. `page.index[4...6]` point to elements in `page.modify.child_ref[0]`, `page.index[4] = &page.modify.child_ref[0][0]`
+1. `page.index[7...11]` point to the elements in `page.orig_ref, `page.index[7] = &page.orig_ref[5]`
 
 
 The atomic update point for splitting a page is the reference to the parent's page.index field, that is, the act of splitting completes when page.index is updated with the newly allocated and initialized array.
 
-### Serialization
-
-Here's what we know:
+###Splitting leaf pages:
+####Serialization
 
 For a page to split, the split page's WT_REF state is WT_REF_LOCKED, and we know no thread of control holds a hazard pointer on the page.   Any thread of control attempting to access the page will block, waiting on the page's WT_REF state to revert to WT_REF_MEM.
 
@@ -43,12 +42,12 @@ Additionally because we've locked eviction out of the parent , we've set the par
 
 There are 3 types of page access to worry about, eviction, cursor-next/previous operations, and random search.
 
-### Eviction
+####Eviction
 Eviction requires neither the page we're splitting, nor the parent page of the page being split can be considered for eviction.
 
 We'll solve this problem by setting the parent page's WT_REF entry from WT_REF_MEM to WT_REF_LOCKED; I believe we can do that as soon as we start splitting the page, there aren't any interesting constraints on when and how that gets done as far as I know.   If the parent page's WT_REF.state value isn't WT_REF_MEM, we wait for it, it shouldn't be set to anything other than WT_REF_MEM anyway, and any other state should be short-lived.
 
-### Cursor movements and random search
+####Cursor movements and random search
 Cursor movements require any next/previous movement between pages not use an out-of-date version of the page we're splitting. The way this works in the current system, a thread of control moving between pages will hazard pointer couple one leaf page with another leaf page.   In the example, a thread holds a hazard pointer on L4, and attempts to exchange that hazard pointer for a hazard pointer on page L5.
 
 Random search requires any search down through the tree not use an out-of-date version of the page we're splitting.   The way this works in the current system, a thread of control descending the tree will hazard pointer couple the parent page and the child page. In the example, a thread holds a hazard pointer on the parent and attempts to exchange that hazard pointer for a hazard pointer on page L5.
@@ -59,19 +58,35 @@ We'll solve this problem by introducing a new state in the split page's WT_REF, 
 
 This is a hard question for the design: are we guaranteed any thread of control will either access the old page, acquiring a hazard pointer and blocking a split, or be blocked on the page's state and eventually see a WT_REF_SPLIT state, causing re-evaluation.
 
-### Order of operations:
-1. Lock the page to be evicted.  (I'm deliberately using "evicted" here, because this doesn't happen when a page is reconciled, it only happens on eviction, that's the only time the page is truly locked down.   I think it's still an open question when these kinds of splits should happen.)
-2. Split the page into N pages.
-3. Allocate a new WT_PAGE.index field for the parent and initialize it.
-4. Atomically set the parent page's index field to the new version (repeat until operation succeeds).
-5. Change the split page's original WT_REF state from WT_REF_LOCKED to WT_REF_SPLIT, blocked threads proceed.
+####Order of operations:
+1. Lock the page to be evicted.  (I'm saying "evicted", because this doesn't happen when a page is reconciled, only on eviction, that's the only time the page is truly locked down.   I think it's still an open question when these kinds of splits should happen.)
+1. Split the page into N pages.
+1. Allocate a new WT_PAGE.index field for the parent and initialize it.
+1. Atomically set the parent page's index field to the new version (repeat until operation succeeds).
+1. Change the split page's original WT_REF state from WT_REF_LOCKED to WT_REF_SPLIT, blocked threads proceed.
 
-### Problems:
+###Splitting internal pages:
+Eventually, an internal page will become large enough we want to split it.  Splitting an internal page deepens the tree by creating a new set of internal pages referenced by the original page, and an additional complication: child pages for that internal page have a pointer to their parent, and those parent pointers have to be updated.
+
+For example, imagine internal page N, that references 1,000 child pages.   To split N, we create 10 pages of the same type as N, and move 100 of the WT_REF objects onto each page.  Page N's WT_PAGE.index is updated to reference those 10 created pages.
+
+####Order of operations:
+1. Split the internal page's contents into N pages.
+    * Some locking is probably advisable to avoid simultaneous splits, but I don't yet see a reason the page needs to be locked down from access.
+    * This split implies the creation of full-blown internal Btree pages, that is, exactly as if an internal page was read from backing storage.
+1. Build a new WT_PAGE.child_ref array entry which contains WT_REF objects for the newly created pages.
+1. Build a new WT_PAGE.index array which references the WT_REF objects for the newly created pages.
+1. Atomically set the parent page's WT_PAGE.index field to the new version.
+1. Walk the newly created pages, and for every in-memory WT_REF, update the WT_REF.page.parent field to point to their new parent, one of the newly created pages.
+
+Obviously, there's a race between steps 4 and 5, where a page's parent pointer references the page two-levels up.  This is safe because we can detect it: any cursor moving through the original internal page's children will eventually use its parent pointer in order to find its WT_REF structure.   If the parent pointer has been updated, it will find it.  If the parent pointer has not been updated, the cursor will fail to find its WT_REF structure, at which point, it has to wait for its parent pointer to be updated with the new value, at which point it can proceed and will find its WT_REF.   This requires none of the newly created pages be themselves split until the original split has completed updating all of the WT_REF.page fields.
+
+###Problems:
 * Freeing previous WT_PAGE.index memory: I don't yet have any solution to knowing when it's safe to remove the parent's original index array; they won't be that large, and so could be discarded when the page is discarded, but I'd prefer something better.
 * Checkpoints: if we change the in-memory structure such that there are literally different internal/leaf page sets, the two-pass checkpoint process may have problems.
-* The code to figure out the "next" or "previous" WT_REF just got more complicated.  We can obviously do a linear scan of the page.index array until we find "our" page, and then go to the next/previous slot.  Alternatively, since these are all cursor operations, we could store information in the WT_CURSOR structure to make this faster.
+* The code to figure out the "next" or "previous" WT_REF just got more complicated (the current procedure, where each page contains a WT_REF pointer to its WT_REF entry no longer works, that pointer will have to go away).  We can obviously do a linear scan of the parent's page.index array until we find "our" page, and then move to the next/previous slot.  Alternatively, we could store an offset "hint" in the page to replace the WT_REF pointer, which should almost always work (unless a page before it in the WT_REF array has split).
 
-### Notes:
+###Notes:
 * Search: instead of a loop doing a binary search through an array of fixed-size WT_REF objects, it's doing a binary search through an array of references to fixed-size objects.   This will certainly cost us performance, and it's inside the inner loop of the btree search function.
 * Leaking WT_REF structures; we waste a WT_REF structure per split (it goes out of service, marked with WT_REF_SPLIT, and is never used again); that shouldn't matter.
 * Page discards: during page discard, we discard all of the allocated chunks by walking the page's list in the WT_PAGE_MODIFY structure.
