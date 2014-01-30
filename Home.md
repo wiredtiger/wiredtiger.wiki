@@ -1,25 +1,14 @@
 # WiredTiger Wiki
 
-* [[Useful links]]
-
 ### Benchmarks
 
-* [[YCSB Mapkeeper benchmark]]
-* [[LevelDB benchmark]]
-
-## Application Developer Resources
-
-* [Statistics logging](WiredTiger-statistics)
+* [[YCSB Mapkeeper]]
+* [[LevelDB]]
 * [Read scalability](Read-Scalability)
 
-### Design docs
+### Application Developer Resources
 
-* [[LSMTrees]]
- * [[LSMTrees+Bloom]]
-* [[snapshots]]
-* [[transactional fast truncate]]
-* [Shared cache pool](https://github.com/wiredtiger/wiredtiger/wiki/Sharing-a-cache-between-multiple-databases)
-* [[Drizzle Storage Engine]]
+* [Statistics logging](WiredTiger-statistics)
 
 ### HOWTOs
 
@@ -28,7 +17,6 @@
 * [[HOWTO:RunTheTestSuite]]
 * [[HOWTO:RunJavaTests]]
 
-### Testing
+### Miscellaneous
 
-* [[TestPlan]]
-* [[ListOfTests]]
+* [[Useful links]]
