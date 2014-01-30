@@ -68,6 +68,7 @@ This is a hard question for the design: are we guaranteed any thread of control 
 
 ### Problems:
 * Freeing previous WT_PAGE.index memory: I don't yet have any solution to knowing when it's safe to remove the parent's original index array; they won't be that large, and so could be discarded when the page is discarded, but I'd prefer something better.
+* Checkpoints: if we change the in-memory structure such that there are literally different internal/leaf page sets, the two-pass checkpoint process may have problems.
 * The code to figure out the "next" or "previous" WT_REF just got more complicated.  We can obviously do a linear scan of the page.index array until we find "our" page, and then go to the next/previous slot.  Alternatively, since these are all cursor operations, we could store information in the WT_CURSOR structure to make this faster.
 
 ### Notes:
