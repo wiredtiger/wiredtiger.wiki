@@ -7,31 +7,31 @@ So, something like this:
     } modify;                         WT_REFs for split pages */
 
     WT_PAGE {
-        WT_REF *child[];         /* Child pages in collation order */ 
+        WT_REF *index[];         /* Child pages in collation order */ 
 
-        WT_REF original[10];     /* Array of WT_REFs for
+        WT_REF orig_ref[10];     /* Array of WT_REFs for
     } page;                            original child pages */
 
 
-When the page is read into memory, page.original is populated with the 10 children pages (L1 ... L10), referenced by this internal page:
+When the page is read into memory, page.orig_ref is populated with the 10 children pages (L1 ... L10), referenced by this internal page:
 
-    parent.child[0] = &parent.original[0]
+    parent.index[0] = &parent.orig_ref[0]
     ...
-    parent.child[9] = &parent.original[9]
+    parent.index[9] = &parent.orig_ref[9]
 
 Then, imagine L5 splits into 3 new pages
 
-1. initially, L5's WT_REF is `parent.original[4]`, and `parent.child[4] = &parent.original[4]`.
+1. initially, L5's WT_REF is `parent.orig_ref[4]`, and `parent.index[4] = &parent.orig_ref[4]`.
 2. a new array is allocated to hold the WT_REF arrays in the modify structure
 3. a new array is allocated to hold the WT_REFs for 3 new pages
 4. at the end of step 3, `parent.modify.child_ref[0]` is an array of 3 WT_REF structures.
-5. a new parent.child is allocated at size 12 ((10 - 1) original pages + 3 new pages)
-6. `page.child[0...3]` are unchanged, `page.child[3] = &page->original[3]`
-7. `page.child[4...6]` point to elements in `page.modify.child_ref[0]`, `page.child[4] = &page.modify.child_ref[0][0]`
-8. `page.child[7...11]` point to the elements in `page.original, `page.child[7] = &page->original[5]`
+5. a new parent.index is allocated at size 12 ((10 - 1) original pages + 3 new pages)
+6. `page.index[0...3]` are unchanged, `page.index[3] = &page.orig_ref[3]`
+7. `page.index[4...6]` point to elements in `page.modify.child_ref[0]`, `page.index[4] = &page.modify.child_ref[0][0]`
+8. `page.index[7...11]` point to the elements in `page.orig_ref, `page.index[7] = &page.orig_ref[5]`
 
 
-The atomic update point for splitting a page is the reference to the parent's page.child field, that is, the act of splitting completes when page.child is updated with the newly allocated and initialized array.
+The atomic update point for splitting a page is the reference to the parent's page.index field, that is, the act of splitting completes when page.index is updated with the newly allocated and initialized array.
 
 ### Serialization
 
@@ -62,15 +62,16 @@ This is a hard question for the design: are we guaranteed any thread of control 
 ### Order of operations:
 1. Lock the page to be evicted.  (I'm deliberately using "evicted" here, because this doesn't happen when a page is reconciled, it only happens on eviction, that's the only time the page is truly locked down.   I think it's still an open question when these kinds of splits should happen.)
 2. Split the page into N pages.
-3. Lock the parent to avoid eviction entering it (spin until we successfully change WT_REF_MEM to WT_REF_LOCKED).
-4. Allocate a new WT_PAGE.child field for the parent and initialize it.  (We could do this before the parent lock, but that implies the possibility of racing with another thread attempting to split up into the same parent.   We could also do this by some other locking mechanism, I'd rather not do the malloc & initialization of the parent's child field while holding the parent page locked.)
-5. Reset the parent page's child field to the new version.
-6. Unlock the parent page.
-7. Change the split page's original WT_REF state from WT_REF_LOCKED to WT_REF_SPLIT, blocked threads proceed.
+3. Allocate a new WT_PAGE.index field for the parent and initialize it.
+4. Atomically set the parent page's index field to the new version (repeat until operation succeeds).
+5. Change the split page's original WT_REF state from WT_REF_LOCKED to WT_REF_SPLIT, blocked threads proceed.
 
-### Miscellaneous notes:
+### Problems:
+* Freeing previous WT_PAGE.index memory: I don't yet have any solution to knowing when it's safe to remove the parent's original index array; they won't be that large, and so could be discarded when the page is discarded, but I'd prefer something better.
+* The code to figure out the "next" or "previous" WT_REF just got more complicated.  We can obviously do a linear scan of the page.index array until we find "our" page, and then go to the next/previous slot.  Alternatively, since these are all cursor operations, we could store information in the WT_CURSOR structure to make this faster.
+
+### Notes:
 * Search: instead of a loop doing a binary search through an array of fixed-size WT_REF objects, it's doing a binary search through an array of references to fixed-size objects.   This will certainly cost us performance, and it's inside the inner loop of the btree search function.
-* Freeing previous WT_PAGE.child memory: I don't see any easy solution to knowing when it's safe to remove the parent's original child array. I'm leaning toward some kind of generational value set as threads enter/exit the library (which is swatting gnats with sledgehammers and Michael hates), but I don't see anything easier/simpler.
-* Leaking WT_REF structures; we waste a WT_REF structure per split (it goes out of service and is never used again), I'm not going to worry about it.
+* Leaking WT_REF structures; we waste a WT_REF structure per split (it goes out of service, marked with WT_REF_SPLIT, and is never used again); that shouldn't matter.
 * Page discards: during page discard, we discard all of the allocated chunks by walking the page's list in the WT_PAGE_MODIFY structure.
-* I believe this design allows us to continue to use a (WT_REF *) from the page, the only change is we can't use it to figure out the "next" or "previous" WT_REF, that code just got a bunch more complicated.  I haven't thought about it in detail, but I'm wondering if we can't store information in the WT_CURSOR that gives us what we need.
+
