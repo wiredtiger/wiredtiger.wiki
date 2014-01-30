@@ -91,3 +91,28 @@ Obviously, there's a race between steps 4 and 5, where a page's parent pointer r
 * Leaking WT_REF structures; we waste a WT_REF structure per split (it goes out of service, marked with WT_REF_SPLIT, and is never used again); that shouldn't matter.
 * Page discards: during page discard, we discard all of the allocated chunks by walking the page's list in the WT_PAGE_MODIFY structure.
 
+
+### mjc notes:
+
+Attempt at a conflict matrix for this design, for discussion:
+
+| | search | next / prev | lru walk | checkpoint | split internal | evict/split child | reading | evict
+--- |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:
+search | | | | | | | X | X
+next / prev | | | | | | | X | X
+lru walk | | | | | | | | X
+checkpoint | | | | X | X | X | | X
+split internal | | | | X | X | X | X | X
+evict/split child | | | | X | X | X | X | X
+reading | X | X | | | X | X | X | X
+evict | X | X | X | X | X | X | X | X
+
+The idea is that "X" marks operations that can't happen concurrently.  We currently enforce some of these at different levels: e.g., there is only ever one checkpoint active in the whole system, whereas eviction uses page states and hazard pointers to get exclusive access to a page.
+
+A few things to note about this:
+
+* we currently have interactions between LRU walks and some other operations: they don't block, exactly, but the `WT_REF_EVICT_WALK` state adds complexity to an operation that should be almost equivalent to a cursor walk apart from skipping over pages that can't be evicted.
+
+* if I am understanding correctly, we could not evict two pages with the same parent in this design, in case both split.  We could relax that somewhat (e.g., for read-only pages), but it is a constraint we don't have now.
+
+* if we switch parent pages to `WT_REF_LOCKED`, that will block searches (and possibly new scans starting?): I don't think that is the intention.
