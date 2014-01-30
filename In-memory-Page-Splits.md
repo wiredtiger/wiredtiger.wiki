@@ -101,9 +101,9 @@ Attempt at a conflict matrix for this design, for discussion:
 search | | | | | | | X | X
 next / prev | | | | | | | X | X
 lru walk | | | | | | | | X
-checkpoint | | | | X | X | X | | X
-split internal | | | | X | X | X | X | X
-evict/split child | | | | X | X | X | X | X
+checkpoint | | | | X | ? | ? | | X
+split internal | | | | ? | X | X | X | X
+evict/split child | | | | ? | X | X | X | X
 reading | X | X | | | X | X | X | X
 evict | X | X | X | X | X | X | X | X
 
