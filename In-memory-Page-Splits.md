@@ -119,6 +119,4 @@ A few things to note about this:
 
 * we currently have interactions between LRU walks and some other operations: they don't block, exactly, but the `WT_REF_EVICT_WALK` state adds complexity to an operation that should be almost equivalent to a cursor walk apart from skipping over pages that can't be evicted.
 
-* if I am understanding correctly, we could not evict two pages with the same parent in this design, in case both split.  We could relax that somewhat (e.g., for read-only pages), but it is a constraint we don't have now.
-
-* if we switch parent pages to `WT_REF_LOCKED`, that will block searches (and possibly new scans starting?): I don't think that is the intention.
+* if we try to evict two pages with the same parent and both split, we need spin in the parent swapping in the new index array.
