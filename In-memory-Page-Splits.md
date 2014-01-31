@@ -43,9 +43,7 @@ Additionally because we've locked eviction out of the parent , we've set the par
 There are 3 types of page access to worry about, eviction, cursor-next/previous operations, and random search.
 
 ####Eviction
-Eviction requires neither the page we're splitting, nor the parent page of the page being split can be considered for eviction.
-
-We'll solve this problem by setting the parent page's WT_REF entry from WT_REF_MEM to WT_REF_LOCKED; I believe we can do that as soon as we start splitting the page, there aren't any interesting constraints on when and how that gets done as far as I know.   If the parent page's WT_REF.state value isn't WT_REF_MEM, we wait for it, it shouldn't be set to anything other than WT_REF_MEM anyway, and any other state should be short-lived.
+Eviction requires neither the page we're splitting, nor the parent page of the page being split can be considered for eviction.  (Michael is looking at part of this.)
 
 ####Cursor movements and random search
 Cursor movements require any next/previous movement between pages not use an out-of-date version of the page we're splitting. The way this works in the current system, a thread of control moving between pages will hazard pointer couple one leaf page with another leaf page.   In the example, a thread holds a hazard pointer on L4, and attempts to exchange that hazard pointer for a hazard pointer on page L5.
@@ -61,8 +59,9 @@ This is a hard question for the design: are we guaranteed any thread of control 
 ####Order of operations:
 1. Lock the page to be evicted.  (I'm saying "evicted", because this doesn't happen when a page is reconciled, only on eviction, that's the only time the page is truly locked down.   I think it's still an open question when these kinds of splits should happen.)
 1. Split the page into N pages.
+1. Allocate a new WT_REF array to reference the newly created N pages.
 1. Allocate a new WT_PAGE.index field for the parent and initialize it.
-1. Atomically set the parent page's index field to the new version (repeat until operation succeeds).
+1. Set the parent page's index field to the new version and add the new WT_REF array to the WT_page.modify.child_ref array (spinlock and/or atomically update until operation succeeds, may require going back to step 4).
 1. Change the split page's original WT_REF state from WT_REF_LOCKED to WT_REF_SPLIT, blocked threads proceed.
 
 ###Splitting internal pages:
