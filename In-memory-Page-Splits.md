@@ -102,7 +102,7 @@ next / prev | | | | | | | | X | X
 lru walk | | | | | | | | | X
 checkpoint | | | | X | X | | X | | X
 split internal | | | | X | X | X | X | X | X
-evict child | | | | | X | X | X | X | X
+evict child | | | | | X | | X | X | X
 split child | | | | X | X | X | | X | X
 reading | X | X | | | X | X | X | X | X
 evict | X | X | X | X | X | X | X | X | X
