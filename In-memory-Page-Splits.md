@@ -43,7 +43,7 @@ Additionally because we've locked eviction out of the parent , we've set the par
 There are 3 types of page access to worry about, eviction, cursor-next/previous operations, and random search.
 
 ####Eviction
-Eviction requires neither the page we're splitting, nor the parent page of the page being split can be considered for eviction.  (Michael is looking at part of this.)
+Eviction requires neither the page we're splitting, nor the parent page of the page being split can be considered for eviction.  Because the parent page has a page locked in memory, eviction can't happen.
 
 ####Cursor movements and random search
 Cursor movements require any next/previous movement between pages not use an out-of-date version of the page we're splitting. The way this works in the current system, a thread of control moving between pages will hazard pointer couple one leaf page with another leaf page.   In the example, a thread holds a hazard pointer on L4, and attempts to exchange that hazard pointer for a hazard pointer on page L5.
