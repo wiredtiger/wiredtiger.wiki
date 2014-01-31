@@ -95,16 +95,17 @@ Obviously, there's a race between steps 4 and 5, where a page's parent pointer r
 
 Attempt at a conflict matrix for this design, for discussion:
 
-| | search | next / prev | lru walk | checkpoint | split internal | evict/split child | reading | evict
---- |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:
-search | | | | | | | X | X
-next / prev | | | | | | | X | X
-lru walk | | | | | | | | X
-checkpoint | | | | X | X | X | | X
-split internal | | | | X | X | X | X | X
-evict/split child | | | | X | X | X | X | X
-reading | X | X | | | X | X | X | X
-evict | X | X | X | X | X | X | X | X
+| | search | next / prev | lru walk | checkpoint | split internal | evict child | split child | reading | evict
+--- |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:
+search | | | | | | | | X | X
+next / prev | | | | | | | | X | X
+lru walk | | | | | | | | | X
+checkpoint | | | | X | X | | X | | X
+split internal | | | | X | X | X | X | X | X
+evict child | | | | | X | X | X | X | X
+split child | | | | X | X | X | | X | X
+reading | X | X | | | X | X | X | X | X
+evict | X | X | X | X | X | X | X | X | X
 
 The idea is that "X" marks operations that can't happen to the same page concurrently.  We currently enforce some of these at different levels: e.g., there is only ever one checkpoint active in the whole system, whereas eviction uses page states and hazard pointers to get exclusive access to a page.
 
