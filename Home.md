@@ -9,6 +9,7 @@
 ### Application Developer Resources
 
 * [Statistics logging](WiredTiger-statistics)
+* [Automatic Regression Tracking](Regression-Tracking)
 
 ### HOWTOs
 
