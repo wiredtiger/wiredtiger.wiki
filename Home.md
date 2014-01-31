@@ -2,8 +2,8 @@
 
 ### Benchmarks
 
-* [[YCSB Mapkeeper]]
-* [[LevelDB]]
+* [[YCSB Mapkeeper benchmark]]
+* [[LevelDB benchmark]]
 * [Read scalability](Read-Scalability)
 
 ### Application Developer Resources
