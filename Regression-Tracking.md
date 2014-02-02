@@ -5,6 +5,8 @@ This page explains how to use the regression-tracking scripts to automatically f
     run-test.sh
     label-perf.py
 
+The scripts can be found in Git [here](https://github.com/wiredtiger/dotfiles/tree/master/track_regression)
+
 The image below gives an overview of how the scripts interact. 
 
 ![](http://www2.cs.sfu.ca/~fedorova/temp/track-regression.png)
