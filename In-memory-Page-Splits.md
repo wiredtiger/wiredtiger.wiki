@@ -1,4 +1,4 @@
-Imagine each internal page has an array of pointers, each of which point to a WT_REF structure.  The WT_REF structures are allocated in chunks (so, there's an initial set when the page is read into memory), and then each time the page splits, a new set are allocated.  The WT_REF chunks are not sorted in any way, but the array of pointers to WT_REF structures is in key-sort order.
+Imagine each internal page has an array of pointers, each of which point to a WT_REF structure.  The WT_REF structures are allocated in chunks (so, there's an initial set when the page is read into memory), and then each time the page splits, a new set is allocated.  The WT_REF chunks are not sorted in any way, but the array of pointers to WT_REF structures is in collation order.
 
 So, something like this:
 
@@ -33,7 +33,7 @@ Then, imagine L5 splits into 3 new pages
 
 The atomic update point for splitting a page is the reference to the parent's page.index field, that is, the act of splitting completes when page.index is updated with the newly allocated and initialized array.
 
-###Splitting leaf pages:
+###Splitting pages during eviction:
 ####Serialization
 
 For a page to split, the split page's WT_REF state is WT_REF_LOCKED, and we know no thread of control holds a hazard pointer on the page.   Any thread of control attempting to access the page will block, waiting on the page's WT_REF state to revert to WT_REF_MEM.
@@ -64,7 +64,7 @@ This is a hard question for the design: are we guaranteed any thread of control 
 1. Set the parent page's index field to the new version and add the new WT_REF array to the WT_page.modify.child_ref array (spinlock and/or atomically update until operation succeeds, may require going back to step 4).
 1. Change the split page's original WT_REF state from WT_REF_LOCKED to WT_REF_SPLIT, blocked threads proceed.
 
-###Splitting internal pages:
+###Splitting to deepen the tree:
 Eventually, an internal page will become large enough we want to split it.  Splitting an internal page deepens the tree by creating a new set of internal pages referenced by the original page, and an additional complication: child pages for that internal page have a pointer to their parent, and those parent pointers have to be updated.
 
 For example, imagine internal page N, that references 1,000 child pages.   To split N, we create 10 pages of the same type as N, and move 100 of the WT_REF objects onto each page.  Page N's WT_PAGE.index is updated to reference those 10 created pages.
