@@ -1,4 +1,9 @@
-Running the test suite requires python 2.6 or better.  After configuring and building the wiredtiger tree, these steps will run the entire test suite:
+Running the test suite requires python 2.6 or better.
+
+**Note:**
+Currently, wiredtiger must not only be built, but the ``make install`` step must be run in order for python to locate the most up to date version of _wiredtiger.so (the SWIG wrapper library).  After any local modifications to the wiredtiger sources, the tree must be built and installed.
+
+After configuring, building and installing wiredtiger, these steps will run the entire test suite:
 ```
 $ cd build_posix
 $ python ../test/suite/run.py
