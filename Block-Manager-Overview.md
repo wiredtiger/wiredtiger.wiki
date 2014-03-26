@@ -43,11 +43,10 @@ For details see the header file.
 # General overview of block manager architecture
 
 * The block manager sees everything as a checkpoint.
-* Each checkpoint consists of a set of blocks.
+* Each checkpoint consists of a set of extents.
+* An extent is used to reference a block. An extent contains an offset, a size, a skiplist depth, and two stacks of pointers for use in creating the skip list (more on why there are two below). This is referred to as an address in the code.
 * A block consists of a page header structure, a block header structure and a chunk of data.
-* Each extent is used to reference a block. An extent contains an offset, a size, a skiplist depth, and two stacks of pointers for use in creating the skip list (more on why there are two below).
-* An address structure (```WT_BLOCK_HEADER```)
-* There is a single changing checkpoint at any point in time - and that checkpoint is called the "live" checkpoint in the code.
+* There is a single modifiable checkpoint at any point in time - and that checkpoint is called the "live" checkpoint in the code.
 * Conceptually each checkpoint consists of three things:
   - A root page
   - A set of extent lists (described in detail below)
@@ -72,3 +71,31 @@ For details see the header file.
   - Outside updates the metadata for the file being checkpointed
   - Outside calls ```__wt_block_checkpoint_resolve```, which runs and returns.
 * The live lock - and how any operation on an extent list in the live checkpoint needs to take hold the live_lock.
+
+# How default checkpoints work
+
+When checkpoints are created regularly with the same name (or the default name) and never opened for reading.
+
+* In the beginning there is a single "live" checkpoint that is being updated.
+
+## First checkpoint
+
+The first time ```__wt_block_checkpoint``` is called, the block manager will:
+ 1. Take the ```live_lock```, to stop updates to the live checkpoint we are checkpointing.
+ 1. Write the ```allocated``` and ```discard``` extent lists, and the root page into a checkpoint. Move the ```available``` extent list contents into a temporary ```ckpt_avail``` extent list.
+ 1. Release the live_lock
+ 1. Wait for another piece of code to update the metadata
+ 1. Take the ```live_lock``` 
+ 1. Merge the ```ckpt_avail``` extent list into the ```avail``` extent list for the new live checkpoint.
+ 1. Release the ```live_lock```
+
+## Subsequent checkpoints
+
+If the block manager has an existing non-live checkpoint, and it would not be accessible after creating the new checkpoint, the checkpoint proceeds like:
+
+1. Take the ```live_lock```, to stop updates to the live checkpoint we are checkpointing.
+1. Mark the existing checkpoint as ```WT_CKPT_DELETE``` (this actually happens in the transaction layer)
+1. Merge any entries on the ```allocated``` extent list for the existing checkpoint that don't exist on the ```discard``` extent list of the checkpoint we are creating into the ```allocated``` extent list for the checkpoint we are creating.
+1. Merge the ```discard``` extent list for the existing checkpoint into the ```discard``` extent list for the checkpoint we are creating.
+1. Free the checkpoint being deleted.
+1. Complete the steps as for creating the first checkpoint, except that we already hold the ```live_lock```
