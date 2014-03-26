@@ -21,6 +21,25 @@ The API provides the following:
 
 For details see the header file.
 
+# Source files in block manager
+
+**Note** these sorts of lists are liable to go out of date - use it as a basic overview only..
+
+| File name | Purpose |
+| --- | --- |
+| block_addr.c | Conversion between a disk block cookie and an addr |
+| block_ext.c | Implementation for extent list skip lists, and various supporting manipulation functions |
+| block_open.c | Basic open/truncate of a block manager file |
+| block_slvg.c | Implementation of salvage functionality |
+| block_ckpt.c | Implementation of checkpoint functionality |
+| block_map.c | Helpers for memory mapped files |
+| block_read.c | Read interface to block manager |
+| block_vrfy.c | Implementation of verify functionality |
+| block_compact.c | Implementation of compact functionality |
+| block_mgr.c | Main block manager API implementation |
+| block_session.c | Used to cache some block objects in a session handle to save allocations within locks |
+| block_write.c | Write interface to block manager |
+
 # General overview of block manager architecture
 
 * The block manager sees everything as a checkpoint.
@@ -52,3 +71,4 @@ For details see the header file.
   - Outside calls ```__wt_block_checkpoint```, which runs and returns.
   - Outside updates the metadata for the file being checkpointed
   - Outside calls ```__wt_block_checkpoint_resolve```, which runs and returns.
+* The live lock - and how any operation on an extent list in the live checkpoint needs to take hold the live_lock.
