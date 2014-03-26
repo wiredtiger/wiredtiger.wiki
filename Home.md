@@ -18,6 +18,10 @@
 * [[HOWTO:RunTheTestSuite]]
 * [[HOWTO:RunJavaTests]]
 
+### WiredTiger Developer Resources
+
+* [Block Manager Overview](Block-Manager-Overview)
+
 ### Miscellaneous
 
 * [[Useful links]]
