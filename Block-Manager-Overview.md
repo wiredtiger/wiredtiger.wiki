@@ -74,9 +74,7 @@ For details see the header file.
 
 # How default checkpoints work
 
-When checkpoints are created regularly with the same name (or the default name) and never opened for reading.
-
-* In the beginning there is a single "live" checkpoint that is being updated.
+When checkpoints are created regularly with the same name (or the default name) and never opened for reading. In the beginning there is a single "live" checkpoint that is being updated.
 
 ## First checkpoint
 
