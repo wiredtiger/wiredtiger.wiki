@@ -2,7 +2,7 @@
 
 This page contains results comparing WiredTiger to InnoDB using the [Indexed Insertion](http://www.tokutek.com/products/iibench/) benchmark developed by TokuTek.
 
-The benchmark uses the WiredTiger storage engine plugin for MySQL. The benchmark code used to compare WiredTiger and InnoDB is.
+The benchmark uses a WiredTiger storage engine plugin for MySQL.
 
 # Benchmark overview
 
