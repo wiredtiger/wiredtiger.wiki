@@ -2,7 +2,7 @@
 
 This page contains results comparing WiredTiger to InnoDB using the [Indexed Insertion](http://www.tokutek.com/products/iibench/) benchmark developed by TokuTek.
 
-The benchmark uses the WiredTiger storage engine plugin for MySQL. This allows the benchmark code used to compare WiredTiger and InnoDB to be identical.
+The benchmark uses the WiredTiger storage engine plugin for MySQL. The benchmark code used to compare WiredTiger and InnoDB is.
 
 # Benchmark overview
 
@@ -13,7 +13,7 @@ The Indexed Insertion Benchmark (iiBench) uses a single table with three seconda
 
 # Results
 
-WiredTiger maintained over 7x the insert rate of InnoDB and 50x the query rate of InnoDB.
+WiredTiger maintained over **7x** the insert rate of InnoDB and **50x** the query rate of InnoDB.
 
 | Engine | Total Run Time (seconds) | Average Inserts Per Second | Average Queries Per Second |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Following are graphs comparing the insert and query throughput for WiredTiger an
 ![Pretty Pictures](attachments/iiBench_insert.png)
 ![Pretty Pictures](attachments/iiBench_query.png)
 
-The raw data that was used to produce the above graphs can be downloaded [here](attachments/iiBench_2014_04_10.tgz].
+The raw data that was used to produce the above graphs can be downloaded [here](attachments/iiBench_2014_04_10.tgz).
 
 ## Notes
 
@@ -36,6 +36,8 @@ This benchmark is designed to test out-of-cache performance for both WiredTiger 
 ### WiredTiger Bloom Filter Size
 
 WiredTiger is configured to use LSM tables for the secondary indexes. LSM tables have bloom filters configured to help with search performance. This benchmark uses the default bloom filter configuration for the WiredTiger MySQL storage engine plugin, which has 24 bits per entry. Bloom filters are helpful to query performance as long as they fit into cache. If the database is configured with 500 million items, we end up with 500 million * 24 (bits per entry) * 3 (number of indexes) bits (4GB) worth of bloom filter (assuming no overhead). Given the size of bloom filters generated, a 4GB cache is as small as is reasonable for a 500 million item test.
+
+The small cache size is likely to be the reason why read performance for WiredTiger degrades over the lifetime of the benchmark.
 
 # Setup
 
