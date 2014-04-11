@@ -53,7 +53,7 @@ WiredTiger Develop branch at: 6153aac98e250c94daf5a50f0f7ad9acd263e976
 
 Configured with `./configure --enable-zlib`
 
-[WiredTiger MySQL storage engine](https://github.com/wiredtiger/wiredtiger-mysql) at revision [c49ef18f0](https://github.com/wiredtiger/wiredtiger-mysql/commit/c49ef18f0a603268ee0ae31f8efa211fd7715caf)
+A prototype MySQL storage engine implementation for WiredTiger was used. If you are interested in reproducing these results, contact us at info@wiredtiger.com and we'll be happy to share the source code.
 
 With one additional change:
 
