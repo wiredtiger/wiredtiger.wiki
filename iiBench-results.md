@@ -13,19 +13,19 @@ The Indexed Insertion Benchmark (iiBench) uses a single table with three seconda
 
 # Results
 
-WiredTiger maintained 4x the insert rate of InnoDB and 17x the query rate of InnoDB.
+WiredTiger maintained over 7x the insert rate of InnoDB and 50x the query rate of InnoDB.
 
 | Engine | Total Run Time (seconds) | Average Inserts Per Second | Average Queries Per Second |
 |---|---|---|---|
-| WiredTiger | 25,492 | 19,613 | 2,018 |
-| InnoDB | 98,061 | 5,098 | 115 |
+| WiredTiger | 13,125 | 38,260 | 1,360 |
+| InnoDB | 94,751 | 5,276 | 27 |
 
 Following are graphs comparing the insert and query throughput for WiredTiger and InnoDB.
 
 ![Pretty Pictures](attachments/iiBench_insert.png)
 ![Pretty Pictures](attachments/iiBench_query.png)
 
-The raw data that was used to produce the above graphs is included at the end of this page.
+The raw data that was used to produce the above graphs can be downloaded [here](attachments/iiBench_2014_04_10.tgz].
 
 ## Notes
 
@@ -139,11 +139,4 @@ innodb_flush_method=O_DIRECT
 innodb_write_io_threads=32
 ```
 
-# Raw results
 
-Following are the raw results that correspond to the above graphs:
-
-| rows | WiredTiger seconds | WiredTiger inserts per second | WiredTiger queries per second | InnoDB seconds | InnoDB inserts per second | InnoDB queries per second |
-|---|---|---|---|---|---|---|
-| 1000000 | 22.9 | 43725.8 | 9031.6 | 27.8 | 35975.5 | 575.0 |
-| 2000000 | 24.3 | 41223.3 | 5293.9 | 29.5 | 33901.7 | 725.5 |
