@@ -15,7 +15,6 @@
 ### HOWTOs
 
 * [[HOWTO:BuildARelease]]
-* [[HOWTO:UseAWS]]
 * [[HOWTO:RunTheTestSuite]]
 * [[HOWTO:RunJavaTests]]
 
