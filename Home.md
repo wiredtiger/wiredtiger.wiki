@@ -21,7 +21,7 @@
 ### WiredTiger Developer Resources
 
 * [Block Manager Overview](Block-Manager-Overview)
-* [Internal Tree Layout](Internal-Tree-Layout)
+* [In Memory Tree Layout](In-Memory-Tree-Layout)
 
 ### Miscellaneous
 
