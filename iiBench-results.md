@@ -13,31 +13,38 @@ The Indexed Insertion Benchmark (iiBench) uses a single table with three seconda
 
 # Results
 
-WiredTiger maintained over **7x** the insert rate of InnoDB and **50x** the query rate of InnoDB.
+WiredTiger maintained over **3x** the insert rate of InnoDB and **3x** the query rate of InnoDB.
 
 | Engine | Total Run Time (seconds) | Average Inserts Per Second | Average Queries Per Second |
 |---|---|---|---|
-| WiredTiger | 13,125 | 38,260 | 1,360 |
-| InnoDB | 94,751 | 5,276 | 27 |
+| WiredTiger | 13,812 | 36,200 | 535 |
+| InnoDB | 43,492 | 11,496 | 163 |
 
 Following are graphs comparing the insert and query throughput for WiredTiger and InnoDB.
 
 ![Pretty Pictures](attachments/iiBench_insert.png)
 ![Pretty Pictures](attachments/iiBench_query.png)
 
-The raw data that was used to produce the above graphs can be downloaded [here](attachments/iiBench_2014_04_10.tgz).
+The raw data that was used to produce the above graphs can be downloaded [here](attachments/iiBench_2014_05_09.tgz).
+
+# Cost effectiveness
+
+Comparing WiredTiger to InnoDB based on a cost comparison is possible for the benchmark. The benchmarks were run on a non-AWS server, but comparing prices based on AWS instances allows us to easily assign a dollar value to the workloads. It is reasonable to assume that the performance of WiredTiger and InnoDB would scale equivalently on an AWS instance.
+
+The most appropriate AWS instance type for our configuration would be [c3.4xlarge](http://aws.amazon.com/ec2/instance-types/) which has 16 modern vCPUs, 30GB RAM and 2 160GB SSD drives. The current cost of a c3.4xlarge instance is [$0.840](http://aws.amazon.com/ec2/pricing/) per Hour.
+
+| Metric | WiredTiger | InnoDB |
+| --- | --- | --- |
+| Benchmark run cost | $3.22 | $10.14 |
+| Cost per billion inserts* | $6.44 | $20.28 |
+
+* This is the cost, while executing an insert/read workload with an insert/read ratio of 70/1. That is one query for every 70 inserts - each query retrieving 1000 rows from the database.
 
 ## Notes
 
 ### Cache Sizing
 
-This benchmark is designed to test out-of-cache performance for both WiredTiger and InnoDB. The cache size used is 4GB (the default in the WiredTiger MySQL storage engine). The data size is much larger than the configured cache size. The graphs insert rate graph above shows a point at which the cache becomes full after approximately 50 million inserts for WiredTiger and 25 million inserts for InnoDB.
- 
-### WiredTiger Bloom Filter Size
-
-WiredTiger is configured to use LSM tables for the secondary indexes. LSM tables have bloom filters configured to help with search performance. This benchmark uses the default bloom filter configuration for the WiredTiger MySQL storage engine plugin, which has 24 bits per entry. Bloom filters are helpful to query performance as long as they fit into cache. If the database is configured with 500 million items, we end up with 500 million * 24 (bits per entry) * 3 (number of indexes) bits (4GB) worth of bloom filter (assuming no overhead). Given the size of bloom filters generated, a 4GB cache is as small as is reasonable for a 500 million item test.
-
-The small cache size is likely to be the reason why read performance for WiredTiger degrades over the lifetime of the benchmark.
+This benchmark is designed to test out-of-cache performance for both WiredTiger and InnoDB. The cache size used is 10GB. The data size is much larger than the configured cache size - around 80GB. The graphs insert rate graph above shows a point at which the InnoDB cache becomes full after approximately 1000 million inserts, and the insert rate decreases significantly.
 
 # Setup
 
@@ -49,9 +56,9 @@ The small cache size is likely to be the reason why read performance for WiredTi
 
 ## Software
 
-MySQL compiled from source. Version 5.6.14. Configured with release optimizations.
+MySQL compiled from source. Version 5.7.4-m14. Configured with release optimizations.
 
-WiredTiger Develop branch at: 6153aac98e250c94daf5a50f0f7ad9acd263e976
+WiredTiger Develop branch at: 2bc0cbc86217b50dbd6b9337fb01f26903ae93dd
 
 Configured with `./configure --enable-zlib`
 
@@ -88,7 +95,7 @@ WiredTiger uses:
  * LSM chunk size of 50MB for secondary indexes
  * 3 merge threads for LSM trees
 
-InnoDB configuration settings are captured in the MySQL configuration file included below.
+WiredTiger and InnoDB shared the same MySQL configuration file as included below.
 
 ## Commands
 
@@ -116,29 +123,58 @@ pid-file=/ssd1/scratch/wiredtiger/mysql_data/mysql.pid
 
 For InnoDB the server is started with the following configuration file:
 ```
-[mysqld]
-basedir = /home/wiredtiger/work/mysql/mysql-5.6.14/mysql-install
-datadir = /ssd1/scratch/wiredtiger/mysql_data
-#datadir = /home/wiredtiger/work/mysql/mysql-5.6.14/mysql-install/tmpdata
-plugin_dir = /home/wiredtiger/work/mysql/mysql-5.6.14/mysql-install/lib/plugin
-port = 4242
-socket = mysql.sock
-pid-file=/ssd1/scratch/wiredtiger/mysql_data/mysql.pid
+max_connections=4000
+ key_buffer_size=200M
+ low_priority_updates=1
+ table_open_cache = 8000
+ back_log=1500
+ query_cache_type=0
+ table_open_cache_instances=16
 
-innodb_buffer_pool_size = 4GB
-innodb_log_file_size=1900M
-innodb_flush_log_at_trx_commit=1
-innodb_doublewrite=1
-innodb_thread_concurrency=0
-innodb_max_dirty_pages_pct=80
-innodb_file_per_table
-innodb_file_format=barracuda
-innodb_io_capacity=2000
-innodb_checksum_algorithm=CRC32
+# files
+ innodb_file_per_table
+ innodb_log_file_size=1024M
+ innodb_log_files_in_group = 3
+ innodb_open_files=4000
 
-innodb_flush_neighbors=1
-innodb_flush_method=O_DIRECT
-innodb_write_io_threads=32
+# buffers
+ innodb_buffer_pool_size=5000M
+ innodb_buffer_pool_instances=32
+# I get: unknown variable 'innodb_additional_mem_pool_size=20M'
+# innodb_additional_mem_pool_size=20M
+ innodb_log_buffer_size=64M
+ join_buffer_size=32K
+ sort_buffer_size=32K
+
+# innodb
+ innodb_checksums=0
+ innodb_doublewrite=0
+ innodb_support_xa=0
+ innodb_thread_concurrency=0
+ innodb_flush_log_at_trx_commit=2
+ innodb_max_dirty_pages_pct=50
+ innodb_use_native_aio=1
+ innodb_stats_persistent = 1
+# This setting was:
+# innodb_spin_wait_delay= 6/96
+ innodb_spin_wait_delay= 96
+
+# wiredtiger
+wiredtiger_connection_config=cache_size=5000MB,mmap=false
+wiredtiger_table_config=prefix_compression=false
+
+# perf special
+ innodb_adaptive_flushing = 1
+ innodb_flush_neighbors = 0
+ innodb_read_io_threads = 4
+ innodb_write_io_threads = 4
+ innodb_io_capacity = 4000
+ innodb_purge_threads=1
+ innodb_adaptive_hash_index=0
+
+# monitoring
+ innodb_monitor_enable = '%'
+ performance_schema=OFF
 ```
 
 
