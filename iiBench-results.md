@@ -64,20 +64,6 @@ Configured with `./configure --enable-zlib`
 
 A prototype MySQL storage engine implementation for WiredTiger was used. If you are interested in reproducing these results, contact us at info@wiredtiger.com and we'll be happy to share the source code.
 
-With one additional change:
-
-```
---- a/ha_wiredtiger.cc
-+++ b/ha_wiredtiger.cc
-@@ -303,6 +303,7 @@ static int wiredtiger_init_func(void *p)
-      * threaded, so we won't end up group committing.
-     */
-     "log=(enabled=true),transaction_sync=dsync,checkpoint=(wait=100)"
-+    ",mmap=false"
-     ",extensions=[libwiredtiger_snappy.so,libwiredtiger_zlib.so]";
-   if (wiredtiger_connection_config != NULL) {
-     conn_config.append(",");
-```
 ## Configuration settings
 
 WiredTiger uses:
@@ -109,19 +95,7 @@ $ python ./iibench.py --db_name=iibench --db_user=root --db_socket=/home/alexg/w
 
 Using a clean MySQL database. Varying `--engine=` between `WIREDTIGER` and `INNODB`.
 
-For WiredTiger the server is started with the following configuration file:
-```
-[mysqld]
-basedir = /home/wiredtiger/work/mysql/mysql-5.6.14/mysql-install
-datadir = /ssd1/scratch/wiredtiger/mysql_data
-#datadir = /home/wiredtiger/work/mysql/mysql-5.6.14/mysql-install/tmpdata
-plugin_dir = /home/wiredtiger/work/mysql/mysql-5.6.14/mysql-install/lib/plugin
-port = 4242
-socket = mysql.sock
-pid-file=/ssd1/scratch/wiredtiger/mysql_data/mysql.pid
-```
-
-For InnoDB the server is started with the following configuration file:
+The server is started with the following configuration file for both WiredTiger and InnoDB:
 ```
 max_connections=4000
  key_buffer_size=200M
