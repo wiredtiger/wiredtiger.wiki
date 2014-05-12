@@ -46,6 +46,10 @@ The most appropriate AWS instance type for our configuration would be [c3.4xlarg
 
 This benchmark is designed to test out-of-cache performance for both WiredTiger and InnoDB. The cache size used is 10GB. The data size is much larger than the configured cache size - around 80GB. The graphs insert rate graph above shows a point at which the InnoDB cache becomes full after approximately 1000 million inserts, and the insert rate decreases significantly.
 
+### WiredTiger query rate
+
+The WiredTiger query rate tends to decrease for a period, and then jump back up again. This is due to the Log Structured Merge (LSM) tree data structure being used to store the table indexes. LSM trees maintain a set of read only sub-files and a single file being updated at any time. The read only files are periodically merged together in the background - queries become much more efficient once a merge has completed.
+
 # Setup
 
 ## Hardware
