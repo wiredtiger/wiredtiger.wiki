@@ -11,7 +11,31 @@ The Indexed Insertion Benchmark (iiBench) uses a single table with three seconda
 * Four threads executing queries: one thread for the primary table and one thread per secondary index.
 * Each query retrieves 1000 entries (i.e is of the form ```SELECT X FROM TABLE_OR_INDEX WHERE X LIMIT 1000```).
 
-# Results
+# Results on AWS
+
+WiredTiger maintained over **2.4x** the insert rate of InnoDB and **4x** the query rate of InnoDB.
+
+| Engine | Total Run Time (seconds) | Average Inserts Per Second | Average Queries Per Second |
+|---|---|---|---|
+| WiredTiger | 16,463 | 30,370 | 2073 |
+| InnoDB | 40,048 | 12,484 | 472 |
+
+Following are graphs comparing the insert and query throughput for WiredTiger and InnoDB.
+
+![Pretty Pictures](attachments/iiBench_insert_aws.png)
+![Pretty Pictures](attachments/iiBench_query_aws.png)
+
+## Cost effectiveness
+
+Doing a cost comparison between WiredTiger and InnoDB is possible for the benchmark that was run on an AWS server. The instance type used to run the benchmark is a [c3.8xlarge](http://aws.amazon.com/ec2/instance-types/) which has 32 modern vCPUs, 60GB memory and 2 320GB SSD drives. The current cost of a c3.4xlarge instance is [$1.680](http://aws.amazon.com/ec2/pricing/) per Hour.
+
+| Metric | WiredTiger | InnoDB |
+| --- | --- | --- |
+| Benchmark run cost | $6.44 | $12.88 |
+| Cost per billion inserts* | $20.30 | $40.60 |
+
+* This is the cost while executing an insert/read workload with an insert/read ratio of 70/1. That is one query for every 70 inserts - each query retrieving 1000 rows from the database.
+# Results on a physical server
 
 WiredTiger maintained over **3x** the insert rate of InnoDB and **3x** the query rate of InnoDB.
 
@@ -27,32 +51,28 @@ Following are graphs comparing the insert and query throughput for WiredTiger an
 
 The raw data that was used to produce the above graphs can be downloaded [here](attachments/iiBench_2014_05_09.tgz).
 
-# Cost effectiveness
+# Notes
 
-Comparing WiredTiger to InnoDB based on a cost comparison is possible for the benchmark. The benchmarks were run on a non-AWS server, but comparing prices based on AWS instances allows us to easily assign a dollar value to the workloads. It is reasonable to assume that the performance of WiredTiger and InnoDB would scale equivalently on an AWS instance.
-
-The most appropriate AWS instance type for our configuration would be [c3.4xlarge](http://aws.amazon.com/ec2/instance-types/) which has 16 modern vCPUs, 30GB RAM and 2 160GB SSD drives. The current cost of a c3.4xlarge instance is [$0.840](http://aws.amazon.com/ec2/pricing/) per Hour.
-
-| Metric | WiredTiger | InnoDB |
-| --- | --- | --- |
-| Benchmark run cost | $3.22 | $10.14 |
-| Cost per billion inserts* | $6.44 | $20.28 |
-
-* This is the cost, while executing an insert/read workload with an insert/read ratio of 70/1. That is one query for every 70 inserts - each query retrieving 1000 rows from the database.
-
-## Notes
-
-### Cache Sizing
+## Cache Sizing
 
 This benchmark is designed to test out-of-cache performance for both WiredTiger and InnoDB. The cache size used is 10GB. The data size is much larger than the configured cache size - around 80GB. The graphs insert rate graph above shows a point at which the InnoDB cache becomes full after approximately 1000 million inserts, and the insert rate decreases significantly.
 
-### WiredTiger query rate
+## WiredTiger query rate
 
 The WiredTiger query rate tends to decrease for a period, and then jump back up again. This is due to the Log Structured Merge (LSM) tree data structure being used to store the table indexes. LSM trees maintain a set of read only sub-files and a single file being updated at any time. The read only files are periodically merged together in the background - queries become much more efficient once a merge has completed.
 
 # Setup
 
 ## Hardware
+
+### AWS machine
+
+* c3.8xlarge instance type
+* 32 cores Intel Xeon E5-2670 v2
+* 60 GB RAM
+* 2x 320GB SSD drives, configured in striped RAID with XFS.
+
+### Physical server
 
 * 4 x Intel(R) Xeon(R) CPU X5650  @ 2.67GHz (24 cores)
 * 140 GB RAM
@@ -154,5 +174,4 @@ wiredtiger_table_config=prefix_compression=false
  innodb_monitor_enable = '%'
  performance_schema=OFF
 ```
-
 
