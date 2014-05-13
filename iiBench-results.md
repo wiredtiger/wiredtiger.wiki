@@ -35,6 +35,7 @@ Doing a cost comparison between WiredTiger and InnoDB is possible for the benchm
 | Cost per billion inserts* | $20.30 | $40.60 |
 
 * This is the cost while executing an insert/read workload with an insert/read ratio of 70/1. That is one query for every 70 inserts - each query retrieving 1000 rows from the database.
+
 # Results on a physical server
 
 WiredTiger maintained over **3x** the insert rate of InnoDB and **3x** the query rate of InnoDB.
