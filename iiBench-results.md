@@ -56,7 +56,7 @@ The raw data that was used to produce the above graphs can be downloaded [here](
 
 ## Cache Sizing
 
-This benchmark is designed to test out-of-cache performance for both WiredTiger and InnoDB. The cache size used is 10GB. The data size is much larger than the configured cache size - around 80GB. The graphs insert rate graph above shows a point at which the InnoDB cache becomes full after approximately 1000 million inserts, and the insert rate decreases significantly.
+This benchmark is designed to test out-of-cache performance for both WiredTiger and InnoDB. The cache size used is 10GB. The data size is much larger than the configured cache size - around 80GB. The insert rate graph above shows the point at which the InnoDB cache becomes full - after approximately 100 million inserts - and the insert rate decreases significantly.
 
 ## WiredTiger query rate
 
