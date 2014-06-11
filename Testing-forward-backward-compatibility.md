@@ -18,17 +18,17 @@ I believe we need four Jenkins jobs that will be chained:
 * `wiredtiger-compat-r2`:
   - Build from 2nd last release (`git tag | grep -v release | tail -2 | head -1`).
   - Run `test/format`.
-  - Copy info from `wiredtiger-compat-develop` into local tree.
+  - Copy RUNDIR from `wiredtiger-compat-develop` into local tree RUNDIR.DEV.
   - Run `wt verify` on local tree.  (checks forward compatibility.)
 * `wiredtiger-compat-r1`:
   - Build from most recent release (`git tag | grep -v release | tail -1`).
   - Run `test/format`.
-  - Copy info from `wiredtiger-compat-develop` into local tree.
+  - Copy RUNDIR from `wiredtiger-compat-develop` into local tree RUNDIR.DEV.
   - Run `wt verify` on local tree.  (checks forward compatibility.)
 * `wiredtiger-compat-backward`:
   - Build from `develop`.
-  - Copy info from `wiredtiger-compat-r2` into local tree.
-  - Copy info from `wiredtiger-compat-r1` into local tree.
+  - Copy RUNDIR from `wiredtiger-compat-r2` into local tree RUNDIR.R2.
+  - Copy RUNDIR from `wiredtiger-compat-r1` into local tree RUNDIR.R1.
   - Run `wt verify` on both local trees.
 
 Not having used the plugin yet, it is not clear that I can set up multiple copies from multiple projects.  If that is not allowed, then the backward compatibility job needs to be broken up for each previous release.  If we need to, we can go back more releases and add additional jobs to do so.
@@ -41,6 +41,8 @@ Not having used the plugin yet, it is not clear that I can set up multiple copie
 * Can easily change N from 2 to some other number just by adding or removing a job and it just starts working.
 
 ## Cons
+
+Admittedly I am biased and these are pretty weak cons.
 
 * Only able to run through Jenkins.
 * Requires recreating `test/format` database directories on every iteration.  We don't save anything from earlier runs or earlier releases.
