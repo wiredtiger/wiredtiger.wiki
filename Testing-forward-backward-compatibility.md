@@ -16,14 +16,14 @@ I believe we need four Jenkins jobs that will be chained:
   - Run `test/format`.
   - NOTE:  This job is essentially a copy of `wiredtiger-test-format` except it sets `runs=1` and when the downstream jobs run, they are assured this job is successfully complete and the database is in a known state.
 * `wiredtiger-compat-r2`:
-  - Copy info from `wiredtiger-compat-develop` into local tree.
   - Build from 2nd last release (`git tag | grep -v release | tail -2 | head -1`).
   - Run `test/format`.
+  - Copy info from `wiredtiger-compat-develop` into local tree.
   - Run `wt verify` on local tree.  (checks forward compatibility.)
 * `wiredtiger-compat-r1`:
-  - Copy info from `wiredtiger-compat-develop` into local tree.
   - Build from most recent release (`git tag | grep -v release | tail -1`).
   - Run `test/format`.
+  - Copy info from `wiredtiger-compat-develop` into local tree.
   - Run `wt verify` on local tree.  (checks forward compatibility.)
 * `wiredtiger-compat-backward`:
   - Build from `develop`.
@@ -38,11 +38,11 @@ Not having used the plugin yet, it is not clear that I can set up multiple copie
 * No code changes to WT or test/format.  Therefore no need to know if a new format config value is supported or not, etc.
 * Creates an infrastructure to use any method to generate old database directories.  The use of `test/format` could be replaced by `wtperf` or anything else if we wanted.
 * Allows automatic advancement for releases.  When the release number changes Jenkins starts testing the new most recent two releases with no editing of any jobs.
+* Can easily change N from 2 to some other number just by adding or removing a job and it just starts working.
 
 ## Cons
 
 * Only able to run through Jenkins.
 * Requires recreating `test/format` database directories on every iteration.  We don't save anything from earlier runs or earlier releases.
-* Only (current) way to test compatibility.
-* Random `test/format` means we just hope we cover all the cases.
+* Random `test/format` means we hope we cover all the cases.
 
