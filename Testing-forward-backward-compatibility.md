@@ -6,7 +6,17 @@ We need to maintain both backward and forward compatibility in table formats and
 
 We need to be able to maintain compatibility for the previous N releases of WT.  N currently is two.  A release can be found by its git tag and tags are created as `major.minor.patch`.  All tags, with one exception follows this pattern.  The one exception is the existence of a tag named `release-1.0` which appears as the last entry in the tag list.
 
-It is sufficient to run `wt verify` successfully on a given URI to determine if it is compatible.  We will run a random `test/format` configuration in every tree we plan to test for compatibility.  Those trees would be the current develop, and previous releases.  Other projects will copy the `RUNDIR` to their local tree.  When a project tests compatibility against a copied tree from another build, it will need to figure out the URI to pass to `wt verify` since it is randomly generated.  The table name is known to be `wt` and the script can grep for the `data_source` type in `RUNDIR/CONFIG`.  The URI passed to `wt verify` will either be `file:wt` or `table:wt`.
+It is sufficient to run `wt verify` successfully on a given URI to determine if it is compatible.  We will run a random `test/format` configuration in every tree we plan to test for compatibility.  Those trees would be the current develop, and previous releases.  Other projects will copy the `RUNDIR` to their local tree.
+
+When a project tests compatibility against a copied tree from another build, it will need to figure out the URI to pass to `wt verify` since it is randomly generated.  The table name is known to be `wt` and the script can grep for the `data_source` type in `RUNDIR/CONFIG`.  The URI passed to `wt verify` will either be `file:wt` or `table:wt`.  We can figure this out by:
+```
+grep datasource RUNDIR/CONFIG | grep -q file
+if test $? -eq 0; then
+    uri="file:wt"
+else
+    uri="table:wt"
+fi
+```
 
 Jenkins does not allow you to have multiple repositories in one workspace.  Therefore each release revision will have to be a separate workspace/job.  However, with the [Copy Artifact Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Copy+Artifact+Plugin) we can access the results of other Jenkins jobs.
 
