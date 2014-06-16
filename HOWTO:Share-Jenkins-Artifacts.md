@@ -1,6 +1,6 @@
 ## Why this page
 
-In setting up the Jenkins jobs to test forward and backward compatibility, I ran into a bunch of gotchas.  While none were showstoppers, it took a while to work through each little issue, "death by a thousand paper cuts".  Now that the jobs are up and running, here is a brain dump of the process.  There are various question/answer that helped a bit with some of this along the way, like StackOverflow, but none of them were quite what I wanted to do so I had to cherry pick tidbits of answers.
+In setting up the Jenkins jobs to test forward and backward compatibility, I ran into a bunch of gotchas.  While none were showstoppers, it took a while to work through each little issue like "death by a thousand paper cuts".  Now that the jobs are up and running, here is a brain dump of the process.  There are various question/answer pages I found that helped a bit with some of this along the way, like StackOverflow, but none of them were quite what I wanted to do so I had to cherry pick tidbits of answers.
 
 This page will use the forward/backward compatibility as an example, although it should apply to nearly any jobs needing to access pieces from another Jenkins job.  The rest of this page assumes you are using the [Copy Artifacts Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Copy+Artifact+Plugin) and already have that installed and available in Jenkins.  The Copy Artifact is something added to the `Build` actions.
 
