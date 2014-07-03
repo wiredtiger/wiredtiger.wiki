@@ -20,7 +20,7 @@ Here are the steps to get the pieces built:
 1. build MongoDB with RocksDB support, linking against WiredTiger:
  
  ```
- scons -j 20 --rocksdb --cpppath=$WT_INSTALL/include/wiredtiger --libpath=$WT_INSTALL/lib/wiredtiger core
+ scons -j 20 --release --rocksdb --cpppath=$WT_INSTALL/include/wiredtiger --libpath=$WT_INSTALL/lib/wiredtiger core
  ```
 1. create a data directory for MongoDB:
  
