@@ -13,9 +13,9 @@ Here are the steps to get the pieces built:
 
 1. if building from a GitHub source tree:
 
-```
-sh build_posix/reconf
-```
+ ```
+ sh build_posix/reconf
+ ```
 
 1. build WiredTiger with RocksDB support:
  
