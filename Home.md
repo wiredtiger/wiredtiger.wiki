@@ -17,6 +17,7 @@
 * [[HOWTO:BuildARelease]]
 * [[HOWTO:RunTheTestSuite]]
 * [[HOWTO:RunJavaTests]]
+* [[HOWTO:RunMongoDBonWiredTiger]]
 
 ### WiredTiger Developer Resources
 
