@@ -22,6 +22,8 @@ Here are the steps to get the pieces built:
  ```
  scons -j 20 --release --rocksdb --cpppath=$WT_INSTALL/include/wiredtiger --libpath=$WT_INSTALL/lib/wiredtiger core
  ```
+ 
+ You'll need `scons` from http://www.scons.org
 1. create a data directory for MongoDB:
  
  ```
