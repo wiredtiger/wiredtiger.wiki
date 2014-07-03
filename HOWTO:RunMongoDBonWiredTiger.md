@@ -11,7 +11,7 @@ Here are the steps to get the pieces built:
  ```
  but anywhere is fine.
 
-1. if building from a GitHub source tree:
+1. if building WiredTiger from a GitHub source tree:
 
  ```
  sh build_posix/reconf
@@ -37,7 +37,7 @@ Here are the steps to get the pieces built:
  
  ```
  DBDIR=$(pwd)/data/db
- rm -rf $DBDIR ; mkdir $DBDIR
+ rm -rf $DBDIR ; mkdir -p $DBDIR
  ```
 1. start MongoDB:
  
