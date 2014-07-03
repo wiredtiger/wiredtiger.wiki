@@ -16,6 +16,8 @@ Here are the steps to get the pieces built:
  ./configure --enable-leveldb=rocksdb --with-builtins=snappy --prefix=$WT_INSTALL
  make install
  ```
+ 
+ Note that this must currently be a shared build: a pure static build will not link cleanly against an unmodified MongoDB tree.
 1. check out MongoDB from https://github.com/mongodb/mongo
 1. build MongoDB with RocksDB support, linking against WiredTiger:
  
