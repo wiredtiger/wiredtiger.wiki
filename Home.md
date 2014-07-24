@@ -10,7 +10,6 @@
 ### Application Developer Resources
 
 * [Statistics logging](WiredTiger-statistics)
-* [Automatic Regression Tracking](Regression-Tracking)
 
 ### HOWTOs
 
@@ -23,6 +22,7 @@
 
 * [Block Manager Overview](Block-Manager-Overview)
 * [In Memory Tree Layout](In-Memory-Tree-Layout)
+* [Automatic Regression Tracking](Regression-Tracking)
 
 ### Miscellaneous
 
