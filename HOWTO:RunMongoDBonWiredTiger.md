@@ -44,3 +44,33 @@ Here are the steps to get the pieces built:
  ```
  LD_LIBRARY_PATH=$WT_INSTALL/lib/wiredtiger ./mongod --dbpath=$DBDIR --storageEngine rocksExperiment
  ```
+
+## Running the MongoDB test suite
+
+For RocksDB:
+
+1. LD_LIBRARY_PATH=$WT_INSTALL/lib ./buildscripts/smoke.py --smoke-db-prefix=`pwd` --storageEngine=rocksExperiment --continue-on-failure jsCore
+
+As of 8/8/14, this results in:
+
+```
+2014-08-08T16:58:44.546+1000 I          [conn109] Invariant failure false src/mongo/db/storage/rocks/rocks_record_store.cpp 136
+...
+56 tests succeeded
+691 tests didn't get run
+The following tests failed (with exit code):
+/home/mjc/wt/src/mongo/jstests/core/bench_test3.js	253
+/home/mjc/wt/src/mongo/jstests/core/batch_write_command_delete.js	253
+/home/mjc/wt/src/mongo/jstests/core/apitest_dbcollection.js	253
+/home/mjc/wt/src/mongo/jstests/core/capped_convertToCapped1.js	-1
+/home/mjc/wt/src/mongo/jstests/core/batch_write_command_update.js	253
+/home/mjc/wt/src/mongo/jstests/core/bulk_api_ordered.js	253
+/home/mjc/wt/src/mongo/jstests/core/batch_write_command_insert.js	253
+/home/mjc/wt/src/mongo/jstests/core/auth_copydb.js	253
+/home/mjc/wt/src/mongo/jstests/core/bulk_api_unordered.js	253
+/home/mjc/wt/src/mongo/jstests/core/capped8.js	253
+/home/mjc/wt/src/mongo/jstests/core/capped6.js	253
+/home/mjc/wt/src/mongo/jstests/core/capped.js	253
+/home/mjc/wt/src/mongo/jstests/core/bulk_legacy_enforce_gle.js	253
+/home/mjc/wt/src/mongo/jstests/core/auth1.js	253
+```
