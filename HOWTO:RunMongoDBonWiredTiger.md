@@ -3,7 +3,7 @@ This page describes how to run MongoDB with WiredTiger as the backend.  This is 
 Here are the steps to get the pieces built:
 
 1. check out WiredTiger from https://github.com/wiredtiger/wiredtiger
-1. switch to the `leveldb-api` branch (until this code is merged into `develop` or a release).
+1. switch to the `develop` branch.
 1. choose an installation directory for WiredTiger.  I use
  
  ```
@@ -17,19 +17,19 @@ Here are the steps to get the pieces built:
  sh build_posix/reconf
  ```
 
-1. build WiredTiger with RocksDB support:
+1. build WiredTiger:
  
  ```
- ./configure --enable-leveldb=rocksdb --with-builtins=snappy --prefix=$WT_INSTALL
+ ./configure --with-builtins=snappy,zlib --prefix=$WT_INSTALL
  make install
  ```
  
  Note that this must currently be a shared build: a pure static build will not link cleanly against an unmodified MongoDB tree.
-1. check out MongoDB from https://github.com/mongodb/mongo
-1. build MongoDB with RocksDB support, linking against WiredTiger:
+1. check out MongoDB from https://github.com/wiredtiger/mongo
+1. build MongoDB with WiredTiger support, linking against WiredTiger:
  
  ```
- scons -j 20 --release --rocksdb --cpppath=$WT_INSTALL/include/wiredtiger --libpath=$WT_INSTALL/lib/wiredtiger core
+ scons -j 20 --release --rocksdb --cpppath=$WT_INSTALL/include --libpath=$WT_INSTALL/lib core
  ```
  
  You'll need `scons` from http://www.scons.org
@@ -42,14 +42,14 @@ Here are the steps to get the pieces built:
 1. start MongoDB:
  
  ```
- LD_LIBRARY_PATH=$WT_INSTALL/lib/wiredtiger ./mongod --dbpath=$DBDIR --storageEngine rocksExperiment
+ LD_LIBRARY_PATH=$WT_INSTALL/lib ./mongod --dbpath=$DBDIR --storageEngine wiredtiger
  ```
 
 ## Running the MongoDB test suite
 
 For RocksDB:
 
-1. LD_LIBRARY_PATH=$WT_INSTALL/lib ./buildscripts/smoke.py --smoke-db-prefix=`pwd` --storageEngine=rocksExperiment --continue-on-failure jsCore
+1. LD_LIBRARY_PATH=$WT_INSTALL/lib ./buildscripts/smoke.py --smoke-db-prefix=`pwd` --storageEngine=wiredtiger --continue-on-failure jsCore
 
 As of 8/8/14, this results in:
 
