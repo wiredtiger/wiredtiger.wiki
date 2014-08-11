@@ -29,7 +29,7 @@ Here are the steps to get the pieces built:
 1. build MongoDB with WiredTiger support, linking against WiredTiger:
  
  ```
- scons -j 20 --release --rocksdb --cpppath=$WT_INSTALL/include --libpath=$WT_INSTALL/lib core
+ scons -j 20 --release --wiredtiger --cpppath=$WT_INSTALL/include --libpath=$WT_INSTALL/lib core
  ```
  
  You'll need `scons` from http://www.scons.org
