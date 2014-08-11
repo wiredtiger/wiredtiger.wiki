@@ -47,6 +47,8 @@ Here are the steps to get the pieces built:
 
 ## Running the MongoDB test suite
 
+You first have to `scons all` in the MongoDB tree -- `core` is not sufficient.
+
 For RocksDB:
 
 1. LD_LIBRARY_PATH=$WT_INSTALL/lib ./buildscripts/smoke.py --smoke-db-prefix=`pwd` --storageEngine=wiredtiger --continue-on-failure jsCore
