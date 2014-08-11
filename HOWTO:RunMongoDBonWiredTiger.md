@@ -74,3 +74,42 @@ The following tests failed (with exit code):
 /home/mjc/wt/src/mongo/jstests/core/bulk_legacy_enforce_gle.js	253
 /home/mjc/wt/src/mongo/jstests/core/auth1.js	253
 ```
+
+## Incremental builds
+
+I found MongoDB's scons build sufficiently slow that it interfered with my productivity, so I replicated the important parts with Makefiles.  This one goes in the top-level directory:
+
+```
+WTDIR=${WT_INSTALL}/LOCAL_INSTALL
+
+CMD=scons --wiredtiger -j 20 --cpppath=${WTDIR}/include --libpath=${WTDIR}/lib
+
+all:
+	${CMD} core
+
+release:
+	${CMD} --release core
+
+clean:
+	${CMD} -c
+```
+
+This one goes in `src/mongo/db/storage/wiredtiger/Makefile`:
+
+```
+TOP=../../../../..
+OBJDIR=${TOP}/build/linux2/normal/mongo/db/storage/wiredtiger
+
+SOURCES=wiredtiger_collection_catalog_entry.cpp wiredtiger_database_catalog_entry.cpp wiredtiger_engine.cpp wiredtiger_index.cpp wiredtiger_init.cpp wiredtiger_record_store.cpp wiredtiger_recovery_unit.cpp
+OBJS=${SOURCES:%.cpp=${OBJDIR}/%.o}
+
+fast: ${OBJS}
+
+all clean:
+	${MAKE} -C ${TOP} $@ 2>&1 | sed 's,src/mongo/db/storage/wiredtiger/,,g'
+
+${OBJDIR}/%.o : %.cpp
+	g++ -o $@ -c -Wnon-virtual-dtor -Woverloaded-virtual -std=c++11 -fPIC -fno-strict-aliasing -ggdb -pthread -Wall -Wsign-compare -Wno-unknown-pragmas -Winvalid-pch -pipe -Werror -O3 -Wno-unused-local-typedefs -Wno-unused-function -Wno-deprecated-declarations -Wno-unused-but-set-variable -fno-builtin-memcmp -DBOOST_ALL_NO_LIB -D_SCONS -DMONGO_EXPOSE_MACROS -DSUPPORT_UTF8 -DMONGO_OPTIMIZED_BUILD -D_FILE_OFFSET_BITS=64 -DMONGO_HAVE___THREAD -DMONGO_HAVE_CXX11_ATOMICS -DMONGO_HAVE_HEADER_UNISTD_H -DMONGO_HAVE_POSIX_MONOTONIC_CLOCK -DMONGO_HAVE_EXECINFO_BACKTRACE -I${WT_INSTALL}/include -I${TOP}/src/third_party/boost -I${TOP}/src/third_party/s2 -I${TOP}/src/third_party/pcre-8.30 -I${TOP}/build/linux2/normal -I${TOP}/src $<
+```
+
+Then you can run plain `make` from the `wiredtiger` directory to just do an incremental build, or run `make all` to build everything, and error messages should make sense to your editor.
