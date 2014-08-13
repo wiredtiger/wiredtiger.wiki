@@ -16,12 +16,6 @@ Then:
     ```
    Upgrade documentation is at `src/docs/upgrading.dox`
 
-1. Ensure that the wtperf documentation is up to date. Run:
-    ```
-    wtperf -Q
-    ```
-    Then replace the @par section of ```src/docs/wtperf.dox``` with the output.
-
 1. if required, bump the version by editing `RELEASE` and running `s_all -f`.
 
 1. if required, update the `NEWS` file with the changelog since the last release.  With Mercurial, I use the output from this then edit manually (removing anything that has no impact on applications):
