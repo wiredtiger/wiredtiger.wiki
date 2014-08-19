@@ -49,9 +49,13 @@ Here are the steps to get the pieces built:
 
 You first have to `scons all` in the MongoDB tree -- `core` is not sufficient.
 
-For RocksDB:
+You will also need the Python interface to MongoDB, `pymongo`, which can be installed with `yum install pymongo` on Fedora or `easy_install pymongo` on EC2 instances.
 
-1. LD_LIBRARY_PATH=$WT_INSTALL/lib ./buildscripts/smoke.py --smoke-db-prefix=`pwd` --storageEngine=wiredtiger --continue-on-failure jsCore
+Run the test suite:
+
+```
+LD_LIBRARY_PATH=$WT_INSTALL/lib ./buildscripts/smoke.py --smoke-db-prefix=`pwd` --storageEngine=wiredtiger --continue-on-failure jsCore
+```
 
 As of 8/8/14, this results in:
 
