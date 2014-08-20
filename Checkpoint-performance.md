@@ -40,12 +40,18 @@ A summary of the configuration:
 * The load phase is not measured or reported in the results. Each run is started with the same initial database.
 * 1 GB cache size - much smaller than the working set size.
 
-# Throughput from WiredTiger 2.3.1 release
+# Throughput
+
+## Using WiredTiger 2.3.1 release
 
 ![Checkpoint throughput WiredTiger 2.3.1 release](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/ckpt_perf/new_checkpoint_throughput.png)
 
-# Throughput from December 2012
+## Using WiredTiger from December 2012
 
 [![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/ckpt_perf/checkpoint_throughput.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/ckpt_perf/checkpoint_throughput.pdf)
 
 [![](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/ckpt_perf/checkpoint_throughput_dirty.png)](https://raw.github.com/wiki/wiredtiger/wiredtiger/attachments/ckpt_perf/checkpoint_throughput_dirty.pdf)
+
+## Analysis
+
+The graph formats are different, but it can be seen that the more recent version has approximately twice the throughput as the earlier code, and the throughput dropouts are no longer present.
