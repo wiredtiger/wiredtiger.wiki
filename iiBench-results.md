@@ -84,6 +84,7 @@ The WiredTiger query rate tends to decrease for a period, and then jump back up 
 MySQL compiled from source. Version 5.7.4-m14. Configured with release optimizations.
 
 WiredTiger Develop branch at: 2bc0cbc86217b50dbd6b9337fb01f26903ae93dd
+We re-ran the benchmark using the WiredTiger 2.3.1 release and generated equivalent results.
 
 Configured with `./configure --enable-zlib`
 
