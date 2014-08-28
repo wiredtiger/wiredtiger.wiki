@@ -3,7 +3,7 @@ This page describes how to run MongoDB with WiredTiger as the backend.  This is 
 Here are the steps to get the pieces built:
 
 1. check out WiredTiger from https://github.com/wiredtiger/wiredtiger
-1. switch to the `develop` branch.
+1. switch to the `no-txn-reset-cursors` branch.
 1. choose an installation directory for WiredTiger.  I use
  
  ```
