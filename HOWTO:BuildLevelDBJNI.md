@@ -32,12 +32,6 @@ Then download the snappy, leveldb, and leveldbjni project source code:
     export LEVELDBJNI_HOME=`cd leveldbjni; pwd`
     export LEVELDB_HOME=$LEVELDBJNI_HOME/LOCAL_INSTALL
     export WIREDTIGER_HOME=`cd wiredtiger; pwd`
-
-Compile the snappy project.  This produces a static library.
-
-    cd ${SNAPPY_HOME}
-    ./configure --disable-shared --with-pic
-    make
     
 Build WiredTiger to produce a static library. 
     
