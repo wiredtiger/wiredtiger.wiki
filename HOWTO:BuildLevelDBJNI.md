@@ -26,7 +26,7 @@ The following worked for me on:
 
 Then download the snappy, leveldb, and leveldbjni project source code:
 
-    git clone git://github.com/wiredtiger/wiredtiger.git
+    git clone git://github.com/wiredtiger/wiredtiger.git -b develop
     git clone git://github.com/fusesource/leveldbjni.git
     export SNAPPY_HOME=/usr/lib64
     export LEVELDBJNI_HOME=`cd leveldbjni; pwd`
