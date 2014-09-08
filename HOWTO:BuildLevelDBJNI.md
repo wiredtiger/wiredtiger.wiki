@@ -51,7 +51,7 @@ Now use maven to build the leveldbjni project.
     cd ${LEVELDBJNI_HOME}
     mvn clean install -P download -P ${platform} -fn
 
-Expect some test failures -- see [Caveats](#Caveats) for details.
+Expect some test failures -- see [Caveats](#caveats) for details.
 
 Replace ${platform} with one of the following platform identifiers (depending on the platform your building on):
 
