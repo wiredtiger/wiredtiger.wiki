@@ -1,4 +1,4 @@
-This page contains some notes on the implementation of custom extractors, issue [#1199](../../issues/1199).
+This page contains some notes on the implementation of custom extractors, issue [#1199](../issues/1199).
 
 Basic registration and lookup on table open is identical to custom collators.
 
