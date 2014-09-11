@@ -36,15 +36,11 @@ The first set of results for LSM is a side effect of how the benchmark is run. T
 
 ## Take aways
 
-If you don't require extreme write throughput btree is likely to be a better choice. Read throughput is better and high volumes of writes can be maintained.
-
-If you have a workload that requires a high write throughput LSM is the best choice.
-
-WiredTiger makes it trivial to choose either Btree or LSM data structures - we recommend trying each for your particular workload.
-
-These workloads are trivial. Each database contains a single table with a very simple schema. The insert operations are unconditional updates within a constrained key space. Each read operation is a single search. YMMV.
-
-If you have a more complex schema it may best to use a combination of btree and LSM trees in your database.
+* If you don't require extreme write throughput btree is likely to be a better choice. Read throughput is better and high volumes of writes can be maintained.
+* If you have a workload that requires a high write throughput LSM is the best choice.
+* WiredTiger makes it trivial to choose either Btree or LSM data structures - we recommend trying each for your particular workload.
+* These workloads are trivial. Each database contains a single table with a very simple schema. The insert operations are unconditional updates within a constrained key space. Each read operation is a single search. YMMV.
+* If you have a more complex schema it may best to use a combination of btree and LSM trees in your database.
 
 # Details
 
