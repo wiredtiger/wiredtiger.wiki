@@ -1,12 +1,14 @@
-# What
+# What is this page
+
+This page attempts to describe a performance issue with some WiredTiger workloads.
+
+# Problem description
 
 If there are updates in the cache that are required to satisfy a transaction snapshot they must remain available.
 
 At the moment this causes two issues:
 1) If a page has an update that is required by a transaction when it grows large enough to trigger forced eviction. We will continually attempt to reconcile the page (and fail) due to the old update.
 2) If a transaction lives for a long time updates can grow to fill the entire cache, which will mean WiredTiger will stall.
-
-# Details
 
 # Possible solutions
 
