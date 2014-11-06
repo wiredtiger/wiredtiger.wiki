@@ -68,7 +68,7 @@ Then:
     git push origin
     ```
 
-1. Update https://github.com/wiredtiger/wiredtiger/releases
+1. Update https://github.com/wiredtiger/wiredtiger/releases, copy/paste the release notes, upload the tarball.
 1. Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
 1. Announce the release on the WiredTiger "announce" list.
 1. Announce the release on the [WiredTiger Facebook page](https://www.facebook.com/WiredTigerInc) page.
