@@ -3,7 +3,7 @@ Building a WiredTiger release package is straightforward.
 You need:
 
 * a clone of the github tree, using either git or Mercurial
-* up-to-date installs of the build toolchain (GNU autoconf, automake and libtool; doxygen and python)
+* up-to-date installs of the build toolchain (GNU autoconf, automake and libtool; doxygen, npm and python)
 * a version of `tar` that understands `j` and `--exclude` arguments (modern bsdtar and GNU tar are both fine).
 
 Then:
@@ -18,8 +18,7 @@ Then:
 
 1. if required, bump the version by editing `RELEASE` and running `s_all -f`.
 
-1. if required, update the `NEWS` file with the changelog since the last release.  With Mercurial, I use the output from this then edit manually (removing anything that has no impact on applications):
-    
+1. if required, update the `NEWS` file with the changelog since the last release.  With Mercurial, I use the output from this then edit manually (removing anything that has no impact on applications): 
     ```
     hg log -M -r master::. --template '{desc}\n\n'
     ```
@@ -31,16 +30,18 @@ Then:
     It is possible to replace ```--pretty=medium``` with ```--oneline```, but that will truncate any multi paragraph commit descriptions.
 
 1. Edit the landing page in `src/docs/top/main.dox`, generate and copy it into place:
-
     ```
     cd dist && sh s_docs -l
     cp ../docs/top/* /path/to/wiredtiger.github.com
+    ```
+1. Rebuild the `wtstats` tool template file (requires npm)
+    ```
+    cd dist && sh s_wtstats
     ```
 
 1. Commit any changes (a local commit is sufficient).
 
 1. Cut a release:
-    
     ``` 
     cd dist && sh s_release
     ```
