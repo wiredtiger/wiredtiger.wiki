@@ -91,3 +91,8 @@ If there are key/value pairs remaining, we then continue creating on-disk page i
 Once all key/value pairs are consumed we write out all of the disk-image pages that we've created.
 
 This code is in ```src/reconcile/rec_write.c```. The logic around recording split points, and keeping a single page if all data fits into it is managed by the ```__rec_split``` function.
+
+# Variable Length Column store disk layout
+
+In a ![Pretty Picture](https://raw.githubusercontent.com/wiki/wiredtiger/wiredtiger/attachments/disk-col-var.pdf)
+
