@@ -94,5 +94,5 @@ This code is in ```src/reconcile/rec_write.c```. The logic around recording spli
 
 # Variable Length Column store disk layout
 
-In a ![Pretty Picture](https://raw.githubusercontent.com/wiki/wiredtiger/wiredtiger/attachments/disk-col-var.png)
+![Pretty Picture](https://raw.githubusercontent.com/wiki/wiredtiger/wiredtiger/attachments/disk-col-var.png)
 
