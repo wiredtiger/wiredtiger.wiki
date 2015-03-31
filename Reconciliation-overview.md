@@ -96,3 +96,10 @@ This code is in ```src/reconcile/rec_write.c```. The logic around recording spli
 
 ![Pretty Picture](https://raw.githubusercontent.com/wiki/wiredtiger/wiredtiger/attachments/disk-col-var.png)
 
+An explanation of the picture:
+
+A page in memory has keys ```7, 8, 4008, 4009``` on it with associated values. The corresponding on disk page would have:
+
+* A key that has a value of ```7```, which is the first value on the page.
+* The page consists of pairs of entries. A count of the number of times a value is duplicated (Run Length Encoding). The content of the value.
+* If there are gaps in the key space e.g: between 8 and 4008 in the example. WiredTiger stores a deleted value with a repeat count equivalent to ```key gap - 1```.
