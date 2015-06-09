@@ -26,7 +26,3 @@
 * [Reconciliation Overview](Reconciliation-Overview)
 * [In Memory Tree Layout](In-Memory-Tree-Layout)
 * [Automatic Regression Tracking](Regression-Tracking)
-
-### Miscellaneous
-
-* [[Useful links]]
