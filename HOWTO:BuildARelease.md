@@ -23,11 +23,11 @@ Then:
     hg log -M -r master::. --template '{desc}\n\n'
     ```
     
-    With Git I use:
+    With Git I add:
     ```
-    git log --pretty=medium origin/master..develop
+    rel-log = !sh -c 'git log develop...master --grep=\"Merge pull\" --merges --date=short --pretty=format:\"%h  %b\" | sed -e \"s/\\(WT-[0-9]*\\) /\\1: /g\" | sed -e \"s/\\(SERVER-[0-9]*\\) /\\1: /g\" '
     ```
-    It is possible to replace ```--pretty=medium``` with ```--oneline```, but that will truncate any multi paragraph commit descriptions.
+    To my .gitconfig file, and then run ``git rel-log`` from within a WiredTiger tree. Then manually edit the results to be in the correct format.
 
 1. Edit the landing page in `src/docs/top/main.dox`, generate and copy it into place:
     ```
