@@ -74,4 +74,4 @@ Then:
 1. Announce the release on the WiredTiger "announce" list.
 1. Announce the release on the [WiredTiger Facebook page](https://www.facebook.com/WiredTigerInc) page.
 1. Bump patch number in RELEASE file on develop branch, run dist/s_all, commit and push result.
-1. Create a [milestone](https://github.com/wiredtiger/wiredtiger/milestones) for the new release, close out the old milestone.
+1. Create a new version number for the WiredTiger project in JIRA (https://jira.mongodb.org/browse/WT/?selectedTab=com.atlassian.jira.jira-projects-plugin:versions-panel). Move all outstanding unresolved tickets marked with the previous release version to the new version.
