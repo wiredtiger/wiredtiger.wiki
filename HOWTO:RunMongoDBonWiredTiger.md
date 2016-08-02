@@ -1,1 +1,0 @@
-This page has moved to https://github.com/wiredtiger/mongo/wiki/Building-MongoDB-with-WiredTiger-support
