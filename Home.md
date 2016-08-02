@@ -18,7 +18,6 @@
 * [[HOWTO:RunTheTestSuite]]
 * [[HOWTO:RunJavaTests]]
 * [[HOWTO:BuildLevelDBJNI]]
-* [[HOWTO:RunMongoDBonWiredTiger]]
 
 ### WiredTiger Developer Resources
 
