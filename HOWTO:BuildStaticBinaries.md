@@ -3,7 +3,6 @@ Building a statically linked version of the wt command line utility can be a lit
 First you must confirm that you have statically linked versions of all the requisite included libraries available, this includes 
 * libdl
 * librt
-* libdb
 * libpthread
 
 And any of the optionally included compression libraries such as:
