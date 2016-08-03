@@ -5,6 +5,7 @@ First you must confirm that you have statically linked versions of all the requi
 * librt
 * libdb
 * libpthread
+
 And any of the optionally included compression libraries such as:
 * libsnappy
 * zlib
