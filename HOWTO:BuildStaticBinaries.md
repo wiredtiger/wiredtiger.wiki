@@ -10,7 +10,7 @@ And any of the optionally included compression libraries such as:
 * zlib
 * liblz4
 
-Once you have confirmed that you have all the requisite libs available either in your path or with directories supplied you can run the following command:
+Once you have confirmed that you have all the requisite libs available either in your path or with directories supplied you can run the following command (with any other config options added):
 
     ../configure --disable-shared --with-builtins=snappy,zlib --enable-verbose; make -j8 ; rm -f wt ; make CC='eval "g++ -static"'
 
