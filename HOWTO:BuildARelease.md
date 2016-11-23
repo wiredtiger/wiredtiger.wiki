@@ -16,7 +16,7 @@ Then:
     ```
    Upgrade documentation is at `src/docs/upgrading.dox`
 
-1. if required, bump the version by editing `RELEASE` and running `s_all -f`.
+1. if required, bump the version by editing `RELEASE_INFO` and running `s_all -f`.
 
 1. if required, update the `NEWS` file with the changelog since the last release.
     
