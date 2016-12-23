@@ -20,12 +20,10 @@ Then:
 
 1. if required, update the `NEWS` file with the changelog since the last release.
     
-    With Git I add:
+    The following command can help list all commits made in order to generate the NEWS file.
     ```
-    rel-log = !sh -c 'git log develop...master --grep=\"Merge pull\" --merges --date=short --pretty=format:\"%h  %b\" | sed -e \"s/\\(WT-[0-9]*\\) /\\1: /g\" | sed -e \"s/\\(SERVER-[0-9]*\\) /\\1: /g\" '
+    git log master...develop --date=short --pretty=format:"%s" --grep="^WT-[0-9]*" --grep="^SERVER-[0-9]*" | grep -v "Merge pull" | sort | uniq
     ```
-    To my .gitconfig file, and then run ``git rel-log`` from within a WiredTiger tree. Then manually edit the results to be in the correct format.
-
 1. Edit the landing page in `src/docs/top/main.dox`, generate and copy it into place:
     ```
     cd dist && sh s_docs -l
