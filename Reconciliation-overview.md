@@ -4,7 +4,7 @@ This information is accurate at the time of writing (February 2015), but is subj
 
 # What is reconciliation
 
-Reconciliation in WiredTiger is the process of translating a page from it's memory resident form, to a set of pages in on-disk format.
+Reconciliation in WiredTiger is the process of translating a page from its memory resident form to a set of pages in on-disk format.
 
 # Page Types
 
