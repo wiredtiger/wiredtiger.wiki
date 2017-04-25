@@ -11,7 +11,7 @@ Reconciliation in WiredTiger is the process of translating a page from its memor
 There are a number of different page types in WiredTiger - each page type has a slightly different reconciliation process. The main page types are:
 
 * Variable length column store leaf pages.
-* Fixed length column store pages leaf pages.
+* Fixed length column store leaf pages.
 * Column store internal pages.
 * Row store leaf pages.
 * Row store internal pages.
