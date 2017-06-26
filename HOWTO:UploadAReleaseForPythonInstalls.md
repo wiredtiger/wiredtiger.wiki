@@ -4,17 +4,17 @@ First, you need to be on a system with 2.7 Python, git, build tools and a browse
 
 You'll need to get the pypi password for wiredtiger.  You should also register your own username/account on testpypi.  This is useful to do a sanity test to make sure you did the steps right until you're comfortable with the process.  Just know that the account database on testpypi is wiped periodically, so you may have to reregister at some point if you repeat this procedure.
 
-Edit your ~/.pypirc file with your credentials:
+Edit your `~/.pypirc file` with your credentials:
 
-> [distutils]
-> index-servers=
->     pypi
->     testpypi
->
-> [testpypi]
-> repository = https://testpypi.python.org/pypi
-> username = yourname
-> password = XXXXXX
+> [distutils]  
+> index-servers=  
+>     pypi  
+>     testpypi  
+>  
+> [testpypi]  
+> repository = https://testpypi.python.org/pypi  
+> username = yourname  
+> password = XXXXXX  
 >
 > [pypi]
 > repository = https://pypi.python.org/pypi
