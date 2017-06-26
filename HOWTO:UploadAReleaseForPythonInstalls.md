@@ -17,7 +17,7 @@ Edit your `~/.pypirc file` with your credentials (see https://docs.python.org/2/
 ` `
 `     testpypi` 
 
-``
+` `
  
 `[testpypi] `
 
@@ -27,7 +27,7 @@ Edit your `~/.pypirc file` with your credentials (see https://docs.python.org/2/
 
 `password = XXXXXX `
 
-``
+` `
 
 `[pypi] `
 
