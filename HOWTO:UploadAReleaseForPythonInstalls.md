@@ -18,14 +18,21 @@ Edit your `~/.pypirc file` with your credentials (see https://docs.python.org/2/
 
  
 `[testpypi] `
+
 `repository = https://testpypi.python.org/pypi `
+
 `username = yourname `
+
 `password = XXXXXX `
+
 ` `
-> [pypi] 
-> repository = https://pypi.python.org/pypi
-> username = wiredtiger 
-> password = XXXXXX 
+` [pypi] `
+
+`repository = https://pypi.python.org/pypi`
+
+`username = wiredtiger `
+
+`password = XXXXXX `
 
 ## Preparing a release for upload
 You need a git tree (if you have one, you don't need to clone again):
