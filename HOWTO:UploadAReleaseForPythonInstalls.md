@@ -8,15 +8,20 @@ You'll need to get the `pypi` password for wiredtiger.  You should also register
 Edit your `~/.pypirc file` with your credentials (see https://docs.python.org/2/distutils/packageindex.html#the-pypirc-file for formatting):
 
 `[distutils]` 
+
 `index-servers=` 
+
 `     pypi` 
+
 `     testpypi` 
->  
-> [testpypi] 
-> repository = https://testpypi.python.org/pypi 
-> username = yourname 
-> password = XXXXXX 
-> 
+
+
+ 
+`[testpypi] `
+`repository = https://testpypi.python.org/pypi `
+`username = yourname `
+`password = XXXXXX `
+` `
 > [pypi] 
 > repository = https://pypi.python.org/pypi
 > username = wiredtiger 
