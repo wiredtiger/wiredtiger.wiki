@@ -6,10 +6,10 @@ You'll need to get the pypi password for wiredtiger.  You should also register y
 
 Edit your `~/.pypirc file` with your credentials:
 
-> [distutils]  
-> index-servers=  
->     pypi  
->     testpypi  
+`[distutils]` 
+`index-servers=` 
+>     pypi 
+>     testpypi 
 >  
 > [testpypi]  
 > repository = https://testpypi.python.org/pypi  
