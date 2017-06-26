@@ -6,20 +6,20 @@ You'll need to get the pypi password for wiredtiger.  You should also register y
 
 Edit your ~/.pypirc file with your credentials:
 
->[distutils]
->index-servers=
->    pypi
->    testpypi
+> [distutils]
+> index-servers=
+>     pypi
+>     testpypi
 >
->[testpypi]
->repository = https://testpypi.python.org/pypi
->username = yourname
->password = XXXXXX
+> [testpypi]
+> repository = https://testpypi.python.org/pypi
+> username = yourname
+> password = XXXXXX
 >
->[pypi]
->repository = https://pypi.python.org/pypi
->username = wiredtiger
->password = XXXXXX
+> [pypi]
+> repository = https://pypi.python.org/pypi
+> username = wiredtiger
+> password = XXXXXX
 
 You need a git tree (if you have one, you don't need to clone again):
     $ git clone https://github.com/wiredtiger/wiredtiger.git wt-top
