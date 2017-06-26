@@ -24,19 +24,19 @@ You need a git tree (if you have one, you don't need to clone again):
   $ git clone https://github.com/wiredtiger/wiredtiger.git wt-top
   $ cd wt-top
   $ git tag -l
-  ...            # find the version you're going to build, we're using 2.9.2
+  ...            \# find the version you're going to build, we're using 2.9.2
   $ export WTVER=2.9.2
   $ git checkout tags/${WTVER} -b ${WTVER}
-  $ git log | head    # Should have the commit message for the release
+  $ git log | head    \# Should have the commit message for the release
   $ cd build_posix
   $ sh makemake --clean-and-make
   $ sh reconf
-  ## Might not need a complete make, but we do need SWIG generated files
+  \#\# Might not need a complete make, but we do need SWIG generated files
   $ make
   $ cd ../lang/python
   $ python setup_pip.py sdist # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz
   $ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO
-  ## If twine is not installed, pip install twine should do it.
+  \#\# If twine is not installed, pip install twine should do it.
   $ which twine
   $ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO
 
@@ -50,7 +50,7 @@ The click Add Package Info
 
   $ twine upload dist/wiredtiger-*.tar.gz -r testpypi
   
-## TEST THE INSTALLATION
+### Test the Installation
 It can be installed within a virtual environment (recommended) via:
    $ virtualenv venv-${WTVER}
    $ . venv-${WTVER}/bin/activate
@@ -69,7 +69,7 @@ Clean up:
    $ rm -rf venv-${WTVER}
    $ rm -rf WTPY_TEST
 
-##### THEN FOR REAL ####
+### Upload for real!
 Use the form:
    https://pypi.python.org/pypi?%3Aaction=submit_form
 If this is the first time doing this, you must have a login on pypi
@@ -80,6 +80,6 @@ Use that page to upload the PKG-INFO file in
 
   $ twine upload dist/wiredtiger-*.tar.gz -r pypi
   
-## Repeat TEST THE INSTALLATION ABOVE, except don't use testpypi this time:
+Repeat *Test the Installation* above, except don't use testpypi this time:
   $ pip install wiredtiger
 
