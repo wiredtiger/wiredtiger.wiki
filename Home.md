@@ -18,6 +18,7 @@
 * [[HOWTO:RunTheTestSuite]]
 * [[HOWTO:RunJavaTests]]
 * [[HOWTO:BuildLevelDBJNI]]
+* [[HOWTO:UploadAReleaseForPythonInstalls]]
 
 ### WiredTiger Developer Resources
 
