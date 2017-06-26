@@ -54,7 +54,7 @@ Find the version you're going to build from the output of `git tag`. In this exa
 
 `$ git log | head`
 
-Check the `git log` command to verify it shows the commit message for the release.
+Check the `git log` output to verify it shows the commit message for the release.
 
 `$ cd build_posix`
 
