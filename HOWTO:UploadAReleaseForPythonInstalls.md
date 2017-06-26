@@ -76,7 +76,6 @@ The following step might be overkill as we do not need a complete make, but we d
 
 If twine is not installed, `pip install twine` should do it.
 
-`$ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO`
 
 ## Testing the upload procedure
 
@@ -90,9 +89,13 @@ Upload the package via:
 ### Test the uploaded installation
 
 Create a virtual environment to install the package:
+
 `$ sh                        # fresh shell`
+
 `$ virtualenv venv-${WTVER}`
+
 `$ . venv-${WTVER}/bin/activate`
+
 `(venv-2.9.2) $ pip install -i https://testpypi.python.org/pypi wiredtiger`
 
 Quick test (still within the virtual environment):
