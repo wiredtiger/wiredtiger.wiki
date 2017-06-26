@@ -11,11 +11,13 @@ Edit your `~/.pypirc file` with your credentials (see https://docs.python.org/2/
 
 `index-servers=` 
 
-` ``     pypi` 
+` `
+`     pypi` 
 
-` ``     testpypi` 
+` `
+`     testpypi` 
 
-
+``
  
 `[testpypi] `
 
@@ -25,8 +27,9 @@ Edit your `~/.pypirc file` with your credentials (see https://docs.python.org/2/
 
 `password = XXXXXX `
 
+``
 
-` [pypi] `
+`[pypi] `
 
 `repository = https://pypi.python.org/pypi`
 
