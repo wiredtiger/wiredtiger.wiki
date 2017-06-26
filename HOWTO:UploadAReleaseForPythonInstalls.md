@@ -22,12 +22,12 @@ Edit your ~/.pypirc file with your credentials:
 > password = XXXXXX
 
 You need a git tree (if you have one, you don't need to clone again):
-    $ git clone https://github.com/wiredtiger/wiredtiger.git wt-top
-    $ cd wt-top
-    $ git tag -l
-    ...            \# find the version you're going to build, we're using 2.9.2
-    $ export WTVER=2.9.2
-    $ git checkout tags/${WTVER} -b ${WTVER}
+`$ git clone https://github.com/wiredtiger/wiredtiger.git wt-top`
+    `$ cd wt-top`
+    `$ git tag -l`
+    `...            \# find the version you're going to build, we're using 2.9.2`
+    `$ export WTVER=2.9.2`
+    `$ git checkout tags/${WTVER} -b ${WTVER}`
     $ git log | head    \# Should have the commit message for the release
     $ cd build_posix
     $ sh makemake --clean-and-make
