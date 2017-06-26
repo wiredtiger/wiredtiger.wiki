@@ -1,26 +1,28 @@
 # Instructions for uploading a new WiredTiger release version to pypi.
 
+## Prerequisites
 First, you need to be on a system with 2.7 Python, git, build tools and a browser available.
 
 You'll need to get the pypi password for wiredtiger.  You should also register your own username/account on testpypi.  This is useful to do a sanity test to make sure you did the steps right until you're comfortable with the process.  Just know that the account database on testpypi is wiped periodically, so you may have to reregister at some point if you repeat this procedure.
 
-Edit your `~/.pypirc file` with your credentials:
+Edit your `~/.pypirc file` with your credentials (see https://docs.python.org/2/distutils/packageindex.html#the-pypirc-file for formatting):
 
-`[distutils]` 
-`index-servers=` 
+>[distutils] 
+>index-servers= 
 >     pypi 
 >     testpypi 
 >  
-> [testpypi]  
-> repository = https://testpypi.python.org/pypi  
-> username = yourname  
-> password = XXXXXX  
->
-> [pypi]
+> [testpypi] 
+> repository = https://testpypi.python.org/pypi 
+> username = yourname 
+> password = XXXXXX 
+> 
+> [pypi] 
 > repository = https://pypi.python.org/pypi
-> username = wiredtiger
-> password = XXXXXX
+> username = wiredtiger 
+> password = XXXXXX 
 
+## Preparing a release for upload
 You need a git tree (if you have one, you don't need to clone again):
 
 `$ git clone https://github.com/wiredtiger/wiredtiger.git wt-top`
@@ -59,45 +61,49 @@ If twine is not installed, `pip install twine` should do it.
 
 `$ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO`
 
-Use this form: https://testpypi.python.org/pypi?%3Aaction=submit_form
-If this is the first time doing this, you must have a login on testpypi.
+## Testing the upload
 
-Use that page (select Choose File) to upload the PKG-INFO file in
-  lang/python/wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO
-The click Add Package Info
+Use the `testpypi` system to test out the upload procedure.  Log into the https://testpypi.python.org site with the credentials for your private account.  Then visit this page: https://testpypi.python.org/pypi?%3Aaction=submit_form .
+Select `Choose File` under bullet point 3. to upload the PKG-INFO file that should be in lang/python/wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO .  The click the 'Add Package Info' button.  If that works, it should take you to a page showing the package information.
 
-  $ twine upload dist/wiredtiger-*.tar.gz -r testpypi
-  
-### Test the Installation
-It can be installed within a virtual environment (recommended) via:
-   $ virtualenv venv-${WTVER}
-   $ . venv-${WTVER}/bin/activate
-   (venv-2.9.2) $ pip install -i https://testpypi.python.org/pypi wiredtiger
+Upload the package via:
+
+`$ twine upload dist/wiredtiger-*.tar.gz -r testpypi`
+
+### Test the uploaded installation
+
+Create a virtual environment to install the package:
+`$ sh                        # fresh shell`
+`$ virtualenv venv-${WTVER}`
+`$ . venv-${WTVER}/bin/activate`
+`(venv-2.9.2) $ pip install -i https://testpypi.python.org/pypi wiredtiger`
 
 Quick test (still within the virtual environment):
-   $ cat test.py
-from wiredtiger import wiredtiger_open, wiredtiger_version
-conn = wiredtiger_open("WTPY_TEST", "create")
-conn.close()
-print(wiredtiger_version())
-   $ mkdir WTPY_TEST
-   $ python test.py
+
+`$ cat test.py`
+> from wiredtiger import wiredtiger_open, wiredtiger_version 
+> conn = wiredtiger_open("WTPY_TEST", "create") 
+> conn.close() 
+> print(wiredtiger_version()) 
+
+`$ mkdir WTPY_TEST`
+`$ python test.py`
 
 Clean up:
-   $ rm -rf venv-${WTVER}
-   $ rm -rf WTPY_TEST
+
+`$ rm -rf venv-${WTVER}`
+`$ rm -rf WTPY_TEST`
+`$ exit            # exit the 'fresh shell' previously created.`
 
 ### Upload for real!
-Use the form:
-   https://pypi.python.org/pypi?%3Aaction=submit_form
-If this is the first time doing this, you must have a login on pypi
 
-Use that page to upload the PKG-INFO file in
-  lang/python/wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO
- (Choose File) (Add Package Info)
+Now, we're going to upload using `pypi` instead of `testpypi`.   Log into the https://pypi.python.org site with the credentials for `wiredtiger`.  Then visit this page: https://pypi.python.org/pypi?%3Aaction=submit_form .
+Select `Choose File` under bullet point 3. to upload the PKG-INFO file that should be in lang/python/wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO .  The click the 'Add Package Info' button.  If that works, it should take you to a page showing the package information.
 
-  $ twine upload dist/wiredtiger-*.tar.gz -r pypi
+Upload the package via:
+
+`$ twine upload dist/wiredtiger-*.tar.gz -r pypi`
   
 Repeat *Test the Installation* above, except don't use testpypi this time:
-  $ pip install wiredtiger
 
+`$ pip install wiredtiger`
