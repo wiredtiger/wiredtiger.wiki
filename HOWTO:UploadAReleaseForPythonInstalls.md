@@ -27,13 +27,15 @@ You need a git tree (if you have one, you don't need to clone again):
 
 `$ cd wt-top`
 
-`$ git tag -l    # find the version you're going to build from the list, we're using 2.9.2`
+`$ git tag -l`
+
+Find the version you're going to build from the output of `git tag`. In this example, we're using 2.9.2.
 
 `$ export WTVER=2.9.2`
 
 `$ git checkout tags/${WTVER} -b ${WTVER}`
 
-`$ git log | head    \# Should have the commit message for the release`
+`$ git log | head    # Should have the commit message for the release`
 
 `$ cd build_posix`
 
@@ -41,18 +43,23 @@ You need a git tree (if you have one, you don't need to clone again):
 
 `$ sh reconf`
 
-`\#\# Might not need a complete make, but we do need SWIG generated files`
+The following step might be overkill as we do not need a complete make, but we do need SWIG generated files.
 
-    ``$ make``
-    ``$ cd ../lang/python``
-    ``$ python setup_pip.py sdist # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz``
-    ``$ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO``
-    ``\#\# If twine is not installed, pip install twine should do it.``
-    ``$ which twine``
-    ``$ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO``
+`$ make`
 
-Use the form:
-   https://testpypi.python.org/pypi?%3Aaction=submit_form
+`$ cd ../lang/python`
+
+`$ python setup_pip.py sdist # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz`
+
+`$ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO`
+
+`$ which twine`
+
+If twine is not installed, `pip install twine` should do it.
+
+`$ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO`
+
+Use this form: https://testpypi.python.org/pypi?%3Aaction=submit_form
 If this is the first time doing this, you must have a login on testpypi.
 
 Use that page (select Choose File) to upload the PKG-INFO file in
