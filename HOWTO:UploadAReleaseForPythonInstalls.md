@@ -70,6 +70,8 @@ The following step might be overkill as we do not need a complete make, but we d
 
 `$ python setup_pip.py sdist # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz`
 
+Extract the `PKG-INFO` file, it will be needed shortly.
+
 `$ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO`
 
 `$ which twine`
