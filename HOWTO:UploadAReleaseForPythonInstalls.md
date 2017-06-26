@@ -4,7 +4,8 @@ First, you need to be on a system with 2.7 Python, git, build tools and a browse
 
 You'll need to get the pypi password for wiredtiger.  You should also register your own username/account on testpypi.  This is useful to do a sanity test to make sure you did the steps right until you're comfortable with the process.  Just know that the account database on testpypi is wiped periodically, so you may have to reregister at some point if you repeat this procedure.
 
->Edit your ~/.pypirc file with your credentials:
+Edit your ~/.pypirc file with your credentials:
+
 >[distutils]
 >index-servers=
 >    pypi
@@ -21,24 +22,24 @@ You'll need to get the pypi password for wiredtiger.  You should also register y
 >password = XXXXXX
 
 You need a git tree (if you have one, you don't need to clone again):
-  $ git clone https://github.com/wiredtiger/wiredtiger.git wt-top
-  $ cd wt-top
-  $ git tag -l
-  ...            \# find the version you're going to build, we're using 2.9.2
-  $ export WTVER=2.9.2
-  $ git checkout tags/${WTVER} -b ${WTVER}
-  $ git log | head    \# Should have the commit message for the release
-  $ cd build_posix
-  $ sh makemake --clean-and-make
-  $ sh reconf
-  \#\# Might not need a complete make, but we do need SWIG generated files
-  $ make
-  $ cd ../lang/python
-  $ python setup_pip.py sdist # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz
-  $ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO
-  \#\# If twine is not installed, pip install twine should do it.
-  $ which twine
-  $ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO
+    $ git clone https://github.com/wiredtiger/wiredtiger.git wt-top
+    $ cd wt-top
+    $ git tag -l
+    ...            \# find the version you're going to build, we're using 2.9.2
+    $ export WTVER=2.9.2
+    $ git checkout tags/${WTVER} -b ${WTVER}
+    $ git log | head    \# Should have the commit message for the release
+    $ cd build_posix
+    $ sh makemake --clean-and-make
+    $ sh reconf
+    \#\# Might not need a complete make, but we do need SWIG generated files
+    $ make
+    $ cd ../lang/python
+    $ python setup_pip.py sdist # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz
+    $ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO
+    \#\# If twine is not installed, pip install twine should do it.
+    $ which twine
+    $ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO
 
 Use the form:
    https://testpypi.python.org/pypi?%3Aaction=submit_form
