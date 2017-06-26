@@ -1,4 +1,4 @@
-These are instructions for uploading a new WiredTiger release version to the pypi. That site is used by Python developers as a trusted source to download/install the latest versions of packages.
+These are instructions for uploading a new WiredTiger release version to `pypi`. That site is used by Python developers as a trusted source to download/install the latest versions of packages.
 
 ## Prerequisites
 First, you need to be on a system with 2.7 Python, git, build tools and a browser available.
