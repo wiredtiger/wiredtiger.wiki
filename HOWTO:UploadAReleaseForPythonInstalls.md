@@ -22,27 +22,34 @@ Edit your ~/.pypirc file with your credentials:
 > password = XXXXXX
 
 You need a git tree (if you have one, you don't need to clone again):
+
 `$ git clone https://github.com/wiredtiger/wiredtiger.git wt-top`
 
 `$ cd wt-top`
 
-`$ git tag -l`
+`$ git tag -l    # find the version you're going to build from the list, we're using 2.9.2`
 
-    `...            \# find the version you're going to build, we're using 2.9.2`
-    `$ export WTVER=2.9.2`
-    `$ git checkout tags/${WTVER} -b ${WTVER}`
-    $ git log | head    \# Should have the commit message for the release
-    $ cd build_posix
-    $ sh makemake --clean-and-make
-    $ sh reconf
-    \#\# Might not need a complete make, but we do need SWIG generated files
-    $ make
-    $ cd ../lang/python
-    $ python setup_pip.py sdist # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz
-    $ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO
-    \#\# If twine is not installed, pip install twine should do it.
-    $ which twine
-    $ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO
+`$ export WTVER=2.9.2`
+
+`$ git checkout tags/${WTVER} -b ${WTVER}`
+
+`$ git log | head    \# Should have the commit message for the release`
+
+`$ cd build_posix`
+
+`$ sh makemake --clean-and-make`
+
+`$ sh reconf`
+
+`\#\# Might not need a complete make, but we do need SWIG generated files`
+
+    ``$ make``
+    ``$ cd ../lang/python``
+    ``$ python setup_pip.py sdist # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz``
+    ``$ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO``
+    ``\#\# If twine is not installed, pip install twine should do it.``
+    ``$ which twine``
+    ``$ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO``
 
 Use the form:
    https://testpypi.python.org/pypi?%3Aaction=submit_form
