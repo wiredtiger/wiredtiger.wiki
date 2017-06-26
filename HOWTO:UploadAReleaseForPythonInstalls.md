@@ -3,14 +3,14 @@
 ## Prerequisites
 First, you need to be on a system with 2.7 Python, git, build tools and a browser available.
 
-You'll need to get the pypi password for wiredtiger.  You should also register your own username/account on testpypi.  This is useful to do a sanity test to make sure you did the steps right until you're comfortable with the process.  Just know that the account database on testpypi is wiped periodically, so you may have to reregister at some point if you repeat this procedure.
+You'll need to get the `pypi` password for wiredtiger.  You should also register your own username/account on `testpypi`.  `Testpypi` is useful to do a sanity test to make sure you're doing all the steps right until you're comfortable with the process.  Just know that the account database on testpypi is wiped periodically, so you may have to reregister at some point if you repeat this procedure.
 
 Edit your `~/.pypirc file` with your credentials (see https://docs.python.org/2/distutils/packageindex.html#the-pypirc-file for formatting):
 
->[distutils] 
->index-servers= 
->     pypi 
->     testpypi 
+`[distutils]` 
+`index-servers=` 
+`     pypi` 
+`     testpypi` 
 >  
 > [testpypi] 
 > repository = https://testpypi.python.org/pypi 
@@ -37,7 +37,9 @@ Find the version you're going to build from the output of `git tag`. In this exa
 
 `$ git checkout tags/${WTVER} -b ${WTVER}`
 
-`$ git log | head    # Should have the commit message for the release`
+`$ git log | head`
+
+Check the `git log` command to verify it shows the commit message for the release.
 
 `$ cd build_posix`
 
@@ -61,7 +63,7 @@ If twine is not installed, `pip install twine` should do it.
 
 `$ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO`
 
-## Testing the upload
+## Testing the upload procedure
 
 Use the `testpypi` system to test out the upload procedure.  Log into the https://testpypi.python.org site with the credentials for your private account.  Then visit this page: https://testpypi.python.org/pypi?%3Aaction=submit_form .
 Select `Choose File` under bullet point 3. to upload the PKG-INFO file that should be in lang/python/wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO .  The click the 'Add Package Info' button.  If that works, it should take you to a page showing the package information.
