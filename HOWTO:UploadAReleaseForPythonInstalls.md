@@ -68,7 +68,7 @@ At this point, we need to do at least a partial make to get SWIG generated files
 
 `$ (cd ./lang/python; make ../../../lang/python/wiredtiger_wrap.c)`
 
-However, this may well break in the future, so a more reliable (if slower) alternative is to do `make` while in the `build_posix` directory.
+However, this may well break in the future, so a more reliable (if slower) alternative is to do `make` while in the `build_posix` directory.  Continuing on, we build the files we need to upload.
 
 `$ cd ../lang/python`
 
