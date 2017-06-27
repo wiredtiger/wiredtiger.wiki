@@ -54,13 +54,15 @@ Find the version you're going to build from the output of `git tag`. In this exa
 
 `$ git log | head`
 
-Check the `git log` output to verify it shows the commit message for the release.
+Check the `git log` output to verify it shows the commit message for the release.  Then continue with configuration steps for a WiredTiger build:
 
 `$ cd build_posix`
 
 `$ sh makemake --clean-and-make`
 
 `$ sh reconf`
+
+`$ ../configure --enable-python`
 
 The following step might be overkill as we do not need a complete make, but we do need SWIG generated files.
 
