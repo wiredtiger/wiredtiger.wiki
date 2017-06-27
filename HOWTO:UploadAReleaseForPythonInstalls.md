@@ -3,6 +3,14 @@ These are instructions for uploading a new WiredTiger release version to `pypi`.
 ## Prerequisites
 First, you need to be on a system with 2.7 Python, git, build tools and a browser available.
 
+You need the `twine` tool for uploading Python packages.
+
+`$ which twine`
+
+If twine is not installed, `pip install twine` should do it.
+
+To test out the Python package, you need snappy and zlib installed. If they are in non-standard places, you will need to set `LD_LIBRARY_PATH` or `DYLD_LIBRARY_PATH` on OS/X. You can create a package without these, you just can't test it.
+
 You'll need to get the `pypi` password for wiredtiger.  You should also register your own username/account on `testpypi`.  `Testpypi` is useful to do a sanity test to make sure you're doing all the steps right until you're comfortable with the process.  Just know that the account database on testpypi is wiped periodically, so you may have to reregister at some point if you repeat this procedure.
 
 Edit your `~/.pypirc file` with your credentials (see https://docs.python.org/2/distutils/packageindex.html#the-pypirc-file for formatting):
@@ -78,11 +86,6 @@ Extract the `PKG-INFO` file, it will be needed shortly.
 
 `$ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO`
 
-`$ which twine`
-
-If twine is not installed, `pip install twine` should do it.
-
-
 ## Testing the upload procedure
 
 Use the `testpypi` system to test out the upload procedure.  Log into the https://testpypi.python.org site with the credentials for your private account.  Then visit this page: https://testpypi.python.org/pypi?%3Aaction=submit_form .
@@ -103,6 +106,8 @@ Create a virtual environment to install the package:
 `$ . venv-${WTVER}/bin/activate`
 
 `(venv-2.9.2) $ pip install -i https://testpypi.python.org/pypi wiredtiger`
+
+If the `pip install` failed, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.
 
 Quick test (still within the virtual environment):
 
