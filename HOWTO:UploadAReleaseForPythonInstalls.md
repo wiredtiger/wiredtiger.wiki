@@ -136,11 +136,11 @@ Clean up:
 ### Upload for real!
 
 Now, we're going to upload using `pypi` instead of `testpypi`.   Log into the https://pypi.python.org site with the credentials for `wiredtiger`.  Then visit this page: https://pypi.python.org/pypi?%3Aaction=submit_form .
-Select `Choose File` under bullet point 3 to upload `PKG-INFO`.  That file should be in lang/python/wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO .  Then click the `Add Package Info` button.  If that works, it should take you to a page showing the package information.
+Select `Choose File` under bullet point 3 to upload `PKG-INFO`.  That file should be in lang/python/wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO (it's the same file as during the testing process).  Then click the `Add Package Info` button.  If that works, it should take you to a page showing the package information.
 
 Upload the package via:
 
-`$ twine upload dist/wiredtiger-*.tar.gz -r pypi`
+`$ twine upload dist/wiredtiger-${WTVER}.tar.gz -r pypi`
   
 Repeat *Test the Installation* above, except at the *pip install* step, don't use `testpypi` this time:
 
