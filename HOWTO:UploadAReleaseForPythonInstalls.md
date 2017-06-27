@@ -54,7 +54,7 @@ Find the version you're going to build from the output of `git tag`. In this exa
 
 `$ git log | head`
 
-Check the `git log` output to verify it shows the commit message for the release.  Then continue with configuration steps for a WiredTiger build:
+Check the `git log` output to verify it shows the commit message for the release.  Then continue with configuration steps for a WiredTiger build.
 
 `$ cd build_posix`
 
@@ -64,13 +64,15 @@ Check the `git log` output to verify it shows the commit message for the release
 
 `$ ../configure --enable-python`
 
-The following step might be overkill as we do not need a complete make, but we do need SWIG generated files.
+At this point, we need to do at least a partial make to get SWIG generated files. This command currently does the trick:
 
-`$ make`
+`$ (cd ./lang/python; make ../../../lang/python/wiredtiger_wrap.c)`
+
+However, this may well break in the future, so a more reliable (if slower) alternative is to do `make` while in the `build_posix` directory.
 
 `$ cd ../lang/python`
 
-`$ python setup_pip.py sdist # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz`
+`$ python setup_pip.py sdist  # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz`
 
 Extract the `PKG-INFO` file, it will be needed shortly.
 
@@ -88,7 +90,7 @@ Select `Choose File` under bullet point 3 to upload `PKG-INFO`. That file should
 
 Upload the package via:
 
-`$ twine upload dist/wiredtiger-*.tar.gz -r testpypi`
+`$ twine upload dist/wiredtiger-${WTVER}.tar.gz -r testpypi`
 
 ### Test the uploaded installation
 
