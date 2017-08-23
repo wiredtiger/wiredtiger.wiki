@@ -97,3 +97,33 @@ exit
 ```
 
 Rate limited version has ```WRATE=30000```, unlimited version has ```WRATE=0```
+
+### Bash shell step-by-step:
+
+```
+$ git clone https://github.com/wiredtiger/wiredtiger.git -b develop
+$ git clone https://github.com/wiredtiger/leveldb.git -b benches
+$ cd wiredtiger/
+$ sh autogen.sh
+$ mkdir LOCAL_INSTALL && ./configure --with-builtins=snappy,zlib --prefix=`pwd`/LOCAL_INSTALL
+$ make -j12 && make install
+$ export WT_HOME=`pwd`/LOCAL_INSTALL
+$ echo "Edit the Makefile to use a dynamic library - it's more complex to use static linking for WiredTiger"
+$ echo 'diff --git a/Makefile b/Makefile
+index 87bb5e6..cfa860e 100644
+--- a/Makefile
++++ b/Makefile
+@@ -168,7 +168,7 @@ db_bench_ydb: doc/bench/db_bench_ydb.o $(LIBRARY) $(TESTUTIL)
+ $(CXX) doc/bench/db_bench_ydb.o $(LIBRARY) $(TESTUTIL) -o $@ $(LDFLAGS) -ltokufractaltree -ltokuportability -ljemalloc -ldl -lz
+
+ db_bench_wiredtiger: doc/bench/db_bench_wiredtiger.o $(LIBRARY) $(TESTUTIL)
+-$(CXX) doc/bench/db_bench_wiredtiger.o $(LIBRARY) $(TESTUTIL) -o $@ $(LDFLAGS) /usr/local/lib/libwiredtiger.a -ldl
++$(CXX) doc/bench/db_bench_wiredtiger.o $(LIBRARY) $(TESTUTIL) -o $@ $(LDFLAGS) -lwiredtiger -ldl -lsnappy
+
+ leveldbutil: db/leveldb_main.o $(LIBOBJECTS)
+ $(CXX) $(LDFLAGS) db/leveldb_main.o $(LIBOBJECTS) -o $@ $(LIBS)
+' | patch -p1
+$ CXXFLAGS="-I$WT_HOME/include" LDFLAGS="-L$WT_HOME/lib" make db_bench_wiredtiger
+$ echo "Add the content of the above runner script into a file called bench_run.sh, and edit variables to suit your environment"
+$ sh ./bench_run.sh
+```
