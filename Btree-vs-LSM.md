@@ -108,6 +108,7 @@ $ sh autogen.sh
 $ mkdir LOCAL_INSTALL && ./configure --with-builtins=snappy,zlib --prefix=`pwd`/LOCAL_INSTALL
 $ make -j12 && make install
 $ export WT_HOME=`pwd`/LOCAL_INSTALL
+$ cd ../leveldb
 $ echo "Edit the Makefile to use a dynamic library - it's more complex to use static linking for WiredTiger"
 $ echo 'diff --git a/Makefile b/Makefile
 index 87bb5e6..cfa860e 100644
