@@ -29,10 +29,6 @@ Then:
     cd dist && sh s_docs -l
     cp ../docs/top/* /path/to/wiredtiger.github.com
     ```
-1. Rebuild the `wtstats` tool template file (requires npm)
-    ```
-    cd dist && sh s_wtstats
-    ```
 
 1. Commit any changes (a local commit is sufficient).
 
