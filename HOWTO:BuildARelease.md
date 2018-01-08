@@ -66,6 +66,6 @@ Then:
 1. Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
 1. Announce the release on the WiredTiger "announce" list.
 1. Announce the release on the [WiredTiger Facebook page](https://www.facebook.com/WiredTigerInc) page.
-1. Bump patch number in RELEASE file on develop branch, run dist/s_all, commit and push result.
+1. Bump patch number in RELEASE_INFO file on develop branch, run dist/s_all, commit and push result.
 1. Create a new version number for the WiredTiger project in [JIRA](https://jira.mongodb.org/browse/WT/?selectedTab=com.atlassian.jira.jira-projects-plugin:versions-panel). Mark the released version as "released" in JIRA via the manage versions page.
 1. Create a JIRA task to upload the corresponding Python release, the instructions are in [[HOWTO:UploadAReleaseForPythonInstalls]].
