@@ -20,16 +20,23 @@ Edit your `~/.pypirc file` with your credentials (see https://docs.python.org/2/
 `index-servers=` 
 
 ` `
+
 `     pypi` 
 
 ` `
+
 `     testpypi` 
 
 ` `
+
 `[testpypi] `
+
 `repository = https://test.pypi.org/legacy/ `
+
 `username = yourname `
+
 `password = XXXXXX `
+
 ` `
 
 `[pypi] `
