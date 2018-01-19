@@ -39,11 +39,14 @@ Edit your `~/.pypirc file` with your credentials (see https://docs.python.org/2/
 
 `[pypi] `
 
-`repository = https://pypi.python.org/pypi`
+`repository = https://upload.pypi.org/legacy/`
 
 `username = wiredtiger `
 
 `password = XXXXXX `
+
+
+In theory, the entry for `[pypi]` is not needed (see https://packaging.python.org/guides/migrating-to-pypi-org/#uploading).
 
 ## Preparing a release for upload
 You need a git tree (if you have one, you don't need to clone again):
