@@ -150,4 +150,4 @@ Repeat *Test the Installation* above, except at the *pip install* step, don't us
 
 ### Special instructions for running twine on OS/X
 
-If a simple `twine` command fails with a complaint about SSL being out of date, you need to install more recent versions of SSL.  I (dda) was unable to make this work after doing `pip install pyOpenSSL ndg-httpsclient pyasn1`. I've generally had better results on OS/X running homebrew Python, which I have installed as `python2.7`. `twine` is hardcoded to use the system Python, but that's easy to overcome, substitute `python2.7 ``twine`` ` for `twine`. 
+If a simple `twine` command fails with a complaint about SSL being out of date, you need to install more recent versions of SSL.  I (dda) was unable to make this work after doing `pip install pyOpenSSL ndg-httpsclient pyasn1`. I've generally had better results on OS/X running homebrew Python, which I have installed as `python2.7`. `twine` is hardcoded to use the system Python, but that's easy to overcome, substitute `python2.7 $(which twine)` for `twine`. 
