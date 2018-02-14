@@ -154,7 +154,7 @@ At the very top of the page you see a small navigation bar. The bar tells you wh
 
 Next you see a legend that shows all functions that were called during this execution interval and their corresponding colours. 
 
-![](http://www.ece.ubc.ca/~sasha/TUTORIAL-DEMO-CONFIG/IMG/interval_137_legend.png)
+![](http://www.ece.ubc.ca/~sasha/TUTORIAL-DEMO-CONFIG/IMG/interval_137_lgnd.png)
 
 Then you will see the most interesting information: function calls across threads that occurred during this period. Durations and hierarchy of function calls is preserved, meaning that longer functions will be shown with longer bars and if function A called function B, B will be shown on top of A. 
 
