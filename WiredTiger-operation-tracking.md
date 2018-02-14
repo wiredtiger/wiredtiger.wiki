@@ -2,7 +2,16 @@
 
 Modify your benchmark, so that it produces the desired behavior with as little running time as possible. The longer the benchmark runs the more data it will produce, and the more difficult it will be for you to go over all this data. 
 
-In our running example with the evict-btree-stress-multi workload, we separate the database creation phase from the work phase. We first create the database with operating tracking disabled. Then we enable operation tracking and run the work phase. So operation tracking logs are generated during the work phase. We also reduce the work phase to 30 seconds, to make sure that the volume of information is manageable.
+In our running example with the `evict-btree-stress-multi.wtperf` workload, we separate the database creation phase from the work phase. We first create the database with operating tracking disabled. Then we enable operation tracking and run the work phase. So operation tracking logs are generated during the work phase only. We also reduce the work phase to 30 seconds, to make sure that the volume of information is manageable.
+
+## Install the python modules.
+
+To generate data visualizations, you will need the python modules bokeh, matplotlib and pandas installed. You can install them via the following commands (if you don't use pip modify for your python module manager):
+
+    sudo /usr/local/bin/pip install bokeh
+    sudo /usr/local/bin/pip install matplotlib
+    sudo /usr/local/bin/pip install pandas
+
 
 ## Enable operation tracking
 To enable operation tracking, you need to add the following option to your connection configuration string. 
