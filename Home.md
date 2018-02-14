@@ -11,6 +11,7 @@
 ### Application Developer Resources
 
 * [Statistics logging](WiredTiger-statistics)
+* [Operation tracking tutorial](WiredTiger-operation-tracking)
 
 ### HOWTOs
 
