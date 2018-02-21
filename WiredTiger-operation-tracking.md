@@ -1,8 +1,20 @@
-## Prepare your workload
+## Why use operation tracking?
+
+Analysis of WiredTiger JIRA tickets revealed that in diagnosing performance bugs engineers rely mostly on information that shows which functions were executed over time and across threads. They seek to find correlations between performance anomalies, such as long latencies or periods of low throughput, and events on these timelines. The purpose of operation tracking is to visualize the execution so that these correlations could be easily spotted.
+
+## How does operation tracking work?
+
+Operation tracking allows you to put a pair of macros `WT_TRACK_OP_INIT` and `WT_TRACK_OP_END` into any function in WiredTiger whose invocation time you want to be measured and recorded. As your program runs, the `WT_TRACK_OP_INIT` macro will produce the function entry timestamp and  `WT_TRACK_OP_END` macro will produce the function exit timestamp. These timestamps, along with the function name, will be recorded in a set of log files. It is typical to put the `WT_TRACK_OP_INIT` in the beginning of the function and the  `WT_TRACK_OP_END` macro at every exit point from the function, but you can put them anywhere within the function body. The only condition required in order to correctly visualize the logs is that each `WT_TRACK_OP_INIT` has a matching `WT_TRACK_OP_END`. It is totally okay to insert tracking macros into nested functions.
+
+## What this tutorial is about
+
+This tutorial will walk you through using operation tracking on one of `wtperf` workloads: from preparing the workload for most effective data collection, to gathering, visualizing and interpreting the execution logs.
+
+## Prepare your workload for operation tracking
 
 Modify your benchmark, so that it produces the desired behavior with as little running time as possible. The longer the benchmark runs the more data it will produce, and the more difficult it will be for you to go over all this data. 
 
-In our running example with the `evict-btree-stress-multi.wtperf` workload, we separate the database creation phase from the work phase. We first create the database with operating tracking disabled. Then we enable operation tracking and run the work phase. So operation tracking logs are generated during the work phase only. We also reduce the work phase to 30 seconds, to make sure that the volume of information is manageable.
+In our running example with the `evict-btree-stress-multi.wtperf` workload, we separate the database creation phase from the work phase. We first create the database with operation tracking disabled. Then we enable operation tracking and run the work phase. So operation tracking logs are generated during the work phase only. We also reduce the work phase to 30 seconds, to make sure that the volume of information is manageable.
 
 ## Install the python modules.
 
