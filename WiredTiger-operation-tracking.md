@@ -199,8 +199,10 @@ During this period where all threads are waiting, this thread shows no activity 
 
 To better understand why `__evict_walk` was interrupted for almost 10ms we might want to go back and insert operation tracking macros inside the functions called by `__evict_walk`, to see if the thread was doing some other work during this time or was simply descheduled. 
 
+## Will operation tracking introduce runtime overhead?
+
+The answer depends on your workload, and how many functions you track. For `wtperf` suite the largest overhead of 30% was observed on the CPU-bound workload `small-btree`. For I/O-bound workloads, such as `evict-btree-stress-multi`, the overhead is negligible, unless you decided to track short frequently executed functions.
+
 ## Summary
 
-Operation tracking is great for debugging performance problems where you are interested in understanding the activity of the workload over time and across threads. For example, there were a few latency spikes or an intermittent drop of throughput, and you want to know what the different threads were doing during the time those performance drops occurred. 
-
-To effectively navigate large quantities of data it's best to reproduce your performance problem in a short run.
+Operation tracking is great for debugging performance problems where you are interested in understanding the activity of the workload over time and across threads. To effectively navigate large quantities of data it's best to reproduce your performance problem in a short run.
