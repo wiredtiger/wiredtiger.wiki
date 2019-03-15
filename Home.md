@@ -12,6 +12,7 @@
 
 * [Statistics logging](WiredTiger-statistics)
 * [Operation tracking tutorial](WiredTiger-operation-tracking)
+* [How to use perf](WiredTiger-perf)
 
 ### HOWTOs
 
