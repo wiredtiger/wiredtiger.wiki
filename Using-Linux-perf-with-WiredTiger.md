@@ -88,13 +88,13 @@ By default, the output will be placed into `perf.data` file. To examine it, run:
 
 At the time of this writing, the default sampling frequency is 4000, that is a sample is taken after every 4000 events. This number may change, so to be sure check the setting in the header in the perf output, like so:
 
-`perf report`
+`perf report --header`
 
-To change the output file, run like so:
+If you want to change the output file, use the '-o' option:
 
 `perf record -o <new_output_file> <command>`
 
-And run the reporting as follows:
+And run the reporting with the '-i' option:
 
 `perf report -i <new_output_file>`
 
