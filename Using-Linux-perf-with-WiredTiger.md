@@ -69,6 +69,46 @@ To learn about all events you can count or sample with perf, use the command:
 
 ## Sampling events (profiling)
 
-At the time of this writing, the default sampling frequency is 4000, that is a sample is taken after every 4000 events. This number may change, so to be sure check the header in the perf output, like so:
+Unlike `perf stat`, which counts all events `perf record` samples events.
 
-`perf report --header `
+The simplest way to invoke it is like so:
+
+`perf record <command>`
+
+This will sample on-cpu functions.
+
+By default, the output will be placed into `perf.data` file. To examine it, run:
+
+`perf report`
+
+At the time of this writing, the default sampling frequency is 4000, that is a sample is taken after every 4000 events. This number may change, so to be sure check the setting in the header in the perf output, like so:
+
+`perf report`
+
+To change the output file, run like so:
+
+`perf record -o <new_output_file> <command>`
+
+And run the reporting as follows:
+
+`perf report -i <new_output_file>`
+
+Here are a few examples:
+
+### Sample on-cpu functions with callstacks:
+`perf record –g <command>`
+
+### Sample as above, but using a specific sampling frequency (99 hertz):
+
+`perf record -F 99 –g <command>`
+
+### Sample last-level cache load misses with callstacks:
+
+`perf record -e LLC-load-misses –g <command>`
+
+### Sample cache misses for a running process:
+
+`perf record -e LLC-load-misses –g -p <PID>`
+
+### Sample page faults:
+`perf record -e page-faults -g`
