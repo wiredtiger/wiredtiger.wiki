@@ -98,7 +98,7 @@ And run the reporting with the '-i' option:
 
 `perf report -i <new_output_file>`
 
-Here are a few examples:
+Here are a few more examples of perf record:
 
 ### Sample on-cpu functions with callstacks:
 `perf record –g <command>`
