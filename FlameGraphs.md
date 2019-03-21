@@ -24,3 +24,7 @@ Place perf.data into the current directory
 
     # perf script | ./stackcollapse-perf.pl > out.perf-folded
     # ./flamegraph.pl out.perf-folded > perf-kernel.svg
+
+Here is another FlameGraph for a full run of the many-stable-stress.wtperf job:
+
+![](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-many-tables-stress.svg)
