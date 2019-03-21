@@ -13,6 +13,7 @@
 * [Statistics logging](WiredTiger-statistics)
 * [Operation tracking tutorial](WiredTiger-operation-tracking)
 * [How to use perf](Using-Linux-perf-with-WiredTiger)
+* [Visualize perf output with FlameGraphs](FlameGraphs)
 
 ### HOWTOs
 
