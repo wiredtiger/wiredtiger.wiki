@@ -15,7 +15,7 @@ Quoting from [Brendan Gregg's website](http://www.brendangregg.com/FlameGraphs/c
 
 ## Generating FlameGraphs
 
-To generate FlameGraphs, you first need to run perf and generate a perf.data file. [Click here](Using-Linux-perf-with-WiredTiger) for instructions explaining how to do this with WiredTiger.
+To generate FlameGraphs, you first need to run perf and generate a perf.data file using the `perf record` command. [Click here](Using-Linux-perf-with-WiredTiger) for instructions explaining how to do this with WiredTiger.
 
     # git clone https://github.com/brendangregg/FlameGraph  # or download it from github
     # cd FlameGraph
