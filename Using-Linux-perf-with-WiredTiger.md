@@ -82,6 +82,8 @@ The simplest way to invoke it is like so:
 
 This will sample on-cpu functions.
 
+## Examining the output
+
 By default, the output will be placed into `perf.data` file. To examine it, run:
 
 `perf report`
@@ -98,7 +100,11 @@ And run the reporting with the '-i' option:
 
 `perf report -i <new_output_file>`
 
-Here are a few more examples of perf record:
+Here is a way to look at the output with all the callstacks expanded:
+
+`perf report -n --stdio`
+
+## More examples of perf record:
 
 ### Sample on-cpu functions with callstacks:
 `perf record –g <command>`
