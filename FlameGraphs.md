@@ -1,2 +1,21 @@
 [FlameGraphs](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html), invented by [Brendan Gregg](http://www.brendangregg.com), help visually summarize on-CPU callstacks. 
 
+Below is a sample FlameGraph generated from a 10-second run of the evict-btree-stress-multi wtperf job:
+[[/images/FlameGraph-evict-stress-multi.svg|FlameGraph example]]
+
+Quoting from [Brendan Gregg's website](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html), here is how to interpret the output of the FlameGraph:
+
+* Each box represents a function in the stack (a "stack frame").
+* The y-axis shows stack depth (number of frames on the stack). The top box shows the function that was on-CPU. Everything beneath that is ancestry. The function beneath a function is its parent, just like the stack traces shown earlier. (Some flame graph implementations prefer to invert the order and use an "icicle layout", so flames look upside down.)
+* The x-axis spans the sample population. It does not show the passing of time from left to right, as most graphs do. The left to right ordering has no meaning (it's sorted alphabetically to maximize frame merging).
+* The width of the box shows the total time it was on-CPU or part of an ancestry that was on-CPU (based on sample count). Functions with wide boxes may consume more CPU per execution than those with narrow boxes, or, they may simply be called more often. The call count is not shown (or known via sampling).
+
+## Generating FlameGraphs
+
+To generate FlameGraphs, you first need to run perf and generate a perf.data file. [Click here](Using-Linux-perf-with-WiredTiger) for instructions explaining how to do this with WiredTiger.
+
+    # git clone https://github.com/brendangregg/FlameGraph  # or download it from github
+    # cd FlameGraph
+    # perf record -F 99 -a -g -- sleep 60
+    # perf script | ./stackcollapse-perf.pl > out.perf-folded
+    # ./flamegraph.pl out.perf-folded > perf-kernel.svg
