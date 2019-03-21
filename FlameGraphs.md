@@ -16,6 +16,6 @@ To generate FlameGraphs, you first need to run perf and generate a perf.data fil
 
     # git clone https://github.com/brendangregg/FlameGraph  # or download it from github
     # cd FlameGraph
-    # perf record -F 99 -a -g -- sleep 60
+Place perf.data into the current directory
     # perf script | ./stackcollapse-perf.pl > out.perf-folded
     # ./flamegraph.pl out.perf-folded > perf-kernel.svg
