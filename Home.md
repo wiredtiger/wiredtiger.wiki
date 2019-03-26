@@ -14,6 +14,7 @@
 * [Operation tracking tutorial](WiredTiger-operation-tracking)
 * [How to use perf](Using-Linux-perf-with-WiredTiger)
 * [Visualize perf output with FlameGraphs](FlameGraphs)
+* [t2: a time series tool to look at WiredTiger stats and other time-series data](t2)
 
 ### HOWTOs
 
