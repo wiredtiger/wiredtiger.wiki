@@ -4,7 +4,7 @@ Below is a sample FlameGraph generated from a 10-second run of the evict-btree-s
 
 ![](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-evict-stress-multi-truncated.png)
 
-To see a full non-redacted FlameGraph click [here](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-evict-stress-multi.svg).
+Download a non-redacted interactive FlameGraph click [here](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-evict-stress-multi.svg) and open it in your web browser.
 
 Quoting from [Brendan Gregg's website](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html), here is how to interpret the output of the FlameGraph:
 
