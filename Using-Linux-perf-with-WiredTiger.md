@@ -11,7 +11,7 @@ Perf is good for answering these and similar questions:
 * Which functions triggered most page faults?
 * How much block I/O did my program generate?
 
-Despite [claims that perf can also tell you where and why your program was blocking](https://perf.wiki.kernel.org/index.php/Tutorial#Profiling_sleep_times), I was not able to get it to do so after many attempts. For alternative ways to perform off-CPU analysis, read [this post by Brendan Gregg](http://www.brendangregg.com/offcpuanalysis.html) or use WiredTiger's [operation tracking]([[WiredTiger-operation-tracking]]).
+Despite [claims that perf can also tell you where and why your program was blocking](https://perf.wiki.kernel.org/index.php/Tutorial#Profiling_sleep_times), I was not able to get it to do so after many attempts. For alternative ways to perform off-CPU analysis, read [this post by Brendan Gregg](http://www.brendangregg.com/offcpuanalysis.html) or use WiredTiger's [operation tracking](WiredTiger-operation-tracking).
 
 What follows is a quick cheat sheet of how to use perf with WiredTiger. Most of the information in this cheat sheet comes from [this excellent tutorial by Brendan Gregg](http://www.brendangregg.com/perf.html). If you need more information, please refer to that source.
 
