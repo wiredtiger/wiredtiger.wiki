@@ -1,10 +1,10 @@
 [FlameGraphs](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html), invented by [Brendan Gregg](http://www.brendangregg.com), help visually summarize on-CPU callstacks. 
 
-Below is a sample FlameGraph generated from a 10-second run of the evict-btree-stress-multi wtperf job:
+Below is an image of a FlameGraph generated from a 10-second run of the evict-btree-stress-multi wtperf job:
 
 ![](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-evict-stress-multi-truncated.png)
 
-Download a non-redacted interactive FlameGraph click [here](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-evict-stress-multi.svg) and open it in your web browser.
+To see it in action, download the non-redacted interactive version [here](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-evict-stress-multi.svg) and open it in your web browser.
 
 Quoting from [Brendan Gregg's website](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html), here is how to interpret the output of the FlameGraph:
 
@@ -31,4 +31,4 @@ Here is another FlameGraph for a full run of the many-stable-stress.wtperf job:
 
 ![](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-many-tables-stress-truncated.png)
 
-Download a non-redacted interactive FlameGraph click [here](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-many-tables-stress.svg) and open it in your web browser.
+Download the non-redacted interactive version [here](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-many-tables-stress.svg) and open it in your web browser.
