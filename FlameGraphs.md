@@ -17,18 +17,24 @@ Quoting from [Brendan Gregg's website](http://www.brendangregg.com/FlameGraphs/c
 
 ## Generating FlameGraphs
 
-To generate FlameGraphs, you first need to run perf and generate a perf.data file using the `perf record` command. [Click here](Using-Linux-perf-with-WiredTiger) for instructions explaining how to do this with WiredTiger.
+To generate FlameGraphs, you first need to run perf and generate a perf.data file using the `perf record -g` command. [Click here](Using-Linux-perf-with-WiredTiger) for instructions explaining how to do this with WiredTiger. Don't forget the `-g` option: you need it in order to record the callstacks!
 
-    # git clone https://github.com/brendangregg/FlameGraph  # or download it from github
-    # cd FlameGraph
+    # Clone the FlameGraph repository 
+    git clone https://github.com/brendangregg/FlameGraph  
+    cd FlameGraph
 
-Place perf.data into the current directory
+    # Place perf.data into the current directory, then run these commands.
+    # Run them on the same machine where you ran `perf record` so perf can
+    # resolve the symbols.
+    perf script | ./stackcollapse-perf.pl > out.perf-folded
+    ./flamegraph.pl out.perf-folded > perf-kernel.svg
 
-    # perf script | ./stackcollapse-perf.pl > out.perf-folded
-    # ./flamegraph.pl out.perf-folded > perf-kernel.svg
+Then open the resultant `svg` file in your web browser. 
 
 Here is another FlameGraph for a full run of the many-stable-stress.wtperf job:
 
 ![](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-many-tables-stress-truncated.png)
 
 Download the non-redacted interactive version [here](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-many-tables-stress.svg) and open it in your web browser.
+
+If you see 'unknown' callstacks in your FlameGraph, this means that perf could not resolve the symbols. To fix this, install the versions of the libraries or the OS kernel with symbols included, link against those libraries and re-gather the perf output. 
