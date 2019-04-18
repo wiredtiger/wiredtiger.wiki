@@ -29,4 +29,6 @@ Place perf.data into the current directory
 
 Here is another FlameGraph for a full run of the many-stable-stress.wtperf job:
 
-![](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-many-tables-stress.svg)
+![](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-many-tables-stress-truncated.png)
+
+Download a non-redacted interactive FlameGraph click [here](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-many-tables-stress.svg) and open it in your web browser.
