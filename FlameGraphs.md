@@ -2,7 +2,9 @@
 
 Below is a sample FlameGraph generated from a 10-second run of the evict-btree-stress-multi wtperf job:
 
-![](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-evict-stress-multi.svg)
+![](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-evict-stress-multi-truncated.png)
+
+To see a full non-redacted FlameGraph click [here](https://github.com/wiredtiger/wiredtiger/wiki/images/FlameGraph-evict-stress-multi.svg).
 
 Quoting from [Brendan Gregg's website](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html), here is how to interpret the output of the FlameGraph:
 
