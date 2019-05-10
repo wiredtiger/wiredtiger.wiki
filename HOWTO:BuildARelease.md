@@ -39,9 +39,9 @@ Then:
     
     This will cut a release as of the latest commit in your current tree.  Uncommitted changes will not be included in the release.  The release package will be written to `../releases/wiredtiger-X.Y.Z.tar.bz2`.
 
-1. Sanity check the release by unpacking, then running `./configure && make check`
+1. Sanity check the release by unpacking, then running `./configure && make check` and Python test suite.
 
-1. If required, tag the tree.  With Mercurial, that is `hg tag X.Y.Z`, with Git `git tag X.Y.Z`.
+1. If required, tag the tree.  `git tag X.Y.Z`.
 
 1. Push changes to github.  You also need to push the new tag `git push --tags` if using git to create a tag.
 
