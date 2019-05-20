@@ -29,6 +29,7 @@ Then:
     cd dist && sh s_docs -l
     cp ../docs/top/* /path/to/wiredtiger.github.com
     ```
+1. Edit the compatibility tests `test/suite/test_compat??.py` by following the [guide] (https://wiki.corp.mongodb.com/x/9gvPBQ) if applicable.
 
 1. Commit any changes (a local commit is sufficient).
 
