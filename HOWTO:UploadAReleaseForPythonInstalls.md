@@ -102,9 +102,13 @@ If the `pip install` failed, it may be because you don't have snappy or zlib ins
 Quick test (still within the virtual environment):
 
 `$ cat test.py`
+
 `from wiredtiger import wiredtiger_open, wiredtiger_version`
+
 `conn = wiredtiger_open("WTPY_TEST", "create")`
+
 `conn.close()`
+
 `print(wiredtiger_version())`
 
 `$ mkdir WTPY_TEST`
