@@ -85,14 +85,43 @@ However, this may well break in the future, so a more reliable (if slower) alter
 
 `$ python setup_pip.py sdist  # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz`
 
-Extract the `PKG-INFO` file, it will be needed shortly.
+## Test the release tarball before upload 
 
-`$ tar -xvzf dist/wiredtiger-${WTVER}.tar.gz wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO`
+Create a virtual environment to install the package:
 
-## Testing the upload procedure
+`$ sh                        # fresh shell`
 
-Use the `testpypi` system to test out the upload procedure.  Log into the https://testpypi.python.org site with the credentials for your private account.  Then visit this page: https://testpypi.python.org/pypi?%3Aaction=submit_form .
-Select `Choose File` under bullet point 3 to upload `PKG-INFO`. That file should be in lang/python/wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO .  Then click the `Add Package Info` button.  If that works, it should take you to a page showing the package information.
+`$ virtualenv venv-${WTVER}`
+
+`$ . venv-${WTVER}/bin/activate`
+
+`(venv-2.9.2) $ pip install dist/wiredtiger-${WTVER}.tar.gz`
+
+If the `pip install` failed, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.
+
+Quick test (still within the virtual environment):
+
+`$ cat test.py`
+`from wiredtiger import wiredtiger_open, wiredtiger_version`
+`conn = wiredtiger_open("WTPY_TEST", "create")`
+`conn.close()`
+`print(wiredtiger_version())`
+
+`$ mkdir WTPY_TEST`
+
+`$ python test.py`
+
+Clean up:
+
+`$ rm -rf venv-${WTVER}`
+
+`$ rm -rf WTPY_TEST`
+
+`$ exit            # exit the 'fresh shell' previously created.`
+
+## Test the upload procedure
+
+Use the `testpypi` system to test out the upload procedure.  Log into the https://testpypi.python.org site with the credentials for your private account.
 
 Upload the package via:
 
