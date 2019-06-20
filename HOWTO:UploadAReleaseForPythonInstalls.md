@@ -73,37 +73,30 @@ Find the version you're going to build from the output of `git tag`. In this exa
 `$ git log | head`
 
 Check the `git log` output to verify it shows the commit message for the release.  Then continue with configuration steps for a WiredTiger build.
-
-`$ cd build_posix`
-
-`$ sh makemake --clean-and-make`
-
-`$ sh reconf`
-
-`$ ../configure --enable-python`
-
+```
+$ cd build_posix
+$ sh makemake --clean-and-make
+$ sh reconf
+$ ../configure --enable-python
+```
 At this point, we need to do at least a partial make to get SWIG generated files. This command currently does the trick:
 
 `$ (cd ./lang/python; make ../../../lang/python/wiredtiger_wrap.c)`
 
 However, this may well break in the future, so a more reliable (if slower) alternative is to do `make` while in the `build_posix` directory.  Continuing on, we build the files we need to upload.
-
-`$ cd ../lang/python`
-
-`$ python setup_pip.py sdist  # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz`
-
+```
+$ cd ../lang/python
+$ python setup_pip.py sdist  # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz
+```
 ## Test the release tarball before upload 
 
 Create a virtual environment to install the package:
-
-`$ sh                        # fresh shell`
-
-`$ virtualenv venv-${WTVER}`
-
-`$ . venv-${WTVER}/bin/activate`
-
-`(venv-2.9.2) $ pip install dist/wiredtiger-${WTVER}.tar.gz`
-
+```
+$ sh                        # fresh shell
+$ virtualenv venv-${WTVER}
+$ . venv-${WTVER}/bin/activate
+(venv-2.9.2) $ pip install dist/wiredtiger-${WTVER}.tar.gz`
+```
 If the `pip install` failed, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.
 
 Quick test (still within the virtual environment):
