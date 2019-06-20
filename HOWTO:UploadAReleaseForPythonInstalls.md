@@ -107,66 +107,35 @@ Create a virtual environment to install the package:
 If the `pip install` failed, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.
 
 Quick test (still within the virtual environment):
+```
+$ cat testbase.py
+import wiredtiger, shutil, os
+from wiredtiger import wiredtiger_open, wiredtiger_version
 
-`$ cat test.py`
+wthome = "WTPY_TEST"
+shutil.rmtree(wthome, ignore_errors=True)
+os.mkdir(wthome)
+conn = wiredtiger_open(wthome, "create")
+session = conn.open_session()
+session.create('table:foo', 'key_format=S,value_format=i')
+c = session.open_cursor('table:foo')
+c['A'] = 100
+c['B'] = 200
+c['C'] = 300
+print('Expect 200 = ' + str(c['B']))
+if c['B'] != 200:
+    raise Exception('BAD RESULT')
+c.close()
+session.close()
+conn.close()
 
-`from wiredtiger import wiredtiger_open, wiredtiger_version`
+print(wiredtiger_version())
 
-`conn = wiredtiger_open("WTPY_TEST", "create")`
+$ python testbase.py
 
-`conn.close()`
+```
 
-`print(wiredtiger_version())`
-
-`$ mkdir WTPY_TEST`
-
-`$ python test.py`
-
-Clean up:
-
-`$ rm -rf venv-${WTVER}`
-
-`$ rm -rf WTPY_TEST`
-
-`$ exit            # exit the 'fresh shell' previously created.`
-
-## Test the upload procedure
-
-Use the `testpypi` system to test out the upload procedure.  Log into the https://testpypi.python.org site with the credentials for your private account.
-
-Upload the package via:
-
-`$ twine upload dist/wiredtiger-${WTVER}.tar.gz -r testpypi`
-
-### Test the uploaded installation
-
-Create a virtual environment to install the package:
-
-`$ sh                        # fresh shell`
-
-`$ virtualenv venv-${WTVER}`
-
-`$ . venv-${WTVER}/bin/activate`
-
-`(venv-2.9.2) $ pip install -i https://testpypi.python.org/pypi wiredtiger`
-
-If the `pip install` failed, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.
-
-Quick test (still within the virtual environment):
-
-`$ cat test.py`
-
-`from wiredtiger import wiredtiger_open, wiredtiger_version`
-
-`conn = wiredtiger_open("WTPY_TEST", "create")`
-
-`conn.close()`
-
-`print(wiredtiger_version())`
-
-`$ mkdir WTPY_TEST`
-
-`$ python test.py`
+If you should get an error like `TypeError: in method 'Cursor__set_key', argument 2 of type 'void *'`, this probably means that you have a wiredtiger library that was built for Python2, and you used Python3 when installing and running it.
 
 Clean up:
 
