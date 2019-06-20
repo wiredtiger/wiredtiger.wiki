@@ -21,57 +21,37 @@ To test out the Python package, you need snappy and zlib installed. If they are 
 You'll need to get the `pypi` password for wiredtiger.  You should also register your own username/account on `testpypi`.  `Testpypi` is useful to do a sanity test to make sure you're doing all the steps right until you're comfortable with the process.  Just know that the account database on testpypi is wiped periodically, so you may have to reregister at some point if you repeat this procedure.
 
 Edit your `~/.pypirc file` with your credentials (see https://docs.python.org/2/distutils/packageindex.html#the-pypirc-file for formatting):
+```
+[distutils]
+index-servers=
+    pypi
+    testpypi
 
-`[distutils]` 
+[testpypi]
+repository = https://test.pypi.org/legacy/
+username = yourname
+password = XXXXXX
 
-`index-servers=` 
-
-` `
-`     pypi` 
-
-` `
-`     testpypi` 
-
-` `
-
-`[testpypi] `
-
-`repository = https://test.pypi.org/legacy/ `
-
-`username = yourname `
-
-`password = XXXXXX `
-
-` `
-
-`[pypi] `
-
-`repository = https://upload.pypi.org/legacy/`
-
-`username = wiredtiger `
-
-`password = XXXXXX `
-
-
+[pypi]
+repository = https://pypi.python.org/pypi
+username = wiredtiger
+password = XXXXXX
+```
 In theory, the entry for `[pypi]` is not needed (see https://packaging.python.org/guides/migrating-to-pypi-org/#uploading).
 
 ## Preparing a release for upload
 You need a git tree (if you have one, you don't need to clone again):
-
-`$ git clone https://github.com/wiredtiger/wiredtiger.git wt-top`
-
-`$ cd wt-top`
-
-`$ git tag -l`
-
+```
+$ git clone https://github.com/wiredtiger/wiredtiger.git wt-top
+$ cd wt-top
+$ git tag -l
+```
 Find the version you're going to build from the output of `git tag`. In this example, we're using 2.9.2.
-
-`$ export WTVER=2.9.2`
-
-`$ git checkout tags/${WTVER} -b ${WTVER}`
-
-`$ git log | head`
-
+```
+$ export WTVER=2.9.2
+$ git checkout tags/${WTVER} -b ${WTVER}
+$ git log | head
+```
 Check the `git log` output to verify it shows the commit message for the release.  Then continue with configuration steps for a WiredTiger build.
 ```
 $ cd build_posix
@@ -95,7 +75,7 @@ Create a virtual environment to install the package:
 $ sh                        # fresh shell
 $ virtualenv venv-${WTVER}
 $ . venv-${WTVER}/bin/activate
-(venv-2.9.2) $ pip install dist/wiredtiger-${WTVER}.tar.gz`
+(venv-2.9.2) $ pip install dist/wiredtiger-${WTVER}.tar.gz
 ```
 If the `pip install` failed, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.
 
@@ -131,13 +111,11 @@ $ python testbase.py
 If you should get an error like `TypeError: in method 'Cursor__set_key', argument 2 of type 'void *'`, this probably means that you have a wiredtiger library that was built for Python2, and you used Python3 when installing and running it.
 
 Clean up:
-
-`$ rm -rf venv-${WTVER}`
-
-`$ rm -rf WTPY_TEST`
-
-`$ exit            # exit the 'fresh shell' previously created.`
-
+```
+$ rm -rf venv-${WTVER}
+$ rm -rf WTPY_TEST
+$ exit            # exit the 'fresh shell' previously created.
+```
 ### Upload for real!
 
 Now, we're going to upload using `pypi` instead of `testpypi`.   Log into the https://pypi.python.org site with the credentials for `wiredtiger`.  Then visit this page: https://pypi.python.org/pypi?%3Aaction=submit_form .
