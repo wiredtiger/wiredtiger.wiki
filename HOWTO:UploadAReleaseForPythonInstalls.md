@@ -7,6 +7,8 @@ At this time, it is not possible to build a single downloadable release that wor
 
 creates a `~/venv-py3` directory with all the python tools. Using this virtual environment is done with `. ~/venv-py3/bin/activate`, which resets the `PATH`.
 
+As a sanity check, you should be able to do `python --version` and see the expected version of Python.
+
 ## Other Prerequisites 
 Next, you need to be sure that all the normal build tools, plus git and a browser are available.
 
