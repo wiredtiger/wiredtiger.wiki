@@ -107,7 +107,8 @@ conn.close()
 print(wiredtiger_version())
 
 $ python testbase.py
-
+Expect 200 = 200
+['WiredTiger 3.2.0: (May  9, 2019)', 3, 2, 0]
 ```
 
 If you should get an error like `TypeError: in method 'Cursor__set_key', argument 2 of type 'void *'`, this probably means that you have a wiredtiger library that was built for Python2, and you used Python3 when installing and running it.
