@@ -1,7 +1,7 @@
 These are instructions for uploading a new WiredTiger release version to `pypi`. That site is used by Python developers as a trusted source to download/install the latest versions of packages.
 
 ## Selecting a Python Version
-At this time, it is not possible to build a downloadable release that works with Python2 and Python3. For most purposes, a Python3 release is appropriate. When you configure WiredTiger below, it will run the command `python` to find out what version it is building for, so this needs to evaluate appropriately.  Merely setting `PATH` to include `/opt/mongodbtoolchain/v3/bin/` is not enough, as the `python` in that directory is version `2.7`. For a Python3 release, a good solution is to use a virtual environment. Specifically, with the MongoDB toolchain, running a command like:
+At this time, it is not possible to build a single downloadable release that works with both Python2 and Python3. A single release will work with one or the other. For most purposes, a Python3 release is appropriate. When you configure WiredTiger below, it will run the command `python` to find out what version it is building for, so this needs to evaluate appropriately.  Merely setting `PATH` to include `/opt/mongodbtoolchain/v3/bin/` is not enough, as the `python` in that directory is version `2.7`. For a Python3 release, a good solution is to use a virtual environment. Specifically, with the MongoDB toolchain, running a command like:
 
 `/opt/mongodbtoolchain/v3/bin/virtualenv -p /opt/mongodbtoolchain/v3/bin/python3 ~/venv-py3`
 
