@@ -1,13 +1,16 @@
 These are instructions for uploading a new WiredTiger release version to `pypi`. That site is used by Python developers as a trusted source to download/install the latest versions of packages.
 
-## Prerequisites
-First, you need to be on a system with 2.7 Python, git, build tools and a browser available.
+## Selecting a Python Version
+At this time, it is not possible to build a downloadable release that works with Python2 and Python3. For most purposes, a Python3 release is appropriate. When you configure WiredTiger below, it will run the command `python` to find out what version it is building for, so this needs to evaluate appropriately.  Merely setting `PATH` to include `/opt/mongodbtoolchain/v3/bin/` is not enough, as the `python` in that directory is version `2.7`. For a Python3 release, a good solution is to use a virtual environment. Specifically, with the MongoDB toolchain, running a command like: `/opt/mongodbtoolchain/v3/bin/virtualenv -p /opt/mongodbtoolchain/v3/bin/python3 ~/venv-py3` creates a '~/venv-py3` directory with all the python tools. Using this virtual environment is done with `. ~/venv-py3/bin/activate`, which resets the `PATH`.
+
+## Other Prerequisites 
+Next, you need to be sure that all the normal build tools, plus git and a browser are available.
 
 You need the `twine` tool for uploading Python packages.
 
 `$ which twine`
 
-If twine is not installed, `pip install twine` should do it.  See below about running twine on OS/X.
+If twine is not installed, `pip install twine` should do it (it will be installed in your virtual environment if you have one enabled).  See below about running twine on OS/X.
 
 To test out the Python package, you need snappy and zlib installed. If they are in non-standard places, you will need to set `LD_LIBRARY_PATH` or `DYLD_LIBRARY_PATH` on OS/X. You can create a package without these, you just can't test it.
 
