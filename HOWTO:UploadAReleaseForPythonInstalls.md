@@ -1,13 +1,13 @@
 These are instructions for uploading a new WiredTiger release version to `pypi`. That site is used by Python developers as a trusted source to download/install the latest versions of packages.
 
-## Selecting a Python Version
-At this time, it is not possible to build a single downloadable release that works with both Python2 and Python3. A single release will work with one or the other. For most purposes, a Python3 release is appropriate. When you configure WiredTiger below, it will run the command `python` to find out what version it is building for, so this needs to evaluate appropriately.  Merely setting `PATH` to include `/opt/mongodbtoolchain/v3/bin/` is not enough, as the `python` in that directory is version `2.7`. For a Python3 release, a good solution is to use a virtual environment. Specifically, with the MongoDB toolchain, running a command like:
+## Python Version Support
+It is possible to build a single downloadable release that works with both Python2 and Python3. To do this, you must use Python3 to build the release. When you configure WiredTiger below, it will run the command `python` to find out what version it is building for, so this needs to evaluate appropriately.  Merely setting `PATH` to include `/opt/mongodbtoolchain/v3/bin/` is not enough, as the `python` in that directory is version `2.7`. For a Python3 release, a good solution is to use a virtual environment. Specifically, with the MongoDB toolchain, running a command like:
 
 `/opt/mongodbtoolchain/v3/bin/virtualenv -p /opt/mongodbtoolchain/v3/bin/python3 ~/venv-py3`
 
 creates a `~/venv-py3` directory with all the python tools. Using this virtual environment is done with `. ~/venv-py3/bin/activate`, which resets the `PATH`.
 
-As a sanity check, you should be able to do `python --version` and see the expected version of Python.
+As a sanity check, after you've activated your virtual environment, you should be able to do `python --version` and see the expected version of Python.
 
 ## Other Prerequisites 
 Next, you need to be sure that all the normal build tools, plus git and a browser are available.
@@ -111,7 +111,7 @@ Expect 200 = 200
 ['WiredTiger 3.2.0: (May  9, 2019)', 3, 2, 0]
 ```
 
-If you should get an error like `TypeError: in method 'Cursor__set_key', argument 2 of type 'void *'`, this probably means that you have a wiredtiger library that was built for Python2, and you used Python3 when installing and running it.
+If you should get an error like `TypeError: in method 'Cursor__set_key', argument 2 of type 'void *'`, this probably means that you have a WiredTiger library that was configured with using a `python` that was in fact Python2, and you used Python3 when installing and running it.  See [Python Version Support](#python-version-support).
 
 Clean up:
 ```
