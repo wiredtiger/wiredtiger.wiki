@@ -77,6 +77,8 @@ Create a virtual environment to install the package:
 $ sh                        # fresh shell
 $ virtualenv venv-${WTVER}
 $ . venv-${WTVER}/bin/activate
+(venv-2.9.2) $ python --version
+Python 3.7.0      # make sure you have the version of Python you are expecting
 (venv-2.9.2) $ pip install dist/wiredtiger-${WTVER}.tar.gz
 ```
 If the `pip install` failed, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.
@@ -103,7 +105,6 @@ if c['B'] != 200:
 c.close()
 session.close()
 conn.close()
-
 print(wiredtiger_version())
 
 $ python testbase.py
@@ -111,7 +112,7 @@ Expect 200 = 200
 ['WiredTiger 3.2.0: (May  9, 2019)', 3, 2, 0]
 ```
 
-If you should get an error like `TypeError: in method 'Cursor__set_key', argument 2 of type 'void *'`, this probably means that you have a WiredTiger library that was configured with using a `python` that was in fact Python2, and you used Python3 when installing and running it.  See [Python Version Support](#python-version-support).
+If you should get an error like `TypeError: in method 'Cursor__set_key', argument 2 of type 'void *'`, this probably means that you have a WiredTiger library that was configured and built using a `python` that was in fact Python2, and you used Python3 when installing and running it.  See [Python Version Support](#python-version-support).
 
 Clean up:
 ```
@@ -119,6 +120,9 @@ $ rm -rf venv-${WTVER}
 $ rm -rf WTPY_TEST
 $ exit            # exit the 'fresh shell' previously created.
 ```
+
+At this point (for long as we care about supporting Python2 users), it is a good idea to repeat the procedure above, starting with creating the virtual environment, but instead creating a virtual environment where Python2 is the default.
+
 ### Upload for real!
 
 Now, we're going to upload using `pypi` instead of `testpypi`.   Log into the https://pypi.python.org site with the credentials for `wiredtiger`.  Then visit this page: https://pypi.python.org/pypi?%3Aaction=submit_form .
