@@ -131,10 +131,7 @@ This is an optional step, allowing you to upload to a test system that is used f
 <h2>
 
 ```diff
-- red
-+ green
 ! warning
-# gray
 ```
 
 </h2>
