@@ -135,7 +135,7 @@ This is an optional step, allowing you to upload to a test system that is used f
 ```
 
 </h3>
-It's important to get the upload right, because once you've uploaded a version *X* of wiredtiger in pypi, you may not (ever) upload a different version _X_. You can delete version _X_, but you can't upload version *X* ever again.  You can create a version _Y_, or _X.1_, or _X-fixed_. This restriction applies independently to the `testpypi` and `pypi`. Everyone knows that `testpypi` is a playground, so it's good to make all your mistakes there.
+It's important to get the upload right, because once you've uploaded a version **X** of wiredtiger in pypi, you may not (ever) upload a different version __X__. You can delete version _X_, but you can't upload version *X* ever again.  You can create a version _Y_, or _X.1_, or _X-fixed_. This restriction applies independently to the `testpypi` and `pypi`. Everyone knows that `testpypi` is a playground, so it's good to make all your mistakes there.
 
 This step uses the `testpypi` system to test out the upload procedure.  Log into the https://testpypi.python.org site with the credentials for your private account as given above when you created the `~/.pypirc file`. Then visit this page: https://testpypi.python.org/pypi?%3Aaction=submit_form . Select `Choose File` under bullet point 3 to upload `PKG-INFO`. That file should be in lang/python/wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO .  Then click the `Add Package Info` button.  If that works, it should take you to a page showing the package information.
 
