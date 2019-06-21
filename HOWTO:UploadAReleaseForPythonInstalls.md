@@ -121,7 +121,7 @@ $ rm -rf WTPY_TEST
 $ exit            # exit the 'fresh shell' previously created.
 ```
 
-At this point (for long as we care about supporting Python2 users), it is a good idea to repeat the procedure above, starting with creating the virtual environment, but instead creating a virtual environment where Python2 is the default.
+At this point (for as long as we care about supporting Python2 users), it is a good idea to repeat the procedure above, starting with creating the virtual environment, but instead creating a virtual environment where Python2 is the default.
 
 ### Upload for real!
 
