@@ -131,7 +131,7 @@ This is an optional step, allowing you to upload to a test system that is used f
 <h3>
 
 ```diff
-! Warning !
+! Warning
 ```
 
 </h3>
