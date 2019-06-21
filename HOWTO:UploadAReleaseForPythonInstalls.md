@@ -123,6 +123,16 @@ $ exit            # exit the 'fresh shell' previously created.
 
 At this point (for as long as we care about supporting Python2 users), it is a good idea to repeat the procedure above, starting with creating the virtual environment, but instead creating a virtual environment where Python2 is the default.
 
+## Uploading
+
+### Testing the upload procedure
+
+This is an optional step, allowing you to upload to a test system that is used for download by `pip install`. It can be useful if you've uncertain about your version of `twine`, or any other part of the upload procedure. This step uses the `testpypi` system to test out the upload procedure.  Log into the https://testpypi.python.org site with the credentials for your private account as given above when you created the `~/.pypirc file`. Then visit this page: https://testpypi.python.org/pypi?%3Aaction=submit_form . Select `Choose File` under bullet point 3 to upload `PKG-INFO`. That file should be in lang/python/wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO .  Then click the `Add Package Info` button.  If that works, it should take you to a page showing the package information.
+
+Upload the package via:
+
+`$ twine upload dist/wiredtiger-${WTVER}.tar.gz -r testpypi`
+
 ### Upload for real!
 
 Now, we're going to upload using `pypi` instead of `testpypi`.   Log into the https://pypi.python.org site with the credentials for `wiredtiger`.  Then visit this page: https://pypi.python.org/pypi?%3Aaction=submit_form .
