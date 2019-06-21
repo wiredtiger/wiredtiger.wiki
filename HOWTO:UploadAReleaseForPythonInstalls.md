@@ -70,7 +70,7 @@ However, this may well break in the future, so a more reliable (if slower) alter
 $ cd ../lang/python
 $ python setup_pip.py sdist  # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz
 ```
-## Test the release tarball before upload 
+## Testing the Release
 
 Create a virtual environment to install the package:
 ```
@@ -133,6 +133,12 @@ Upload the package via:
 
 `$ twine upload dist/wiredtiger-${WTVER}.tar.gz -r testpypi`
 
+Now test the download.  See [Testing the Release](#testing-the-release) above except at the `pip install` step, use:
+```
+(venv-2.9.2) $ pip install -i https://testpypi.python.org/pypi wiredtiger
+```
+Optionally, retest using Python2.
+
 ### Upload for real!
 
 Now, we're going to upload using `pypi` instead of `testpypi`.   Log into the https://pypi.python.org site with the credentials for `wiredtiger`.  Then visit this page: https://pypi.python.org/pypi?%3Aaction=submit_form .
@@ -142,7 +148,7 @@ Upload the package via:
 
 `$ twine upload dist/wiredtiger-${WTVER}.tar.gz -r pypi`
   
-Repeat *Test the Installation* above, except at the *pip install* step, don't use `testpypi` this time:
+Repeat [Testing the Release](#testing-the-release) above except at the `pip install` step, use:
 
 `$ pip install wiredtiger`
 
