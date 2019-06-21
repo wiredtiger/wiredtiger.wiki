@@ -127,7 +127,17 @@ At this point (for as long as we care about supporting Python2 users), it is a g
 
 ### Testing the upload procedure
 
-This is an optional step, allowing you to upload to a test system that is used for download by `pip install`. It can be useful if you've uncertain about your version of `twine`, or any other part of the upload procedure. It's important to get the upload right, because once you've uploaded a version X of wiredtiger in pypi, you may not (ever) upload a different version X.  You can delete version X, but you can't upload it again.  You can create a version Y, or version X-fixed.  -! Warning !- !~ Warning2 ~!
+This is an optional step, allowing you to upload to a test system that is used for download by `pip install`. It can be useful if you've uncertain about your version of `twine`, or any other part of the upload procedure. It's important to get the upload right, because once you've uploaded a version X of wiredtiger in pypi, you may not (ever) upload a different version X.  You can delete version X, but you can't upload it again.  You can create a version Y, or version X-fixed.
+<h2>
+
+```diff
+- red
++ green
+! orange
+# gray
+```
+
+</h2>  -! Warning !- !~ Warning2 ~!
 
 This step uses the `testpypi` system to test out the upload procedure.  Log into the https://testpypi.python.org site with the credentials for your private account as given above when you created the `~/.pypirc file`. Then visit this page: https://testpypi.python.org/pypi?%3Aaction=submit_form . Select `Choose File` under bullet point 3 to upload `PKG-INFO`. That file should be in lang/python/wiredtiger-${WTVER}/wiredtiger.egg-info/PKG-INFO .  Then click the `Add Package Info` button.  If that works, it should take you to a page showing the package information.
 
