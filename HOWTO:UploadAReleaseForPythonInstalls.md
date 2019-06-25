@@ -74,8 +74,8 @@ $ python setup_pip.py sdist  # creates lang/python/dist/wiredtiger-${WTVER}.tar.
 
 Create a virtual environment to install the package:
 ```
-$ sh                        # fresh shell
-$ unset PYTHON_PATH         # Don't reference other versions of WiredTiger
+$ sh                                 # fresh shell
+$ unset PYTHON_PATH LD_LIBRARY_PATH  # Don't reference other versions of WiredTiger
 $ virtualenv venv-${WTVER}
 $ . venv-${WTVER}/bin/activate
 (venv-3.2.0) $ python --version
@@ -94,6 +94,7 @@ testbase success.
 testpack success.
 $
 ```
+Make sure the version of WiredTiger is what you expect.
 
 If you should get an error like `TypeError: in method 'Cursor__set_key', argument 2 of type 'void *'`, this probably means that you have a WiredTiger library that was configured and built using a `python` that was in fact Python2, and you used Python3 when installing and running it.  See [Python Version Support](#python-version-support).
 
