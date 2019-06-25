@@ -75,6 +75,8 @@ $ python setup_pip.py sdist  # creates lang/python/dist/wiredtiger-${WTVER}.tar.
 Create a virtual environment to install the package:
 ```
 $ sh                        # fresh shell
+# These variables are not needed and in fact having them set can cause us to reference incorrect versions.
+$ unset PYTHON_PATH LD_LIBRARY_PATH
 $ virtualenv venv-${WTVER}
 $ . venv-${WTVER}/bin/activate
 (venv-2.9.2) $ python --version
@@ -83,33 +85,15 @@ Python 3.7.0      # make sure you have the version of Python you are expecting
 ```
 If the `pip install` failed, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.
 
-Quick test (still within the virtual environment):
+For a quick test (still within the virtual environment), run two programs from the source distribution of WiredTiger.  They are not installed because they are not really examples.
 ```
-$ cat testbase.py
-import wiredtiger, shutil, os
-from wiredtiger import wiredtiger_open, wiredtiger_version
-
-wthome = "WTPY_TEST"
-shutil.rmtree(wthome, ignore_errors=True)
-os.mkdir(wthome)
-conn = wiredtiger_open(wthome, "create")
-session = conn.open_session()
-session.create('table:foo', 'key_format=S,value_format=i')
-c = session.open_cursor('table:foo')
-c['A'] = 100
-c['B'] = 200
-c['C'] = 300
-print('Expect 200 = ' + str(c['B']))
-if c['B'] != 200:
-    raise Exception('BAD RESULT')
-c.close()
-session.close()
-conn.close()
-print(wiredtiger_version())
-
-$ python testbase.py
+$ python testbase.py 
 Expect 200 = 200
 ['WiredTiger 3.2.0: (May  9, 2019)', 3, 2, 0]
+testbase success.
+$ python <wiredtiger_source>/test/py_install/testpack.py
+testpack success.
+$
 ```
 
 If you should get an error like `TypeError: in method 'Cursor__set_key', argument 2 of type 'void *'`, this probably means that you have a WiredTiger library that was configured and built using a `python` that was in fact Python2, and you used Python3 when installing and running it.  See [Python Version Support](#python-version-support).
