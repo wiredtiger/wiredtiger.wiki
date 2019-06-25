@@ -92,7 +92,7 @@ Expect 200 = 200
 testbase success.
 (venv-3.2.0) $ python <wiredtiger_source>/test/py_install/testpack.py
 testpack success.
-$
+venv-3.2.0) $
 ```
 Make sure the version of WiredTiger is what you expect.
 
