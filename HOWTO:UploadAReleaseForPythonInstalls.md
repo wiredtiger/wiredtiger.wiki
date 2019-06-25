@@ -82,7 +82,7 @@ $ . venv-${WTVER}/bin/activate
 Python 3.7.0      # make sure you have the version of Python you are expecting
 (venv-3.2.0) $ pip install dist/wiredtiger-${WTVER}.tar.gz
 ```
-If the `pip install` failed, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.  That may require you to set `LD_LIBRARY_PATH` after all, just make sure you don't have `_wiredtiger.so` or some other WiredTiger library in that path.
+If the `pip install` fails, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.  That may require you to set `LD_LIBRARY_PATH` after all, just make sure you don't have `_wiredtiger.so` or some other WiredTiger library in that path.
 
 For a quick test (still within the virtual environment), run two programs from the source distribution of WiredTiger.  They are not installed with the package.
 ```
@@ -94,7 +94,7 @@ testbase success.
 testpack success.
 (venv-3.2.0) $
 ```
-Make sure the version of WiredTiger is what you expect.
+Make sure the version of WiredTiger printed by `testbase.py` is what you expect.
 
 If you should get an error like `TypeError: in method 'Cursor__set_key', argument 2 of type 'void *'`, this probably means that you have a WiredTiger library that was configured and built using a `python` that was in fact Python2, and you used Python3 when installing and running it.  See [Python Version Support](#python-version-support).
 
