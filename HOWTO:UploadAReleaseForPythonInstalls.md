@@ -48,9 +48,9 @@ $ git clone https://github.com/wiredtiger/wiredtiger.git wt-top
 $ cd wt-top
 $ git tag -l
 ```
-Find the version you're going to build from the output of `git tag`. In this example, we're using 2.9.2.
+Find the version you're going to build from the output of `git tag`. In this example, we're using 3.2.0.
 ```
-$ export WTVER=2.9.2
+$ export WTVER=3.2.0
 $ git checkout tags/${WTVER} -b ${WTVER}
 $ git log | head
 ```
@@ -75,23 +75,22 @@ $ python setup_pip.py sdist  # creates lang/python/dist/wiredtiger-${WTVER}.tar.
 Create a virtual environment to install the package:
 ```
 $ sh                        # fresh shell
-# These variables are not needed and in fact having them set can cause us to reference incorrect versions.
-$ unset PYTHON_PATH LD_LIBRARY_PATH
+$ unset PYTHON_PATH         # Don't reference other versions of WiredTiger
 $ virtualenv venv-${WTVER}
 $ . venv-${WTVER}/bin/activate
-(venv-2.9.2) $ python --version
+(venv-3.2.0) $ python --version
 Python 3.7.0      # make sure you have the version of Python you are expecting
-(venv-2.9.2) $ pip install dist/wiredtiger-${WTVER}.tar.gz
+$ pip install dist/wiredtiger-${WTVER}.tar.gz
 ```
 If the `pip install` failed, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.
 
 For a quick test (still within the virtual environment), run two programs from the source distribution of WiredTiger.  They are not installed because they are not really examples.
 ```
-$ python testbase.py 
+(venv-3.2.0) $ python testbase.py 
 Expect 200 = 200
 ['WiredTiger 3.2.0: (May  9, 2019)', 3, 2, 0]
 testbase success.
-$ python <wiredtiger_source>/test/py_install/testpack.py
+(venv-3.2.0) $ python <wiredtiger_source>/test/py_install/testpack.py
 testpack success.
 $
 ```
@@ -130,7 +129,7 @@ Upload the package via:
 
 Now test the download.  See [Testing the Release](#testing-the-release) above except at the `pip install` step, use:
 ```
-(venv-2.9.2) $ pip install -i https://testpypi.python.org/pypi wiredtiger
+(venv-3.2.0) $ pip install -i https://testpypi.python.org/pypi wiredtiger
 ```
 Optionally, retest using Python2.
 
