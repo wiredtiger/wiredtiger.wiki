@@ -84,7 +84,7 @@ $ pip install dist/wiredtiger-${WTVER}.tar.gz
 ```
 If the `pip install` failed, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.  That may require you to set `LD_LIBRARY_PATH` after all, just make sure you don't have `_wiredtiger.so` or some other WiredTiger library in that path.
 
-For a quick test (still within the virtual environment), run two programs from the source distribution of WiredTiger.  They are not installed because they are not really examples.
+For a quick test (still within the virtual environment), run two programs from the source distribution of WiredTiger.  They are not installed with the package.
 ```
 (venv-3.2.0) $ python testbase.py 
 Expect 200 = 200
