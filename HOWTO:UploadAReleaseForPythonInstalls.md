@@ -57,7 +57,7 @@ $ git log | head
 Check the `git log` output to verify it shows the commit message for the release.  Then continue with configuration steps for a WiredTiger build.
 ```
 $ cd build_posix
-$ sh makemake --clean-and-make
+$ sh makemake
 $ sh reconf
 $ ../configure --enable-python
 ```
