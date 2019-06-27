@@ -61,11 +61,11 @@ $ sh makemake
 $ sh reconf
 $ ../configure --enable-python
 ```
-At this point, we need to do at least a partial make to get SWIG generated files. This command currently does the trick:
-
-`$ (cd ./lang/python; make ../../../lang/python/wiredtiger_wrap.c)`
-
-However, this may well break in the future, so a more reliable (if slower) alternative is to do `make` while in the `build_posix` directory.  Continuing on, we build the files we need to upload.
+At this point, we need to do make to get SWIG generated files and move them into the right place.  The full `make` may be overkill, but doing a partial make may not leave the tree how we need it.  Still in the `build_posix` directory:
+```
+$ make
+```
+Then, build the files needed for the upload.
 ```
 $ cd ../lang/python
 $ python setup_pip.py sdist  # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz
