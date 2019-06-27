@@ -72,10 +72,15 @@ $ python setup_pip.py sdist  # creates lang/python/dist/wiredtiger-${WTVER}.tar.
 ```
 ## Testing the Release
 
-Create a virtual environment to install the package:
+Create a clean working environment to install the package, similar to what a new user will experience.
 ```
 $ sh                                 # fresh shell
+$ mkdir ~/pytest                     # this can be any directory that does not exist
+$ cd ~/pytest
 $ unset PYTHON_PATH LD_LIBRARY_PATH  # Don't reference other versions of WiredTiger
+```
+Create a virtual environment to install the package.  Depending on what version of python your virtualenv was installed with, you'll get an environment that uses that python.  See [Python Version Support](#python-version-support) for info on testing with different python versions.
+```
 $ virtualenv venv-${WTVER}
 $ . venv-${WTVER}/bin/activate
 (venv-3.2.0) $ python --version
@@ -102,10 +107,12 @@ Clean up:
 ```
 $ rm -rf venv-${WTVER}
 $ rm -rf WTPY_TEST
+$ cd ~
+$ rm -rf pytest
 $ exit            # exit the 'fresh shell' previously created.
 ```
 
-At this point (for as long as we care about supporting Python2 users), it is a good idea to repeat the procedure above, starting with creating the virtual environment, but instead creating a virtual environment where Python2 is the default.
+At this point (for as long as we care about supporting Python2 users), it is a good idea to repeat the procedure above in [Testing the Release](#testing-the-release), but instead creating a virtual environment where Python2 is the default.
 
 ## Uploading
 
