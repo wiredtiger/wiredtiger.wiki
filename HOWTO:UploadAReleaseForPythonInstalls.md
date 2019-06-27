@@ -147,7 +147,8 @@ Now, we're going to upload using `pypi` instead of `testpypi`.
 <h3>
 
 ```diff
-! Double Warning: you may never change a version uploaded to pypi, see the *Warning* above.
+! Double Warning: you may never change a version uploaded to pypi
+! See the *Warning* above.
 ```
 
 </h3>
