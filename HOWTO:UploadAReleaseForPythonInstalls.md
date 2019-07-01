@@ -85,13 +85,13 @@ $ virtualenv venv-${WTVER}
 $ . venv-${WTVER}/bin/activate
 (venv-3.2.0) $ python --version
 Python 3.7.0      # make sure you have the version of Python you are expecting
-(venv-3.2.0) $ pip install dist/wiredtiger-${WTVER}.tar.gz
+(venv-3.2.0) $ pip install <release_tree>/dist/wiredtiger-${WTVER}.tar.gz
 ```
 If the `pip install` fails, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.  That may require you to set `LD_LIBRARY_PATH` after all, just make sure you don't have `_wiredtiger.so` or some other WiredTiger library in that path.
 
 For a quick test (still within the virtual environment), run two programs from the source distribution of WiredTiger.  They are not installed with the package.
 ```
-(venv-3.2.0) $ python testbase.py 
+(venv-3.2.0) $ python <wiredtiger_source>/test/py_install/testbase.py 
 Expect 200 = 200
 ['WiredTiger 3.2.0: (May  9, 2019)', 3, 2, 0]
 testbase success.
@@ -105,10 +105,9 @@ If you should get an error like `TypeError: in method 'Cursor__set_key', argumen
 
 Clean up:
 ```
-$ rm -rf venv-${WTVER}
-$ rm -rf WTPY_TEST
+$ deactivate      # deactivate the virtual environment
 $ cd ~
-$ rm -rf pytest
+$ rm -rf pytest   # remove the virtual environment directory and test residue
 $ exit            # exit the 'fresh shell' previously created.
 ```
 
