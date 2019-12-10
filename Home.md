@@ -10,13 +10,9 @@
 
 ### Application Developer Resources
 
-* [Statistics logging](WiredTiger-statistics)
-* [Operation tracking tutorial](WiredTiger-operation-tracking)
-   * [View operation tracking logs with t2](Visualize-operation-tracking-with-t2)
-* [How to use perf](Using-Linux-perf-with-WiredTiger)
-   * [Visualize perf output with FlameGraphs](FlameGraphs)
-   * [Visualize perf output using t2](Perf-with-t2)
 * [t2: viewing WiredTiger stats and other time-series data](t2)
+   * [View operation tracking logs with t2](Visualize-operation-tracking-with-t2)
+   * [Visualize perf output using t2](Perf-with-t2)
 
 ### HOWTOs
 
