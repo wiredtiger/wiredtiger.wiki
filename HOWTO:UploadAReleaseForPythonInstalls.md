@@ -18,7 +18,7 @@ You need the `twine` tool for uploading Python packages.
 
 If twine is not installed, `pip install twine` should do it (it will be installed in your virtual environment if you have one enabled).  See below about running twine on OS/X.
 
-To test out the Python package, you need snappy and zlib installed. If they are in non-standard places, you will need to set `LD_LIBRARY_PATH` or `DYLD_LIBRARY_PATH` on OS/X. You can create a package without these, you just can't test it.
+To test out the Python package, you need snappy and zlib installed. If they are in non-standard places, you will need to set `CMAKE_LIBRARY_PATH` on OS/X. You can create a package without these, you just can't test it.
 
 You'll need to get the `pypi` password for wiredtiger.  You should also register your own username/account on `testpypi`.  `Testpypi` is useful to do a sanity test to make sure you're doing all the steps right until you're comfortable with the process.  Just know that the account database on testpypi is wiped periodically, so you may have to reregister at some point if you repeat this procedure.
 
@@ -54,18 +54,7 @@ $ export WTVER=3.2.0
 $ git checkout tags/${WTVER} -b ${WTVER}
 $ git log | head
 ```
-Check the `git log` output to verify it shows the commit message for the release.  Then continue with configuration steps for a WiredTiger build.
-```
-$ cd build_posix
-$ sh makemake
-$ sh reconf
-$ ../configure --enable-python
-```
-At this point, we need to do make to get SWIG generated files and move them into the right place.  The full `make` may be overkill, but doing a partial make may not leave the tree how we need it.  Still in the `build_posix` directory:
-```
-$ make
-```
-Then, build the files needed for the upload.
+Check the `git log` output to verify it shows the commit message for the release.
 ```
 $ cd ../lang/python
 $ python setup_pip.py sdist  # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz
@@ -77,7 +66,7 @@ Create a clean working environment to install the package, similar to what a new
 $ sh                                 # fresh shell
 $ mkdir ~/pytest                     # this can be any directory that does not exist
 $ cd ~/pytest
-$ unset PYTHON_PATH LD_LIBRARY_PATH  # Don't reference other versions of WiredTiger
+$ unset PYTHON_PATH.                 # Don't reference other versions of WiredTiger
 ```
 Create a virtual environment to install the package.  Depending on what version of python your virtualenv was installed with, you'll get an environment that uses that python.  See [Python Version Support](#python-version-support) for info on testing with different python versions.
 ```
