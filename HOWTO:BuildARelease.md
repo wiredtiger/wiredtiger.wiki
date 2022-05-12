@@ -3,7 +3,7 @@ Building a WiredTiger release package is straightforward.
 You need:
 
 * a clone of the github tree, using either git or Mercurial
-* up-to-date installs of the build toolchain (GNU autoconf, automake and libtool; doxygen, npm and python)
+* up-to-date installs of the build toolchain (CMake, doxygen, npm and python3)
 * a version of `tar` that understands `j` and `--exclude` arguments (modern bsdtar and GNU tar are both fine).
 
 Then:
