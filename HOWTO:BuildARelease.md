@@ -2,23 +2,18 @@ Building a WiredTiger release package is straightforward.
 
 You need:
 
-* a clone of the github tree, using either git or Mercurial
-* up-to-date installs of the build toolchain (CMake, doxygen, npm and python3)
-* a version of `tar` that understands `j` and `--exclude` arguments (modern bsdtar and GNU tar are both fine).
+* a clone of wiredtiger and wiredtiger.github.com GitHub trees, using git
+* up-to-date installs of the build toolchain (CMake, doxygen, and python3)
 
 Then:
 
-1. Ensure that you are working on the develop branch.
+1. Ensure that you are working on the develop branch of the wiredtiger local tree.
 
-1. Ensure that all relevant API changes are mentioned in the upgrading documentation. With Git I use:
-    ```
-    git diff master develop src/include/wiredtiger.in
-    ```
-   Upgrade documentation is at `src/docs/upgrading.dox`
+1. Ensure that all relevant API changes are mentioned in the upgrading documentation `src/docs/upgrading.dox`
 
 1. if required, bump the version by editing `RELEASE_INFO` and running `s_all -f`.
 
-1. Edit the landing page in `src/docs/top/main.dox` (to be automated), generate and copy it into place:
+1. Edit the documentation landing page in `src/docs/top/main.dox` (to be automated), generate and copy it into place:
     ```
     cd dist && sh s_docs -l
     cp ../docs/top/* /path/to/wiredtiger.github.com
