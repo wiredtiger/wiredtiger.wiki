@@ -18,20 +18,14 @@ Then:
 
 1. if required, bump the version by editing `RELEASE_INFO` and running `s_all -f`.
 
-1. if required, update the `NEWS` file with the changelog since the last release.
-    
-    The following command can help list all commits made in order to generate the NEWS file.
-    ```
-    git log master...develop --date=short --pretty=format:"%s" --grep="^WT-[0-9]*" --grep="^SERVER-[0-9]*" | grep -v "Merge pull" | sort | uniq
-    ```
-1. Edit the landing page in `src/docs/top/main.dox`, generate and copy it into place:
+1. Edit the landing page in `src/docs/top/main.dox` (to be automated), generate and copy it into place:
     ```
     cd dist && sh s_docs -l
     cp ../docs/top/* /path/to/wiredtiger.github.com
     ```
 1. Edit the compatibility tests `test/suite/test_compat??.py` by following the [guide](https://wiki.corp.mongodb.com/x/9gvPBQ) if applicable.
 
-1. Commit any changes (a local commit is sufficient).
+1. Commit any changes and raise a PR.
 
 1. Cut a release:
     ``` 
@@ -42,15 +36,7 @@ Then:
 
 1. Sanity check the release by unpacking, then running `./configure && make check` and Python test suite. (Note: some dist/s_* script only run normally under a git tree, to get the test passing the alternative is to have a fresh git checkout and run the tests)
 
-1. If required, tag the tree.  `git tag X.Y.Z`.
-
-1. Push changes to github.  You also need to push the new tag `git push --tags` if using git to create a tag.
-
-1. Update the `master` branch.  With git, this is:
-    
-    ```
-    git checkout develop && git pull origin develop && git checkout master && git pull origin master && git merge develop && git push origin master
-    ```
+1. Tag the tree  `git tag X.Y.Z <commit-to-tag>`. Push the new tag to remote `git push --tags`.
 
 1. Update the wiredtiger.github.com tree with the new release package and documentation.
 
@@ -61,7 +47,7 @@ Then:
     git push origin
     ```
 
-**Take care with this step** - it can get confused when updating the landing page version strings, especially when bumping major releases. Sanity check the changes in wiredtiger.github.com prior to pushing.
+**Take care with this step** - it can get confusing when updating the landing page version strings, especially when bumping major releases. Sanity-check the changes in wiredtiger.github.com prior to pushing.
 
 1. Mark the released version as "released" in JIRA via the manage versions page. Create a new version number for the WiredTiger project in [JIRA](https://jira.mongodb.org/browse/WT/?selectedTab=com.atlassian.jira.jira-projects-plugin:versions-panel).
 1. Update https://github.com/wiredtiger/wiredtiger/releases, copy/paste the release notes, upload the tarball.
