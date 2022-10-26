@@ -8,7 +8,7 @@ The engineers working full time on WiredTiger and MongoDB welcome community cont
 
 1. Sign the [contributor's agreement](http://www.mongodb.com/contributor). This will allow us to review and accept contributions.
 2. Reach out to us to discuss your contribution. Either find an open JIRA ticket for an existing issue and comment in it, or create a new JIRA ticket that describes the change you would like to work on. If in doubt feel free always to create a new ticket.
-    * New to WiredTiger development? The [WT JIRA project|https://jira.mongodb.org/projects/WT/issues], tickets of an appropriate complexity for new engineers are marked with a “neweng” label.
+    * New to WiredTiger development? The [WT JIRA project](https://jira.mongodb.org/projects/WT/issues), tickets of an appropriate complexity for new engineers are marked with a “neweng” label.
 3. Begin a discussion on the ticket describing the intended changes. WiredTiger developers can help hash out the approach and make sure everyone is on the same page before too much time is spent writing the code changes and associated tests.
 *    For bug fixes, the discussion should be a brief one to confirm that your proposed fix makes sense.
 *    All syntactic and new feature changes, go through our design review process. So a WiredTiger engineer will first discuss your proposal to confirm that the implementation fits our product vision. Once you have agreed, this engineer will act as the 'champion' for your proposal in our internal design review process.
