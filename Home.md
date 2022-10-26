@@ -1,5 +1,7 @@
 # WiredTiger Wiki
 
+## [[Contributing to WiredTiger]]
+
 ### Benchmarks
 
 * [[iiBench results]]
