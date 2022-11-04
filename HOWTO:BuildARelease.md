@@ -39,6 +39,7 @@ Then:
     cd wiredtiger/dist
     sh s_release_docs
     cd /path/to/wiredtiger.github.com
+    # sanity check the version contents in index.html before push
     git push origin
     ```
 
