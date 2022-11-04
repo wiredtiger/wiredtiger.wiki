@@ -22,14 +22,16 @@ Then:
 
 1. Commit any changes and raise a PR.
 
-1. Cut a release:
+1. Generate the draft release package:
     ``` 
     cd dist && sh s_release
     ```
     
     This will cut a release as of the latest commit in your current tree.  Uncommitted changes will not be included in the release.  The release package will be written to `../releases/wiredtiger-X.Y.Z.tar.bz2`.
 
-1. Sanity check the release by unpacking, then running `cd .. && mkdir build && cd build && cmake ../. -G Ninja && ninja` and Python test suite. (Note: some dist/s_* script only run normally under a git tree, to get the test passing the alternative is to have a fresh git checkout and run the tests)
+1. Sanity-check the draft release package by unpacking, then running `mkdir build && cd build && cmake ../. -G Ninja && ninja` and Python test suite. (Note: some dist/s_* script only run normally under a git tree, to get the test passing the alternative is to have a fresh git checkout and run the tests)
+
+1. Merge the PR, generate the official release package (using the commit just merged), and sanity-check the release package by following the same procedure in the above 2 steps.
 
 1. Tag the tree  `git tag X.Y.Z <commit-to-tag>`. Push the new tag to remote `git push --tags`.
 
