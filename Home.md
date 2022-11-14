@@ -1,6 +1,9 @@
 # WiredTiger Wiki
 
-## [[Contributing to WiredTiger]]
+## Engaging with the WiredTiger project
+
+Information about [[Contributing to WiredTiger]].
+Information about [[Creating tickets that are likely to be actioned]].
 
 ### Benchmarks
 
