@@ -8,7 +8,30 @@ This is content that is covered well in other places, including [Apache](https:/
 
 The balance of this page includes some context about what to include in a high quality ticket.
 
-* A clear description of the problem or enhancement.
-* Ideally test cases or pseudo code that demonstrate the issue.
-* Context about any failure - for example: error messages, call stacks, local variable states.
-* If you have an idea about how the problem could be solved, please describe it in a follow up comment in the ticket. Not in the original ticket description.
+### Summary
+What is the problem or use case, what are we trying to achieve?
+
+### Motivation
+* Does this affect any team outside of WT?
+Are they blocked? Are they waiting for an answer?
+
+* How likely is it that this use case or problem will occur?
+Main path? Edge case? Frequency of the issue?
+
+* If the problem does occur, what are the consequences and how severe are they?
+A minor annoyance at a log message? Performance concern? Outage/unavailability? Test Failure?
+
+* Is this issue urgent?
+Does this ticket have a required timeline? What is it?
+
+### Acceptance Criteria (Definition of Done)
+When will this ticket be considered done? What is the acceptance criteria for this ticket to be closed?
+
+### Testing
+What all testing needs to be done as part of this ticket? Unit? Functional? Performance? Testing at MongoDB side?
+
+### Documentation update
+Does this ticket require a change in the architecture guide? If yes, please create a corresponding doc ticket.
+
+## Suggested solutions
+If you have an idea about how the problem could be solved, please describe it in a follow up comment in the ticket. Not in the original ticket description.
