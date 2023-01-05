@@ -1,0 +1,55 @@
+Building a WiredTiger release package is straightforward.
+
+You need:
+
+* a clone of wiredtiger and wiredtiger.github.com GitHub trees, using git
+* up-to-date installs of the build toolchain (CMake, doxygen, and python3)
+
+Then:
+
+1. Ensure that you are working on the develop branch of the wiredtiger local tree.
+
+2. Ensure that all relevant API changes are mentioned in the upgrading documentation `src/docs/upgrading.dox`
+
+3. If required, bump the version by editing `RELEASE_INFO` and running `s_all -f`.
+
+4. Edit the documentation landing page in `src/docs/top/main.dox` (to be automated), generate and copy it into place:
+    ```
+    cd dist && sh s_docs -l
+    cp ../docs/top/* /path/to/wiredtiger.github.com
+    ```
+5. Edit the compatibility tests `test/suite/test_compat??.py` by following the [guide](https://wiki.corp.mongodb.com/x/9gvPBQ) if applicable.
+
+6. Commit any changes and raise a PR.
+
+7. Generate the draft release package:
+    ``` 
+    cd dist && sh s_release
+    ```
+    
+    This will cut a release as of the latest commit in your current tree.  Uncommitted changes will not be included in the release.  The release package will be written to `../releases/wiredtiger-X.Y.Z.tar.bz2`.
+
+8. Sanity-check the draft release package by unpacking, then running `mkdir build && cd build && cmake ../. -G Ninja && ninja` and Python test suite. (Note: some dist/s_* scripts only run normally under a git tree, to get the test passing the alternative is to have a fresh git checkout and run the tests)
+
+9. Merge the PR, generate the official release package (using the commit just merged), and sanity-check the release package by following the same procedure in the above 2 steps.
+
+10. Tag the tree  `git tag X.Y.Z <commit-to-tag>`. Push the new tag to remote `git push --tags`.
+
+11. Update the wiredtiger.github.com tree with the new release package and documentation.
+
+    ```
+    cd wiredtiger/dist
+    sh s_release_docs
+    cd /path/to/wiredtiger.github.com
+    # sanity check the version contents in index.html before push
+    git push origin
+    ```
+
+**Take care with this step** - it can get confusing when updating the landing page version strings, especially when bumping major releases. Sanity-check the changes in wiredtiger.github.com prior to pushing.
+
+12. Mark the released version as "released" in JIRA via the manage versions page. Create a new version number for the WiredTiger project in [JIRA](https://jira.mongodb.org/browse/WT/?selectedTab=com.atlassian.jira.jira-projects-plugin:versions-panel).
+1. Update https://github.com/wiredtiger/wiredtiger/releases, copy/paste the release notes, and upload the tarball.
+1. Upload the corresponding Python release, the instructions are in [[HOWTO:UploadAReleaseForPythonInstalls]].
+1. Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
+1. Announce the release on the [WiredTiger Facebook page](https://www.facebook.com/WiredTigerInc) page.
+1. Bump patch number in RELEASE_INFO file on develop branch, run dist/s_all, commit and push result.
