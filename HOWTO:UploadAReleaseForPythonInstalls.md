@@ -56,7 +56,7 @@ $ git log | head
 ```
 Check the `git log` output to verify it shows the commit message for the release.
 ```
-$ cd ../lang/python
+$ cd lang/python
 $ python setup_pip.py sdist  # creates lang/python/dist/wiredtiger-${WTVER}.tar.gz
 ```
 ## Testing the Release
@@ -66,7 +66,7 @@ Create a clean working environment to install the package, similar to what a new
 $ sh                                 # fresh shell
 $ mkdir ~/pytest                     # this can be any directory that does not exist
 $ cd ~/pytest
-$ unset PYTHON_PATH.                 # Don't reference other versions of WiredTiger
+$ unset PYTHON_PATH                  # Don't reference other versions of WiredTiger
 ```
 Create a virtual environment to install the package.  Depending on what version of python your virtualenv was installed with, you'll get an environment that uses that python.  See [Python Version Support](#python-version-support) for info on testing with different python versions.
 ```
@@ -74,6 +74,7 @@ $ virtualenv venv-${WTVER}
 $ . venv-${WTVER}/bin/activate
 (venv-3.2.0) $ python --version
 Python 3.7.0      # make sure you have the version of Python you are expecting
+(venv-3.2.0) $ pip install wheel
 (venv-3.2.0) $ pip install <release_tree>/dist/wiredtiger-${WTVER}.tar.gz
 ```
 If the `pip install` fails, it may be because you don't have snappy or zlib installed.  See the *Prerequisites* step above.  That may require you to set `LD_LIBRARY_PATH` after all, just make sure you don't have `_wiredtiger.so` or some other WiredTiger library in that path.
