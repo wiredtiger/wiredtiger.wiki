@@ -16,12 +16,6 @@ The benchmark results reported here were generated before the end of 2014 with a
 * [Read scalability](Read-Scalability)
 * [[Btree vs LSM]]
 
-### Application Developer Resources
-
-* [t2: viewing WiredTiger stats and other time-series data](t2)
-   * [View operation tracking logs with t2](Visualize-operation-tracking-with-t2)
-   * [Visualize perf output using t2](Perf-with-t2)
-
 ### HOWTOs
 
 * [[HOWTO:BuildARelease]]
