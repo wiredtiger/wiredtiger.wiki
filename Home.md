@@ -8,6 +8,8 @@ Information about [[Creating tickets that are likely to be actioned]].
 
 ### Benchmarks
 
+The benchmark results reported here were generated before the end of 2014 with a correspondingly old version of WiredTiger. Their content should be considered as a guideline for the current performance of WiredTiger.
+
 * [[iiBench results]]
 * [[YCSB Mapkeeper benchmark]]
 * [[LevelDB benchmark]]
