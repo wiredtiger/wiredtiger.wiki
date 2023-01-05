@@ -23,6 +23,7 @@ The benchmark results reported here were generated before the end of 2014 with a
 
 ### WiredTiger Developer Resources
 
+* [The WiredTiger Architecture Guide](https://source.wiredtiger.com/develop/arch-index.html)
 * [Block Manager Overview](Block-Manager-Overview)
 * [Reconciliation Overview](Reconciliation-Overview)
 * [In Memory Tree Layout](In-Memory-Tree-Layout)
