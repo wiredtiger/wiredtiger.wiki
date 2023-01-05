@@ -19,9 +19,6 @@ The benchmark results reported here were generated before the end of 2014 with a
 ### HOWTOs
 
 * [[HOWTO:BuildARelease]]
-* [[HOWTO:RunTheTestSuite]]
-* [[HOWTO:RunJavaTests]]
-* [[HOWTO:BuildLevelDBJNI]]
 * [[HOWTO:UploadAReleaseForPythonInstalls]]
 
 ### WiredTiger Developer Resources
