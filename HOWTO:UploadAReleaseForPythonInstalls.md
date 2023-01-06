@@ -126,7 +126,7 @@ Upload the package via:
 
 Now test the download.  See [Testing the Release](#testing-the-release) above except at the `pip install` step, use:
 ```
-(venv-3.2.0) $ pip install -i https://testpypi.python.org/pypi wiredtiger
+(venv-3.2.0) $ pip install -i https://test.pypi.org/simple/ wiredtiger
 ```
 Optionally, retest using Python2.
 
