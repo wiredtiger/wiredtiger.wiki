@@ -16,7 +16,7 @@ Then:
 4. Edit the documentation landing page in `src/docs/top/main.dox` (to be automated), generate and copy it into place:
     ```
     cd dist && sh s_docs -l
-    cp ../docs/top/* /path/to/wiredtiger.github.com
+    cp -r ../docs/top/* /path/to/wiredtiger.github.com
     ```
 5. Edit the compatibility tests `test/suite/test_compat??.py` by following the [guide](https://wiki.corp.mongodb.com/x/9gvPBQ) if applicable.
 
