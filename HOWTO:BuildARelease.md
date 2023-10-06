@@ -11,7 +11,7 @@ Then:
 
 2. Ensure that all relevant API changes are mentioned in the upgrading documentation `src/docs/upgrading.dox`
 
-3. Bump the version by editing `RELEASE_INFO` (if needed), and run `s_all -f`.
+3. Bump the version by editing `RELEASE_INFO` (if needed), and run `cd dist && sh s_all -f`.
 
 4. Update the documentation landing page in `src/docs/top/main.dox` (to be automated), generate and copy it into place:
     ```
