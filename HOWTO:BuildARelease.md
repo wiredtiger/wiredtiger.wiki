@@ -13,12 +13,12 @@ Then:
 
 3. Bump the version by editing `RELEASE_INFO` (if needed), and run `s_all -f`.
 
-4. Edit the documentation landing page in `src/docs/top/main.dox` (to be automated), generate and copy it into place:
+4. Update the documentation landing page in `src/docs/top/main.dox` (to be automated), generate and copy it into place:
     ```
     cd dist && sh s_docs -l
     cp -r ../docs/top/* /path/to/wiredtiger.github.com
     ```
-5. Edit the compatibility tests `test/suite/test_compat??.py` by following the [guide](https://wiki.corp.mongodb.com/x/9gvPBQ) if applicable.
+5. Update the compatibility tests `test/suite/test_compat??.py` by following the [guide](https://wiki.corp.mongodb.com/x/9gvPBQ) if applicable.
 
 6. Commit any changes and raise a PR (WT-10077 as an example).
 
@@ -53,4 +53,4 @@ Then:
 1. (Optional) Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
 1. (Optional) Announce the release on the [WiredTiger Facebook page](https://www.facebook.com/WiredTigerInc) page.
 1. File a SERVER ticket to update the MongoDB-WiredTiger-Log version numbers chart (SERVER-79265 as an example).
-1. Bump version number (major/minor/patch) in RELEASE_INFO file on develop branch, run dist/s_all, update compatibility tests `test/suite/test_compat??.py` by following the [guide](https://wiki.corp.mongodb.com/x/9gvPBQ) if needed, commit the changes and raise a PR. Go through the normal PR review process to get it merged (WT-10135 as an example).
+1. Bump version number (major/minor/patch) in RELEASE_INFO file on develop branch, run dist/s_all, update compatibility tests as in the above step 5 if needed, commit the changes, and raise a PR. Go through the normal PR review process to get it merged (WT-10135 as an example).
