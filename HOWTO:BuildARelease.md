@@ -50,7 +50,7 @@ Then:
 12. Mark the released version as "released" in JIRA via the manage versions page. Create a new version number for the WiredTiger project in [JIRA](https://jira.mongodb.org/browse/WT/?selectedTab=com.atlassian.jira.jira-projects-plugin:versions-panel). Create a new version on the JIRA release page.
 1. Update https://github.com/wiredtiger/wiredtiger/releases, copy/paste the release notes, and upload the tarball.
 1. Upload the corresponding Python release, the instructions are in [[HOWTO:UploadAReleaseForPythonInstalls]].
-1. (Optional) Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
+1. Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
 1. (Optional) Announce the release on the [WiredTiger Facebook page](https://www.facebook.com/WiredTigerInc) page.
 1. File a SERVER ticket to update the MongoDB-WiredTiger-Log version numbers chart (SERVER-79265 as an example).
 1. Bump version number (major/minor/patch) in RELEASE_INFO file on develop branch, run dist/s_all, update compatibility tests as in the above step 5 if needed, commit the changes, and raise a PR. Go through the normal PR review process to get it merged (WT-10135 as an example).
