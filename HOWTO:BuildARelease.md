@@ -35,7 +35,9 @@ Then:
 
 10. Tag the tree  `git tag X.Y.Z <commit-to-tag>`. Push the new tag to remote `git push --tags`.
 
-11. Update the wiredtiger.github.com tree with the new release package and documentation.
+11. Create the release on Github. Go to https://github.com/wiredtiger/wiredtiger/tags, select the "create release" dropdown button on the new release tag, and add the release notes by referring to the previous release. The source code tarballs will be automatically created & attached to the release page after creation.
+
+12. Update the wiredtiger.github.com tree with the new release package and documentation.
 
     ```
     cd wiredtiger/dist
@@ -44,11 +46,9 @@ Then:
     # sanity check the version contents in index.html before push
     git push origin
     ```
-
 **Take care with this step** - it can get confusing when updating the landing page version strings, especially when bumping major releases. Sanity-check the changes in wiredtiger.github.com prior to pushing.
 
-12. Mark the released version as "released" in JIRA via the manage versions page. Create a new version number for the WiredTiger project in [JIRA](https://jira.mongodb.org/browse/WT/?selectedTab=com.atlassian.jira.jira-projects-plugin:versions-panel). Create a new version on the JIRA release page.
-1. Update https://github.com/wiredtiger/wiredtiger/releases, copy/paste the release notes, and upload the tarball.
+13. Mark the released version as "released" on [JIRA](https://jira.mongodb.org/browse/WT/?selectedTab=com.atlassian.jira.jira-projects-plugin:versions-panel) via the manage versions page. Create a new version number for the next release.
 1. Upload the corresponding Python release, the instructions are in [[HOWTO:UploadAReleaseForPythonInstalls]].
 1. Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
 1. (Optional) Announce the release on the [WiredTiger Facebook page](https://www.facebook.com/WiredTigerInc) page.
