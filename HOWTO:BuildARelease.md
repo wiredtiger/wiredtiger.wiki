@@ -18,7 +18,7 @@ Then:
     cd dist && sh s_docs -l
     cp -r ../docs/top/* /path/to/wiredtiger.github.com
     ```
-5. Update the compatibility tests `test/suite/test_compat??.py` by following the [guide](https://wiki.corp.mongodb.com/x/9gvPBQ) if applicable.
+5. Update the compatibility tests `test/suite/test_compat<xy>.py` by following the [guide](https://wiki.corp.mongodb.com/x/9gvPBQ) if applicable.
 
 6. Commit any changes and raise a PR (WT-10077 as an example).
 
@@ -46,10 +46,10 @@ Then:
     # sanity check the version contents in index.html before push
     git push origin
     ```
-**Take care with this step** - it can get confusing when updating the landing page version strings, especially when bumping major releases. Sanity-check the changes in wiredtiger.github.com prior to pushing.
+**Take care with this step** - it can get confusing when updating the landing page version strings, especially when bumping major releases. Please make sure to check the changes in wiredtiger.github.com before pushing.
 
 13. Mark the released version as "released" on [JIRA](https://jira.mongodb.org/browse/WT/?selectedTab=com.atlassian.jira.jira-projects-plugin:versions-panel) via the manage versions page. Create a new version number for the next release.
-1. Bump version number (major/minor/patch) in RELEASE_INFO file on develop branch, run dist/s_all, update compatibility tests as in the above step 5 if needed, commit the changes, and raise a PR. Go through the normal PR review process to get it merged (WT-10135 as an example).
+1. Bump version number (major/minor/patch) in RELEASE_INFO file on develop branch, run dist/s_all, update compatibility tests as in the above step 5 if needed, and any other source files that contain the previous version number, commit the changes, and raise a PR. Please go through the normal PR review process to get it merged (WT-10135 as an example).
 1. Upload the corresponding Python release, the instructions are in [[HOWTO:UploadAReleaseForPythonInstalls]].
 1. Announce the release on the [Google Group's wiredtiger-users list](https://groups.google.com/forum/?fromgroups#!forum/wiredtiger-users).
 1. (Optional) Announce the release on the [WiredTiger Facebook page](https://www.facebook.com/WiredTigerInc) page.
