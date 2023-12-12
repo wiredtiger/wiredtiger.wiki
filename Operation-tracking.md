@@ -8,9 +8,9 @@ To enable operation tracking, you need to add the following option to your conne
 
 For example, if you are running `wtperf`, you would add it to the `conn_config` string:
 
-    ./wtperf –c conn_config=”operation_tracking=(enabled=true,path=.)”
+    ./wtperf –C "operation_tracking=(enabled=true,path=.)"
 
-The “path” argument determines where the log files, produced by operation tracking, will be stored. Now you can run your workload. 
+The "path" argument determines where the log files, produced by operation tracking, will be stored. Now you can run your workload. 
 
 ## Run your workload.
 
