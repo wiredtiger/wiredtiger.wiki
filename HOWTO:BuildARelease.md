@@ -30,7 +30,7 @@ Then:
 
 1. Sanity-check the draft release package by unpacking, then running `mkdir build && cd build && cmake ../. -G Ninja && ninja` and Python test suite. (Note: some dist/s_* scripts only run normally under a git tree, to get the test passing the alternative is to have a fresh git checkout and run the tests)
 
-1. Check the Evergreen mainline builds and hot BFs to make sure no unaddressed critical issue is accidentally leaked into this release. 
+1. Check the Evergreen mainline builds and hot BFs to make sure no unaddressed critical issue is accidentally leaked into this release. Call a merge freeze (post a message to the WT team channel) to avoid competing merges causing new issues and disrupting this release.
 
 1. Merge the PR, generate the official release package (using the commit just merged), and sanity-check the release package by following the same procedure in the above 2 steps.
 
