@@ -41,6 +41,7 @@ Then:
 13. Create the release on Github. Go to https://github.com/wiredtiger/wiredtiger/tags, select the "create release" dropdown button on the new release tag, and add the release notes by referring to the previous release. The source code tarballs will be automatically created & attached to the release page after creation.
 
 14. Update the wiredtiger.github.com tree with the new release package and documentation.
+**Take care with this step** - it can get confusing when updating the landing page version strings, especially when bumping major releases. Please make sure to check the changes in wiredtiger.github.com before pushing.
 
     ```
     cd wiredtiger/dist
@@ -49,7 +50,6 @@ Then:
     # sanity check the version contents in index.html before push
     git push origin
     ```
-**Take care with this step** - it can get confusing when updating the landing page version strings, especially when bumping major releases. Please make sure to check the changes in wiredtiger.github.com before pushing.
 
 1. Bump version number (major/minor/patch) in RELEASE_INFO file on develop branch, run dist/s_all, update compatibility tests as in the above step 5 if needed, and any other source files that contain the previous version number, commit the changes, and raise a PR. Please go through the normal PR review process to get it merged (WT-10135 as an example).
 1. Upload the corresponding Python release, the instructions are in [[HOWTO:UploadAReleaseForPythonInstalls]].
