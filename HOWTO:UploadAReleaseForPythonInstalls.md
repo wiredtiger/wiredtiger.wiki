@@ -31,13 +31,13 @@ index-servers=
 
 [testpypi]
 repository = https://test.pypi.org/legacy/
-username = yourname
-password = XXXXXX
+username = wiredtiger
+password = <API token>
 
 [pypi]
 repository = https://pypi.python.org/pypi
 username = wiredtiger
-password = XXXXXX
+password = <API token>
 ```
 In theory, the entry for `[pypi]` is not needed (see https://packaging.python.org/guides/migrating-to-pypi-org/#uploading).
 
